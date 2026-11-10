@@ -5,6 +5,7 @@ import { useI18n } from "@/context/language";
 import { CtaBand, Crumbs, Go } from "@/components/ui-kit";
 import { RelatedPath } from "@/components/folio/RelatedPath";
 import { caseName } from "@/lib/em";
+import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 import { LePatchouliCaseArt, lePatchouliImageSizes } from "@/components/cases/LePatchouliCaseArt";
 
@@ -25,6 +26,7 @@ const LEDGER: { key: RowKey; num: string }[] = [
 ];
 
 type ServiceLink = { label: string; href?: string };
+type LinkGroup = { label: string; items: ServiceLink[] };
 
 type Props = {
   item: CaseItem;
@@ -32,9 +34,20 @@ type Props = {
   next?: CaseItem;
 };
 
+function CopyLine({ text, lang }: { text: string; lang: "ar" | "en" }) {
+  return lang === "ar" ? <LatinRuns text={text} /> : text;
+}
+
 export function PatchouliCaseDetailEn({ item, prev, next }: Props) {
   const { t, copy, loc, lang } = useI18n();
-  const serviceItems = (EM.COPY.casesFeatured?.serviceItems?.en ?? []) as ServiceLink[];
+  const featured = EM.COPY.casesFeatured as {
+    serviceItems?: { en?: ServiceLink[]; ar?: ServiceLink[] };
+    linkGroups?: { ar?: LinkGroup[] };
+  };
+  const serviceItems = (lang === "ar" ? featured.serviceItems?.ar : featured.serviceItems?.en) ?? [];
+  const linkGroups = lang === "ar" ? featured.linkGroups?.ar ?? [] : [];
+  const proof = lang === "ar" ? copy("casesFeatured", "proof") : "";
+  const phoneHref = (EM.CONFIG.contact as { phoneHref: string }).phoneHref;
 
   useEffect(() => {
     document.body.classList.add("page-patchouli-en");
@@ -55,9 +68,15 @@ export function PatchouliCaseDetailEn({ item, prev, next }: Props) {
         <header className="patchouli-case-en__masthead">
           <div className="shell patchouli-case-en__masthead__grid">
             <div className="patchouli-case-en__masthead__copy">
-              <p className="patchouli-case-en__context">{copy("casesFeatured", "context")}</p>
-              <h1 className="patchouli-case-en__title">{copy("casesFeatured", "title")}</h1>
-              <p className="patchouli-case-en__intro">{copy("casesFeatured", "intro")}</p>
+              <p className="patchouli-case-en__context">
+                <CopyLine text={copy("casesFeatured", "context")} lang={lang} />
+              </p>
+              <h1 className="patchouli-case-en__title">
+                <CopyLine text={copy("casesFeatured", "detailTitle") || copy("casesFeatured", "title")} lang={lang} />
+              </h1>
+              <p className="patchouli-case-en__intro">
+                <CopyLine text={copy("casesFeatured", "intro")} lang={lang} />
+              </p>
             </div>
             <div className="patchouli-case-en__visual-frame">
               <LePatchouliCaseArt
@@ -80,16 +99,22 @@ export function PatchouliCaseDetailEn({ item, prev, next }: Props) {
                 {copy("casesFeatured", "title")} — case evidence
               </caption>
               <tbody>
-                {LEDGER.map(({ key, num }) => (
+                {[...LEDGER, proof ? { key: "proof" as const, num: "05" } : null]
+                  .filter((row): row is { key: RowKey | "proof"; num: string } => row !== null)
+                  .map(({ key, num }) => (
                   <tr
                     key={key}
                     className={key === "result" ? "patchouli-case-en__ledger__row--result" : undefined}
                   >
                     <th scope="row">
                       <span className="patchouli-case-en__ledger__num">{num}</span>
-                      <span className="patchouli-case-en__ledger__label">{copy("casesFeatured", `${key}Label`)}</span>
+                      <span className="patchouli-case-en__ledger__label">
+                        {key === "proof" ? copy("casesFeatured", "proofLabel") : copy("casesFeatured", `${key}Label`)}
+                      </span>
                     </th>
-                    <td>{copy("casesFeatured", key)}</td>
+                    <td>
+                      <CopyLine text={copy("casesFeatured", key)} lang={lang} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -99,25 +124,51 @@ export function PatchouliCaseDetailEn({ item, prev, next }: Props) {
 
         <footer className="patchouli-case-en__closing">
           <div className="shell patchouli-case-en__closing__inner">
-            <div className="patchouli-case-en__services">
-              <p className="patchouli-case-en__services__label">{copy("casesFeatured", "servicesLabel")}</p>
-              <p className="patchouli-case-en__services__list">
-                {serviceItems.map((entry, i) => (
-                  <span key={entry.label}>
-                    {entry.href ? (
-                      <Link className="patchouli-case-en__service-link" to={toRoute(entry.href, lang)}>
-                        {entry.label}
-                      </Link>
-                    ) : (
-                      entry.label
-                    )}
-                    {i < serviceItems.length - 1 ? (
-                      <span className="patchouli-case-en__services__sep" aria-hidden="true"> · </span>
-                    ) : null}
-                  </span>
-                ))}
-              </p>
-            </div>
+            {lang === "en" ? (
+              <div className="patchouli-case-en__services">
+                <p className="patchouli-case-en__services__label">{copy("casesFeatured", "servicesLabel")}</p>
+                <p className="patchouli-case-en__services__list">
+                  {serviceItems.map((entry, i) => (
+                    <span key={entry.label}>
+                      {entry.href ? (
+                        <Link className="patchouli-case-en__service-link" to={toRoute(entry.href, lang)}>
+                          {entry.label}
+                        </Link>
+                      ) : (
+                        entry.label
+                      )}
+                      {i < serviceItems.length - 1 ? (
+                        <span className="patchouli-case-en__services__sep" aria-hidden="true"> · </span>
+                      ) : null}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            ) : (
+              linkGroups.map((group) => (
+                <div className="patchouli-case-en__services" key={group.label}>
+                  <p className="patchouli-case-en__services__label">
+                    <CopyLine text={group.label} lang={lang} />
+                  </p>
+                  <p className="patchouli-case-en__services__list">
+                    {group.items.map((entry, i) => (
+                      <span key={entry.label}>
+                        {entry.href ? (
+                          <Link className="patchouli-case-en__service-link" to={toRoute(entry.href, lang)}>
+                            <CopyLine text={entry.label} lang={lang} />
+                          </Link>
+                        ) : (
+                          <CopyLine text={entry.label} lang={lang} />
+                        )}
+                        {i < group.items.length - 1 ? (
+                          <span className="patchouli-case-en__services__sep" aria-hidden="true"> · </span>
+                        ) : null}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))
+            )}
 
             <div className="patchouli-case-en__utilities">
               <RelatedPath id={item.id} kind="case" />
@@ -132,10 +183,12 @@ export function PatchouliCaseDetailEn({ item, prev, next }: Props) {
 
       <CtaBand
         tone="strong"
-        kicker={t("similarChallenge")}
-        title={t("startConversation")}
+        kicker={lang === "ar" ? copy("cases", "ctaEyebrow") : t("similarChallenge")}
+        title={lang === "ar" ? copy("cases", "ctaTitle") : t("startConversation")}
+        text={lang === "ar" ? copy("cases", "ctaText") : undefined}
         href={`contact.html?source=case:${item.id}`}
-        label={t("bookCta")}
+        label={lang === "ar" ? copy("cases", "ctaLabel") || t("bookCta") : t("bookCta")}
+        secondary={lang === "ar" && copy("cases", "ctaPhone") ? { href: phoneHref, label: copy("cases", "ctaPhone") } : undefined}
       />
     </>
   );

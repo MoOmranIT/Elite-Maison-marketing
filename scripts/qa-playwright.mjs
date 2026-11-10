@@ -107,7 +107,8 @@ const KNOWN_HASHES = [
   "#systems",
   "#automation",
   "#branding",
-  "#activation"
+  "#activation",
+  "#contact-form"
 ];
 
 const viewports = [
@@ -426,13 +427,15 @@ try {
   for (const home of [
     {
       path: "/ar",
-      cta: "تواصل معنا",
-      years: "سنة خبرة",
-      markets: "خبرة في أسواق الخليج",
-      consult: "استكشفوا الاستشارات",
-      exec: "استكشفوا التنفيذ",
+      cta: "احجزوا جلسة تشخيص للنمو",
+      credStrip: "أكثر من 18 سنة خبرة في أسواق الخليج",
+      ledgerEyebrow: "أدلة من العمل",
+      ledgerTitle: "ما النتائج التي حققناها لعملائنا؟",
+      consult: "استكشفوا استشارات النمو",
+      exec: "استكشفوا التنفيذ التسويقي",
       method: ["نشخّص", "نرتّب", "ننفّذ", "نقيس ونحسّن"],
-      forbid: ["Diagnose", "Prioritize", "Execute", "Measure & Improve"]
+      forbid: ["Diagnose", "Prioritize", "Execute", "Measure & Improve"],
+      proofCta: true
     },
     {
       path: "/en",
@@ -482,11 +485,22 @@ try {
     assert(homeState.italic === "normal", `home-italic ${home.path}`, homeState.italic);
     for (const title of home.method) assert(homeState.text.includes(title), `home-method ${home.path}`, title);
     for (const title of home.forbid) assert(!homeState.text.includes(title), `home-method-en ${home.path}`, title);
-    await page.locator(".folio-hero button.go").click();
-    await page.waitForSelector("#contact-dock-panel", { timeout: 4000 });
-    assert(true, `home-dock ${home.path}`, "");
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(200);
+    if (home.proofCta) {
+      await page.locator(".folio-hero button.go").click();
+      await page.waitForFunction(() => {
+        const el = document.getElementById("proof");
+        if (!el) return false;
+        return el.getBoundingClientRect().top < 180;
+      });
+      assert(true, `home-proof ${home.path}`, "");
+      await page.evaluate(() => window.scrollTo(0, 0));
+    } else {
+      await page.locator(".folio-hero button.go").click();
+      await page.waitForSelector("#contact-dock-panel", { timeout: 4000 });
+      assert(true, `home-dock ${home.path}`, "");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+    }
   }
 
   /* ----------------------------------------------------------- user journeys */
@@ -504,6 +518,32 @@ try {
   await contactLink.click();
   await page.waitForURL("**/contact**");
   note(`FLOW consulting→contact ${page.url()}`);
+
+  await open(page, "/en/consulting");
+  const navContact = page.locator('.nav__primary a[href="/en/contact"]');
+  assert((await navContact.count()) === 1, "nav-contact-primary-en", "expected one Contact link in primary nav");
+  note("NAV en primary includes Contact");
+
+  await open(page, "/en/contact#contact-form");
+  await page.waitForTimeout(500);
+  await page.waitForFunction(() => {
+    const el = document.getElementById("contact-form");
+    const bar = document.querySelector(".topbar");
+    if (!el || !bar) return false;
+    const top = el.getBoundingClientRect().top;
+    const header = bar.getBoundingClientRect().height;
+    return top >= header - 20 && top <= header + 80;
+  }, { timeout: 8000 });
+  const hashScroll = await page.evaluate(() => {
+    const el = document.getElementById("contact-form");
+    const bar = document.querySelector(".topbar");
+    if (!el || !bar) return { ok: false, reason: "missing" };
+    const top = el.getBoundingClientRect().top;
+    const header = bar.getBoundingClientRect().height;
+    return { ok: top >= header - 20 && top <= header + 80, top, header };
+  });
+  assert(hashScroll.ok, "contact-form-hash-scroll", JSON.stringify(hashScroll));
+  note(`HASH contact-form top=${hashScroll.top}`);
 
   /* ------------------------------------------- contact form (mocked delivery) */
   await open(page, "/ar/contact");

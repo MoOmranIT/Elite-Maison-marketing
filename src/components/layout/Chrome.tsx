@@ -7,6 +7,7 @@ import { DoorLink, Dots, hrefIcon } from "@/components/ui-kit";
 import { toRoute as hrefTo } from "@/lib/routes";
 import { SwitchMode } from "@/components/ui/switch-mode";
 import { parsePath } from "@/lib/i18n-path";
+import { LatinRuns } from "@/lib/latin-runs";
 
 type NavItem = { id: string; href: string; ar: string; en: string };
 
@@ -16,7 +17,8 @@ function isItemCurrent(pathname: string, id: string) {
   return (
     path === `/${id}` ||
     (id === "cases" && path.startsWith("/cases")) ||
-    (id === "insights" && path.startsWith("/insights"))
+    (id === "insights" && path.startsWith("/insights")) ||
+    (id === "contact" && path.startsWith("/contact"))
   );
 }
 
@@ -221,7 +223,7 @@ export function Footer() {
               <img className="footer__mark" src="/assets/images/logo-lockup.png" alt="Elite Maison Marketing Consultancies" />
             </div>
             <Dots />
-            <p>{t("footerText")}</p>
+            <p>{lang === "ar" ? <LatinRuns text={t("footerText")} /> : t("footerText")}</p>
           </div>
           <nav className="footer-nav" aria-label={t("footerNav")}>
             {items.map((item) => (
@@ -233,7 +235,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="footer-meta">
-          <span>© 2026 Elite Maison</span>
+          <span>{lang === "ar" ? <LatinRuns text={t("footerLegal")} /> : t("footerLegal")}</span>
           <a href={`mailto:${c.email}`} className="footer-meta__link">
             <Icon name="mail" rtl={lang === "ar"} /><span>{c.email}</span>
           </a>

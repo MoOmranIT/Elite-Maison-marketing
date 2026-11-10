@@ -111,10 +111,10 @@ Execution across performance marketing, campaigns, systems, automation and brand
 
 ## Sectors
 **AR title**
-خبرة القطاعات | سياق مختلف، قرار مختلف | Elite Maison
+استشارات التسويق والنمو حسب القطاع في دول الخليج | Elite Maison
 
 **AR description**
-خبرة مختارة في الرعاية الصحية والمنتجات الاستهلاكية والضيافة والتجزئة والتجارة الإلكترونية والتعليم، مع قراءة كل قطاع ضمن سياقه التجاري.
+تقدم Elite Maison استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.
 
 **EN title**
 Sector Experience | Different Context, Different Decision | Elite Maison
@@ -124,10 +124,10 @@ Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and
 
 ## Proof / Cases
 **AR title**
-الدليل ونتائج العمل | حالات نمو وتسويق مختارة | Elite Maison
+دراسات حالة في التسويق والنمو من الخليج | Elite Maison
 
 **AR description**
-حالات مختارة تعرض التحدي والقرار والتنفيذ والنتيجة التي يمكن إثباتها بالمعلومات المعتمدة، من دون تحويل الموقع إلى معرض شعارات.
+دراسات حالة من Elite Maison: نمو بنظام الامتياز التجاري، دخول أسواق في خمس دول، نمو مبيعات علامة استهلاكية، حجوزات رعاية صحية، وجائزة في الذكاء الاصطناعي.
 
 **EN title**
 Proof & Case Studies | Selected Growth and Marketing Work | Elite Maison
@@ -137,7 +137,7 @@ Selected cases showing the challenge, decision, execution and evidence supported
 
 ## Insights
 **AR title**
-رؤى النمو والتسويق | أفكار لصنع قرار أفضل | Elite Maison
+رؤى في النمو والتسويق لشركات الخليج | Elite Maison
 
 **AR description**
 رؤى عملية عن النمو والإيراد والتوسع والذكاء الاصطناعي وتجربة العميل، مكتوبة لصانع القرار لا لمجرد نشر محتوى جديد.
@@ -494,34 +494,44 @@ EN: Elite Maison provides growth consulting for businesses in the GCC. We identi
 
 ## Definition (below hero)
 **H2 / answer label**
-AR: دور الاستشارة
+AR: ما هي استشارات النمو؟
 EN: What is growth consulting?
 
 **Body / answer**
-AR: نساعد الشركات في أسواق الخليج على تشخيص ما يعيق النمو، ترتيب الأولويات، وتحويل السؤال التجاري إلى قرار وخارطة يستطيع الفريق استخدامها.
+AR: استشارات النمو خدمة تساعد الشركة على اكتشاف ما يقيّد نموها، تحديد الفرص التي تستحق الأولوية، والعمل بخريطة طريق واضحة، تقدمها Elite Maison للشركات في أسواق الخليج، وترتبط بالنتائج التجارية، مع وثائق الاستراتيجية.
 EN: Growth consulting is a service that helps a business find what is constraining its growth, decide which opportunities deserve priority, and act on a clear roadmap. Elite Maison delivers it for companies across GCC markets, tied to commercial results rather than strategy documents alone.
 
-**Audience heading (EN only)**
+**Audience heading**
+AR: لمن تناسب استشارات النمو؟
 EN: Who is growth consulting for?
 
-**Audience body (EN only)**
+**Audience body**
+AR: تناسب استشارات النمو الشركات التي ترى فرصاً لكن مواردها محدودة، لديها اهتمام من العملاء لكنه لا يتحول إلى إيراد، تخطط لدخول أسواق جديدة أو نظام الامتياز التجاري، أو حتى فرقها تتحرك دون أولويات مشتركة.
 EN: Growth consulting suits businesses that see opportunities but have limited resources, interest that does not convert into revenue, plans to enter new markets or franchises, or teams moving without shared priorities.
 
 ## Decision section
+**Eyebrow**
+AR: أي خدمة تحتاجون؟
+EN: Start with the commercial question
+
 **Title**
-AR: لكل تحدٍ مدخل مختلف.
+AR: أي خدمة من خدمات استشارات النمو تحتاجون؟
 EN: Which growth consulting service do you need?
 
 **Text**
-AR: معرفة ماهية السؤال تضمن دقة الجواب.
+AR: تقدم Elite Maison ثماني خدمات في استشارات النمو. تبدأ كل خدمة من سؤال تجاري محدد، لأن لكل تحدٍّ مدخلاً مختلفاً، ومعرفة ماهية السؤال تضمن دقة الجواب.
 EN: Elite Maison offers eight growth consulting services. Each starts with a specific commercial question, because every challenge has a different entry point.
 
-**How we deliver (EN only — gallery right insert)**
+**How we deliver (gallery flip card)**
+AR eyebrow: كيف نقدّم الخدمة
 EN eyebrow: How we deliver
+AR title: كيف تعمل استشارات Elite Maison مع عملائها؟
 EN title: How does Elite Maison consulting engagement work?
+AR body: تبدأ كل استشارة من السؤال التجاري، وتمر بأربع خطوات: نشخّص، نرتّب، ننفّذ، ثم نقيس ونحسّن، والمخرج خريطة طريق تغيّر ما يفعله فريقكم.
 EN body: Every engagement starts with the commercial question and follows four steps: Diagnose, Prioritize, Execute, and Measure & Improve. The outcome is a roadmap that changes what your team does, not a document filed after the presentation.
 
-**Grid lead (EN only)**
+**Grid lead**
+AR: إذا كان سؤالكم:
 EN: If Your Question Is:
 
 **Detail labels (EN only)**
@@ -635,46 +645,59 @@ EN: Best for:
 EN: The next step
 
 **Title**
-AR: إذا بقي السؤال غير واضح، فهنا نبدأ.
+AR: لستم متأكدين أي خدمة تحتاجون؟ ابدؤوا بجلسة تشخيص للنمو.
 EN: Not sure which service you need? Start with a growth diagnostic.
 
 **Text**
-AR: نبدأ من المسألة كما هي. ومنها تتحدد طريقة العمل.
+AR: إذا كان السؤال ما زال غير واضح، فهنا نبدأ، ننطلق من المسألة كما هي، ومنها تتحدد طريقة العمل.
 EN: If the question is still unclear, that is where we start. Tell us about your challenge, and we will define the right scope.
 
 **Button label**
+AR: احجزوا جلسة تشخيص للنمو
 EN: Book a growth diagnostic
 
-## Consulting FAQs (English page only; `faqEyebrow`, `faqTitle`, `EM.CONSULTING_FAQ`)
+**Phone button**
+AR: اتصلوا بنا على +971 55 540 0705
+
+## Consulting FAQs (`faqEyebrow`, `faqTitle`, `EM.CONSULTING_FAQ`)
 
 **Eyebrow**
 EN: FAQs
 
 **Title**
+AR: FAQ
 EN: Common questions about growth consulting
 
 **FAQ 1 question**
+AR: ما هي استشارات النمو؟
 EN: What is growth consulting?
 
 **FAQ 1 answer**
+AR: تساعد استشارات النمو الشركة على اكتشاف ما يقيّد نموها، وتحديد الأولويات، والعمل بخريطة طريق واضحة.
 EN: Growth consulting helps a business find what constrains its growth, set priorities, and act on a clear roadmap.
 
 **FAQ 2 question**
+AR: ما هي خدمات استشارات النمو التي تقدمها Elite Maison؟
 EN: What growth consulting services does Elite Maison offer?
 
 **FAQ 2 answer**
+AR: تقدم Elite Maison ثماني خدمات: تطوير الأعمال والنمو، تطوير المبيعات وتوليد الإيرادات، التوسع ودخول الأسواق، تطوير المنتجات ونماذج الأعمال، تطوير أنظمة الامتياز التجاري، تطوير مشاريع العلامات الخاصة، تصميم رحلة العميل وتحسين التجربة، والإدارة التنفيذية للنمو.
 EN: Eight: Growth & Business Development, Sales & Revenue Development, Market Expansion & Entry, Product & Business Model Development, Franchise Systems Development, Private Label Development, Customer Journey & Experience, and Executive Growth Management.
 
 **FAQ 3 question**
+AR: ما الفرق بين استشارات النمو ووكالة التسويق؟
 EN: What is the difference between growth consulting and a marketing agency?
 
 **FAQ 3 answer**
+AR: وكالة التسويق تسلّم حملات عادةً، أما استشارات النمو فتقرر ما الذي يُفعل أولاً ولماذا، وتقدم Elite Maison التنفيذ التسويقي أيضاً عندما تحتاجونه.
 EN: A marketing agency typically delivers campaigns. Growth consulting decides what to do first and why. Elite Maison also offers marketing execution when you need it.
 
 **FAQ 4 question**
+AR: هل تساعدوننا في دخول سوق جديد؟
 EN: Can you help us enter a new GCC market?
 
 **FAQ 4 answer**
+AR: نعم. نقيّم الجاهزية ومنطق الدخول قبل أن تلتزموا بالموارد، فمثلًا في مشروع Bin Ablan شمل الدخول كندا وعُمان والكويت والسعودية وليبيا.
 EN: Yes. We assess readiness and the logic of entry before you commit resources. Our work includes market entry across five countries.
 
 ## Capability 1 — Growth & Business Development
@@ -1002,11 +1025,15 @@ EN: Yes. Business Systems & Marketing Operations covers CRM systems, performance
 
 ## Hero
 **Title**
-AR: القطاع يغيّر السؤال قبل أن يغيّر الحل.
+AR: استشارات التسويق والنمو حسب القطاع في دول الخليج
 EN: Marketing and Growth Consulting by Industry in the GCC
 
+**Deck**
+AR: القطاع يغيّر السؤال قبل أن يغيّر الحل.
+EN: The sector changes the question before it changes the answer.
+
 **Lead**
-AR: طريقة الشراء، دورة القرار، القنوات، ومعايير الثقة تختلف من قطاع إلى آخر. لذلك نحافظ على انضباط واحد في التفكير، من دون نقل إجابة جاهزة من سوق إلى آخر.
+AR: تختلف طريقة الشراء، دورة القرار، القنوات وإشارات الثقة من قطاع إلى آخر، لذلك نحافظ على انضباط واحد في التفكير دون نقل إجابة جاهزة من سوق إلى آخر.
 
 **EN rich hero (page only)**
 EN eyebrow: Sector Experience
@@ -1168,16 +1195,19 @@ EN: This is a selected set of sectors, not a complete catalogue. The point is to
 ## Sectors closing CTA (English page; `ctaEyebrow`, `ctaTitle`, `ctaText`, `ctaLabel`)
 
 **Eyebrow**
-AR: ابدؤوا من سؤال القطاع، لا من اسمه.
+AR: ابدأ من السؤال داخل قطاعك
 EN: Start with your sector
 
 **Title**
-AR: استفسار صغير يجعل اختياركم للقطاع ضوءاً في سبيل النجاح
+AR: لست متأكد من أين يبدأ سؤال النمو في قطاعك؟ تحدث إلينا.
 EN: Not sure which growth question should come first?
 
 **Text**
-AR: نقرأ السوق والمرحلة ورحلة العميل، ثم نحدد أين يحتاج العمل إلى قرار أو تنفيذ أو كليهما.
+AR: نقرأ السوق، المرحلة ورحلة العميل، ثم نحدد أين يحتاج العمل إلى قرار أو تنفيذ أو كليهما.
 EN: Tell us what is happening in your market, customer journey or channels. We will help identify the decision that deserves attention first.
+
+**Button label**
+AR: أرسلوا استفساراً للاستشارة
 
 **Button label**
 EN: Send a consultation inquiry
@@ -1219,26 +1249,26 @@ EN: Yes. We work on the right channel, scalable coverage and an offer the brand 
 # 8. CASES / PROOF — REPLACE EXACTLY EXCEPT LOCKED PROOF FACTS
 
 ## Page hero
-The English Proof hero is rendered as eyebrow → H1 → supporting deck → two body paragraphs → primary and secondary action (`EM.COPY.cases.heroDeck`, `heroDesc1`, `heroDesc2`, `heroPrimaryCta`, `heroSecondaryCta`). The Arabic Proof hero keeps eyebrow → H1 → lead only.
+The Proof hero is rendered as eyebrow → H1 → supporting deck → two body paragraphs → primary and secondary action in both languages.
 
 **Eyebrow**
-AR: الدليل
+AR: دليل من العمل
 EN: Proof
 
 **Title**
-AR: تغييرات حدثت على ارض الواقع، قصص نجاح تُروى
+AR: دراسات حالة في التسويق والنمو من الخليج
 EN: Marketing and Growth Case Studies from the GCC
 
-**Deck** (English hero only)
+**Deck**
+AR: تغييرات حدثت على أرض الواقع، وقصص نجاح تُروى.
 EN: Changes made in the real world. Success stories worth telling.
 
-**Lead** (Arabic hero only)
-AR: كل حالة تبدأ بسؤال، وتنتهي بنتيجة يمكن إثباتها.
-
-**Description 1** (English hero only)
+**Description 1**
+AR: تعرض دراسات حالة Elite Maison كيف انتقلت شركات من سؤال تجاري إلى نتيجة قابلة للقياس.
 EN: Elite Maison's case studies show how businesses in the GCC moved from a commercial question to a measurable result.
 
-**Description 2** (English hero only)
+**Description 2**
+AR: كل حالة تبدأ بسؤال، وتنتهي بنتيجة يمكن إثباتها.
 EN: Every case begins with a question and ends with a result that can be proven.
 
 **Primary action** (English hero only)

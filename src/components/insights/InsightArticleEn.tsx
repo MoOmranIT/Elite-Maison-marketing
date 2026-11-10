@@ -9,6 +9,7 @@ import { toRoute } from "@/lib/routes";
 import { InsightArticleBody } from "@/components/insights/InsightArticleBody";
 import { InsightReadingRail, InsightReadingRailMobile } from "@/components/insights/InsightReadingRail";
 import { buildInsightNavItems } from "@/lib/insight-section-id";
+import { LatinRuns } from "@/lib/latin-runs";
 
 export type InsightArticleSectionEn = {
   heading: string;
@@ -48,6 +49,7 @@ export function InsightArticleEnView({
   article: InsightArticleEn;
 }) {
   const { t, loc, copy, lang } = useI18n();
+  const text = (value: string) => (lang === "ar" ? <LatinRuns text={value} /> : value);
   const quickAnswerId = `${item.id}-quick-answer`;
   const navItems = buildInsightNavItems(item.id, article.sections);
   const articleClass = [
@@ -70,20 +72,20 @@ export function InsightArticleEnView({
       <header className="insight-article-en__masthead">
         <div className="shell insight-article-en__masthead-inner">
           <p className="insight-article-en__meta">
-            <span>{loc(item.topic)}</span>
+            <span>{text(loc(item.topic))}</span>
             <span className="insight-article-en__meta-sep" aria-hidden="true">·</span>
-            <span>{loc(item.format)}</span>
+            <span>{text(loc(item.format))}</span>
           </p>
           <div className={`insight-article-en__masthead-layout${article.quickAnswer ? " insight-article-en__masthead-layout--split" : ""}`}>
             <div className="insight-article-en__title-block">
-              <h1>{article.h1}</h1>
-              {article.deck ? <p className="insight-article-en__deck">{article.deck}</p> : null}
-              <p className="insight-attribution">By Elite Maison</p>
+              <h1>{text(article.h1)}</h1>
+              {article.deck ? <p className="insight-article-en__deck">{text(article.deck)}</p> : null}
+              <p className="insight-attribution">{lang === "ar" ? text("بقلم Elite Maison") : "By Elite Maison"}</p>
             </div>
             {article.quickAnswer ? (
               <aside className="insight-article-en__quick-answer" aria-labelledby={quickAnswerId}>
-                <p className="insight-article-en__quick-label" id={quickAnswerId}>Quick answer</p>
-                <p className="insight-article-en__quick-text">{article.quickAnswer}</p>
+                <p className="insight-article-en__quick-label" id={quickAnswerId}>{lang === "ar" ? "إجابة مباشرة" : "Quick answer"}</p>
+                <p className="insight-article-en__quick-text">{text(article.quickAnswer)}</p>
               </aside>
             ) : null}
           </div>
@@ -96,7 +98,7 @@ export function InsightArticleEnView({
           <div className="insight-article-en__main">
             {article.introParagraphs?.length ? (
               <div className="insight-article-en__intro">
-                {article.introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {article.introParagraphs.map((paragraph) => <p key={paragraph}>{text(paragraph)}</p>)}
               </div>
             ) : null}
             <InsightArticleBody
@@ -107,7 +109,7 @@ export function InsightArticleEnView({
             {article.closingParagraphs?.length ? (
               <div className="insight-article-en__closing">
                 {article.closingParagraphs.map((paragraph) => (
-                  <p key={paragraph}><strong>{paragraph}</strong></p>
+                  <p key={paragraph}><strong>{text(paragraph)}</strong></p>
                 ))}
               </div>
             ) : null}
@@ -120,23 +122,25 @@ export function InsightArticleEnView({
                     to={toRoute(link.href, lang)}
                     key={link.href}
                   >
-                    <span>{link.label}</span>
-                    <Icon name="arrow" />
+                    <span>{text(link.label)}</span>
+                    <Icon name="arrow" rtl={lang === "ar"} />
                   </Link>
                 ))}
               </nav>
             ) : null}
 
-            <div className="insight-article-en__related-paths">
-              <GoldRule />
-              <RelatedPath id={item.id} kind="insight" />
-              {item.relatedCase ? (
-                <Go
-                  href={`case.html?id=${item.relatedCase}`}
-                  label={`${t("relatedCase")}: ${caseName(EM.CASES.find((entry: { id: string }) => entry.id === item.relatedCase), loc)}`}
-                />
-              ) : null}
-            </div>
+            {lang === "en" ? (
+              <div className="insight-article-en__related-paths">
+                <GoldRule />
+                <RelatedPath id={item.id} kind="insight" />
+                {item.relatedCase ? (
+                  <Go
+                    href={`case.html?id=${item.relatedCase}`}
+                    label={`${t("relatedCase")}: ${caseName(EM.CASES.find((entry: { id: string }) => entry.id === item.relatedCase), loc)}`}
+                  />
+                ) : null}
+              </div>
+            ) : null}
           </div>
           <InsightReadingRail items={navItems} articleId={item.id} />
         </div>
@@ -146,21 +150,22 @@ export function InsightArticleEnView({
         tone="strong"
         kicker={copy("insights", "ctaEyebrow")}
         title={copy("insights", "ctaTitle")}
+        text={lang === "ar" ? copy("insights", "ctaText") : undefined}
         href={`contact.html?source=insight:${item.id}`}
-        label={t("bookCta")}
+        label={copy("insights", "ctaLabel") || t("bookCta")}
       />
 
       {article.faq.length ? (
         <section className="section about-faq">
           <div className="shell">
-            <p className="kicker">FAQs</p>
+            <p className="kicker">{lang === "ar" ? "FAQ" : "FAQs"}</p>
             <hr className="gold-rule" />
-            <h2 className="about-faq__title">Common questions about this insight</h2>
+            <h2 className="about-faq__title">{lang === "ar" ? "أسئلة شائعة عن هذه الرؤية" : "Common questions about this insight"}</h2>
             <div className="about-faq__list">
               {article.faq.map((faqItem) => (
                 <details key={faqItem.question} className="about-faq__item">
-                  <summary className="about-faq__question">{faqItem.question}</summary>
-                  <p className="about-faq__answer">{faqItem.answer}</p>
+                  <summary className="about-faq__question">{text(faqItem.question)}</summary>
+                  <p className="about-faq__answer">{text(faqItem.answer)}</p>
                 </details>
               ))}
             </div>

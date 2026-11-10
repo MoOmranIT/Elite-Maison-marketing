@@ -12,6 +12,7 @@ import { GoldRule } from "@/components/ui-kit";
 
 import { useCompact } from "@/hooks/useHashSelect";
 
+import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 
 const SECTOR_IDS = (EM.SECTORS as { id: string }[]).map((item) => item.id);
@@ -29,7 +30,7 @@ type NavigatorMeta = {
 
 type RelatedLink = { text: string; href: string };
 
-type EnSectorDetail = {
+type SectorDetail = {
   title: string;
   detailQuestion: string;
   lead: string;
@@ -38,6 +39,9 @@ type EnSectorDetail = {
   focus: string;
   journeyLabel: string;
   journey: string;
+  proofLabel?: string;
+  proofBrand?: string;
+  proof?: string;
   relatedServicesLabel: string;
   relatedServices: RelatedLink[];
   relatedInsightLabel?: string;
@@ -53,14 +57,29 @@ function safeHash(hash: string) {
   }
 }
 
-function navigatorMeta(id: string): NavigatorMeta {
-  const map = EM.SECTORS_EN_NAVIGATOR as Record<string, NavigatorMeta>;
+function navigatorMeta(id: string, lang: "ar" | "en"): NavigatorMeta {
+  const map = (lang === "ar" ? EM.SECTORS_AR_NAVIGATOR : EM.SECTORS_EN_NAVIGATOR) as Record<string, NavigatorMeta>;
   return map[id] ?? { navigatorQuestion: "" };
 }
 
-function sectorDetail(id: string): EnSectorDetail | null {
-  const map = EM.SECTORS_EN_DETAIL as Record<string, EnSectorDetail>;
+function sectorDetail(id: string, lang: "ar" | "en"): SectorDetail | null {
+  const map = (lang === "ar" ? EM.SECTORS_AR_DETAIL : EM.SECTORS_EN_DETAIL) as Record<string, SectorDetail>;
   return map[id] ?? null;
+}
+
+function Mixed({ text, lang }: { text: string; lang: "ar" | "en" }) {
+  if (lang !== "ar") return text;
+  const parts = text.split(/(\([^)]*[A-Za-z][^)]*\))/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("(") && /[A-Za-z]/.test(part)) {
+      return (
+        <bdi key={index} dir="ltr">
+          {part}
+        </bdi>
+      );
+    }
+    return <LatinRuns key={index} text={part} />;
+  });
 }
 
 function sectorById(list: SectorItem[], id: string | null) {
@@ -77,7 +96,7 @@ function SectorDetailBody({
   index: number;
   lang: "ar" | "en";
 }) {
-  const detail = sectorDetail(sectorId);
+  const detail = sectorDetail(sectorId, lang);
   if (!detail) return null;
 
   return (
@@ -85,27 +104,49 @@ function SectorDetailBody({
       <p className="sectors-navigator__detail-num">{String(index + 1).padStart(2, "0")}</p>
 
       <h2 className="sectors-navigator__detail-title" id="sectors-navigator-detail-title">
-        {detail.title}
+        <Mixed text={detail.title} lang={lang} />
       </h2>
 
-      <h3 className="sectors-navigator__detail-question">{detail.detailQuestion}</h3>
+      <h3 className="sectors-navigator__detail-question">
+        <Mixed text={detail.detailQuestion} lang={lang} />
+      </h3>
 
       <GoldRule long />
 
-      <p className="sectors-navigator__lead">{detail.lead}</p>
+      <p className="sectors-navigator__lead">
+        <Mixed text={detail.lead} lang={lang} />
+      </p>
 
-      <p className="sectors-navigator__context">{detail.context}</p>
+      <p className="sectors-navigator__context">
+        <Mixed text={detail.context} lang={lang} />
+      </p>
 
       <div className="sectors-navigator__facts">
         <div className="sectors-navigator__fact">
           <p className="sectors-navigator__fact-label">{detail.focusLabel}</p>
-          <p className="sectors-navigator__fact-body">{detail.focus}</p>
+          <p className="sectors-navigator__fact-body">
+            <Mixed text={detail.focus} lang={lang} />
+          </p>
         </div>
         <div className="sectors-navigator__fact">
           <p className="sectors-navigator__fact-label">{detail.journeyLabel}</p>
-          <p className="sectors-navigator__fact-body">{detail.journey}</p>
+          <p className="sectors-navigator__fact-body">
+            <Mixed text={detail.journey} lang={lang} />
+          </p>
         </div>
       </div>
+
+      {detail.proof ? (
+        <div className="sectors-navigator__proof">
+          <p className="sectors-navigator__proof-label">{detail.proofLabel}</p>
+          <p className="sectors-navigator__proof-body">
+            {detail.proofBrand ? (
+              <bdi dir="ltr">{detail.proofBrand}:</bdi>
+            ) : null}{" "}
+            <Mixed text={detail.proof} lang={lang} />
+          </p>
+        </div>
+      ) : null}
 
       <div className="sectors-navigator__related">
         <p className="sectors-navigator__related-label">{detail.relatedServicesLabel}</p>
@@ -113,8 +154,10 @@ function SectorDetailBody({
           {detail.relatedServices.map((item) => (
             <li key={item.href}>
               <Link className="sectors-navigator__related-link" to={toRoute(item.href, lang)}>
-                <span>{item.text}</span>
-                <Icon name="arrow" className="sectors-navigator__related-link-icon" />
+                <span>
+                  <Mixed text={item.text} lang={lang} />
+                </span>
+                <Icon name="arrow" className="sectors-navigator__related-link-icon" rtl={lang === "ar"} />
               </Link>
             </li>
           ))}
@@ -125,8 +168,10 @@ function SectorDetailBody({
         <div className="sectors-navigator__insight">
           <p className="sectors-navigator__insight-label">{detail.relatedInsightLabel}</p>
           <Link className="sectors-navigator__insight-link" to={toRoute(detail.relatedInsight.href, lang)}>
-            <span>{detail.relatedInsight.text}</span>
-            <Icon name="arrow" className="sectors-navigator__insight-link-icon" />
+            <span>
+              <Mixed text={detail.relatedInsight.text} lang={lang} />
+            </span>
+            <Icon name="arrow" className="sectors-navigator__insight-link-icon" rtl={lang === "ar"} />
           </Link>
         </div>
       ) : null}
@@ -134,9 +179,9 @@ function SectorDetailBody({
   );
 }
 
-/** EN-only interactive sector index + detail stage. */
+/** Interactive sector index + detail stage. */
 export function SectorsNavigator() {
-  const { t, loc, lang } = useI18n();
+  const { t, loc, lang, copy } = useI18n();
 
   const list = EM.SECTORS as SectorItem[];
 
@@ -265,7 +310,7 @@ export function SectorsNavigator() {
 
             const isPreview = item.id === previewId && item.id !== committedId;
 
-            const rowQuestion = navigatorMeta(item.id).navigatorQuestion;
+            const rowQuestion = navigatorMeta(item.id, lang).navigatorQuestion;
 
             return (
               <li key={item.id} className="sectors-navigator__item">
@@ -285,14 +330,16 @@ export function SectorsNavigator() {
 
                   <span className="sectors-navigator__copy">
                     <span className="sectors-navigator__name">{loc(item.title)}</span>
-                    <span className="sectors-navigator__question">{rowQuestion}</span>
+                    <span className="sectors-navigator__question">
+                      {lang === "ar" ? <LatinRuns text={rowQuestion} /> : rowQuestion}
+                    </span>
                   </span>
 
                   <span className="sectors-navigator__trail" aria-hidden="true">
                     {isCommitted ? (
                       <Icon name="check" className="sectors-navigator__committed-mark" />
                     ) : (
-                      <span className="sectors-navigator__arrow">→</span>
+                      <span className="sectors-navigator__arrow">{lang === "ar" ? "←" : "→"}</span>
                     )}
                   </span>
                 </button>
@@ -318,7 +365,7 @@ export function SectorsNavigator() {
           </div>
 
           <p className="sectors-navigator__brand-wordmark">Elite Maison</p>
-          <p className="sectors-navigator__brand-hint">Hover to preview. Click to keep a sector open.</p>
+          <p className="sectors-navigator__brand-hint">{copy("sectors", "idleHint")}</p>
         </div>
 
         <div className="sectors-navigator__detail-surface" aria-hidden={isIdle}>

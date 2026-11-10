@@ -167,6 +167,15 @@ html[dir="ltr"] a:hover .hv-arrow { transform: translateX(3px); }
 .hv-four .shell { position: relative; }
 .hv-four .kicker { color: var(--gold); }
 .hv-four .intro { color: color-mix(in srgb, var(--ivory) 74%, transparent); }
+/* المقياس 16ch مضبوط على الجملة الإنجليزية. في العربية يفصل
+   Elite Maison و Four I's عن الجملة، فيُعرضان في سطر كامل. */
+html[dir="rtl"] .hv-four .hv-head h2 {
+  max-width: 36rem;
+  text-wrap: wrap;
+}
+html[dir="rtl"] .hv-four .hv-head h2 bdi {
+  white-space: nowrap;
+}
 
 .hv-four__grid {
   display: grid; grid-template-columns: 15rem minmax(0, 1fr);

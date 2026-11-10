@@ -5,6 +5,7 @@ import { EM } from "@/data/em.js";
 import { useI18n } from "@/context/language";
 import { Icon } from "@/components/Icon";
 import { CtaDirectContact, Go } from "@/components/ui-kit";
+import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 import { withLang } from "@/lib/i18n-path";
 import { caseName, casesArePublic } from "@/lib/em";
@@ -26,12 +27,24 @@ type CaseItem = {
 };
 
 type HomeLedgerRowEn = {
-  titleLine: string;
+  titleLine?: string;
+  titleBrand?: string;
+  titleIndustry?: string;
   bullets: { label: string; text: string }[];
+  metricUnit?: string;
+  award?: string;
 };
 
 const homeLedgerRowsEn =
   (EM.COPY.home as { ledgerRowsEn?: Record<string, HomeLedgerRowEn> }).ledgerRowsEn ?? {};
+const homeLedgerRowsAr =
+  (EM.COPY.home as { ledgerRowsAr?: Record<string, HomeLedgerRowEn> }).ledgerRowsAr ?? {};
+
+function HomeText({ text }: { text: string }) {
+  const { lang } = useI18n();
+  if (lang !== "ar") return <>{text}</>;
+  return <LatinRuns text={text} />;
+}
 
 type PillarItem = { id: string; ar: string; en: string; text: Loc; gloss: Loc };
 type SectorItem = { id: string; title: Loc; context: Loc; challenges: Loc };
@@ -67,12 +80,15 @@ export function ImpactLedger() {
           <p className="kicker">{copy("home", "proofEyebrow")}</p>
           <DrawRule long />
           <h2 id="hv-ledger-title">{copy("home", "casesTitle")}</h2>
+          {copy("home", "casesDeck") ? <p className="intro"><HomeText text={copy("home", "casesDeck")} /></p> : null}
           {!public_ && copy("home", "ledgerAnon") ? <p className="hv-note">{copy("home", "ledgerAnon")}</p> : null}
         </Reveal>
 
         <ul className="hv-ledger__list">
           {cases.map((item, i) => {
-            const ledgerEn = lang === "en" ? homeLedgerRowsEn[item.id] : undefined;
+            const ledger = lang === "en" ? homeLedgerRowsEn[item.id] : homeLedgerRowsAr[item.id];
+            const metricUnit = ledger?.metricUnit || (item.metric ? loc(item.metric.unit) : "");
+            const award = ledger?.award || loc(item.proof);
             return (
             <li key={item.id}>
               <Reveal delay={i * 0.06}>
@@ -82,20 +98,27 @@ export function ImpactLedger() {
                   <span className="hv-ledger__metric">
                     {item.metric ? (
                       <>
-                        <span className="hv-ledger__value"><CountUp value={item.metric.value} /></span>
-                        <span className="hv-ledger__unit">{loc(item.metric.unit)}</span>
+                        <span className="hv-ledger__value"><bdi dir="ltr"><CountUp value={item.metric.value} /></bdi></span>
+                        <span className="hv-ledger__unit">{metricUnit}</span>
                       </>
                     ) : (
-                      <span className="hv-ledger__award">{loc(item.proof)}</span>
+                      <span className="hv-ledger__award"><HomeText text={award} /></span>
                     )}
                   </span>
 
                   <span className="hv-ledger__body">
-                    <strong>{ledgerEn ? ledgerEn.titleLine : caseName(item, loc)}</strong>
-                    {ledgerEn ? (
-                      ledgerEn.bullets.map((bullet) => (
+                    <strong>
+                      {ledger?.titleBrand ? (
+                        <>
+                          <bdi dir="ltr">{ledger.titleBrand}</bdi>
+                          {ledger.titleIndustry ? <> · {ledger.titleIndustry}</> : null}
+                        </>
+                      ) : ledger?.titleLine ? ledger.titleLine : caseName(item, loc)}
+                    </strong>
+                    {ledger ? (
+                      ledger.bullets.map((bullet) => (
                         <span key={bullet.label} className="hv-ledger__q">
-                          {bullet.label}: {bullet.text}
+                          {bullet.label}: <HomeText text={bullet.text} />
                         </span>
                       ))
                     ) : (
@@ -145,6 +168,7 @@ export function FourIsSection() {
   const pillars = EM.PILLARS as PillarItem[];
   /* نصوص Four I's الخاصة بالصفحة الرئيسية — EM.PILLARS مشترك مع /about ولا يُعدَّل هنا */
   const fourTexts = (EM.COPY.home as { fourTexts?: Record<string, Loc> }).fourTexts ?? {};
+  const fourOutputs = (EM.COPY.home as { fourOutputs?: Record<string, Loc> }).fourOutputs ?? {};
   const { index, setIndex, move } = useSelection(pillars.length);
   const active = pillars[index];
   const reduce = useReducedMotion() === true;
@@ -179,9 +203,11 @@ export function FourIsSection() {
 
         <div className="hv-four__main">
           <Reveal className="hv-head">
-            <p className="kicker" dir="ltr">{copy("home", "fourSectionKicker")}</p>
+            <p className="kicker"><bdi dir="ltr">{copy("home", "fourSectionKicker")}</bdi></p>
             <DrawRule long />
-            <h2 id="hv-four-title">{copy("home", "trustLabel")}</h2>
+            <h2 id="hv-four-title"><HomeText text={copy("home", "trustLabel")} /></h2>
+            {copy("home", "fourDeck") ? <p className="intro"><HomeText text={copy("home", "fourDeck")} /></p> : null}
+            {copy("home", "fourLead") ? <p className="intro"><HomeText text={copy("home", "fourLead")} /></p> : null}
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -200,7 +226,7 @@ export function FourIsSection() {
                   id={`hv-four-btn-${item.id}`}
                   className="hv-four__dot"
                   aria-pressed={i === index}
-                  aria-label={`${i + 1}. ${item.gloss ? loc(item.gloss) : item.en}`}
+                  aria-label={`${i + 1}. ${fourOutputs[item.id] ? loc(fourOutputs[item.id]) : item.gloss ? loc(item.gloss) : item.en}`}
                   onClick={() => setIndex(i)}
                   onKeyDown={onKey}
                 >
@@ -221,9 +247,15 @@ export function FourIsSection() {
                 exit={reduce ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.4, ease: EASE }}
               >
-                <p className="hv-four__term" dir="ltr">{active.en}</p>
-                {active.gloss ? <p className="hv-four__gloss">{loc(active.gloss)}</p> : null}
-                <p className="hv-four__text">{fourTexts[active.id] ? loc(fourTexts[active.id]) : loc(active.text)}</p>
+                <p className="hv-four__term"><bdi dir="ltr">{active.en}</bdi></p>
+                {(fourOutputs[active.id] || active.gloss) ? (
+                  <p className="hv-four__gloss">
+                    <HomeText text={fourOutputs[active.id] ? loc(fourOutputs[active.id]) : loc(active.gloss)} />
+                  </p>
+                ) : null}
+                <p className="hv-four__text">
+                  <HomeText text={fourTexts[active.id] ? loc(fourTexts[active.id]) : loc(active.text)} />
+                </p>
                 {copy("home", "fourOrder") ? (
                   <p className="hv-four__order">
                     {copy("home", "fourOrder")} <b dir="ltr">{pad(index + 1)}</b> / <b dir="ltr">{pad(pillars.length)}</b>
@@ -329,9 +361,12 @@ export function TwoPaths() {
             <p className="kicker">{copy("home", "pathsEyebrow")}</p>
           ) : null}
           <DrawRule />
-          <h2 id="hv-two-title">{copy("home", "capTitle")}</h2>
+          <h2 id="hv-two-title"><HomeText text={copy("home", "capTitle")} /></h2>
           {copy("home", "capText") ? (
-            <p className="intro">{copy("home", "capText")}</p>
+            <p className="intro"><HomeText text={copy("home", "capText")} /></p>
+          ) : null}
+          {copy("home", "pathsNote") ? (
+            <p className="intro"><HomeText text={copy("home", "pathsNote")} /></p>
           ) : null}
         </Reveal>
         <div className="hv-two__grid">
@@ -368,6 +403,8 @@ type HomeSectorEn = { title: string; description: string };
 
 const homeSectorsEn =
   (EM.COPY.home as { homeSectorsEn?: Record<string, HomeSectorEn> }).homeSectorsEn ?? {};
+const homeSectorsAr =
+  (EM.COPY.home as { homeSectorsAr?: Record<string, HomeSectorEn> }).homeSectorsAr ?? {};
 
 export function SectorsSection() {
   const { loc, copy, lang } = useI18n();
@@ -387,7 +424,7 @@ export function SectorsSection() {
 
         <ul className="hv-sectors__grid">
           {list.map((item, i) => {
-            const homeEn = lang === "en" ? homeSectorsEn[item.id] : undefined;
+            const homeEn = lang === "en" ? homeSectorsEn[item.id] : homeSectorsAr[item.id];
             return (
             <li key={item.id}>
               <Reveal delay={i * 0.05}>
@@ -418,7 +455,7 @@ export function SectorsSection() {
  * ======================================================================== */
 export function ClosingSection() {
   const { t, copy, lang } = useI18n();
-  const contact = EM.CONFIG.contact as { email: string; phone: string; whatsappHref: string };
+  const contact = EM.CONFIG.contact as { email: string; phone: string; phoneHref?: string; whatsappHref: string };
   const inquiryHref = `${withLang("/contact", lang)}?path=inquiry`;
 
   return (
@@ -427,8 +464,9 @@ export function ClosingSection() {
         <Reveal className="hv-head">
           <p className="kicker">{copy("home", "closeEyebrow")}</p>
           <DrawRule long />
-          <h2 id="hv-close-title">{copy("home", "closeTitle")}</h2>
-          <p className="intro">{copy("home", "closeText")}</p>
+          <h2 id="hv-close-title"><HomeText text={copy("home", "closeTitle")} /></h2>
+          {copy("home", "closeDeck") ? <p className="intro"><HomeText text={copy("home", "closeDeck")} /></p> : null}
+          <p className="intro"><HomeText text={copy("home", "closeText")} /></p>
           {(copy("home", "closeNote") || copy("home", "statementText")) ? (
             <p className="hv-note">{copy("home", "closeNote") || copy("home", "statementText")}</p>
           ) : null}
@@ -436,7 +474,7 @@ export function ClosingSection() {
 
         <Reveal className="hv-close__actions" delay={0.08}>
           <Link className="btn btn--gold" to={withLang("/contact", lang)}>
-            {t("bookCta")} <Icon name="arrow" rtl={lang === "ar"} />
+            {copy("home", "closeCta") || t("bookCta")} <Icon name="arrow" rtl={lang === "ar"} />
           </Link>
           {copy("home", "closeSecondary") ? (
             <Link className="btn btn--ghost" to={inquiryHref}>
@@ -447,25 +485,45 @@ export function ClosingSection() {
           {lang === "en" ? (
             <CtaDirectContact className="cta-direct--close" />
           ) : (
-            <>
-              {copy("home", "closeChannels") ? (
-                <p className="hv-close__chan-label">{copy("home", "closeChannels")}</p>
-              ) : null}
-              <ul className="hv-close__channels">
-                <li>
-                  <a href={contact.whatsappHref} rel="noreferrer">
-                    <Icon name="whatsapp" rtl={lang === "ar"} /><span dir="ltr">{contact.phone}</span>
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${contact.email}`}>
-                    <Icon name="mail" rtl={lang === "ar"} /><span dir="ltr">{contact.email}</span>
-                  </a>
-                </li>
-              </ul>
-            </>
+            <div className="cta-direct cta-direct--close">
+              <p className="cta-direct__label">تفضلون الاتصال؟</p>
+              <p className="cta-direct__line">
+                <a href={contact.phoneHref || `tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr">{contact.phone}</a>
+                {" · "}
+                <a href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a>
+              </p>
+            </div>
           )}
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+type HomeFaqItem = { id: string; question: Loc; answer: Loc };
+
+export function HomeFaq() {
+  const { loc } = useI18n();
+  const items = ((EM as { HOME_FAQ?: HomeFaqItem[] }).HOME_FAQ ?? []).filter(
+    (item) => loc(item.question) && loc(item.answer)
+  );
+  if (!items.length) return null;
+
+  return (
+    <section className="section about-faq">
+      <div className="shell">
+        <div className="about-faq__list">
+          {items.map((item) => (
+            <details key={item.id} className="about-faq__item">
+              <summary className="about-faq__question">
+                <HomeText text={loc(item.question)} />
+              </summary>
+              <p className="about-faq__answer">
+                <HomeText text={loc(item.answer)} />
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

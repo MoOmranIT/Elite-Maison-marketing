@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { useI18n } from "@/context/language";
 import { Icon } from "@/components/Icon";
 import { EnCaseStudyArt } from "@/components/cases/EnCaseStudyArt";
-import { enStudyField, getEnCaseStudy } from "@/lib/cases-en-study";
+import { getEnCaseStudy, studyField } from "@/lib/cases-en-study";
+import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 
 type CaseItem = {
@@ -16,16 +17,17 @@ type Props = {
 
 export function CasesFurtherEn({ items }: Props) {
   const { lang } = useI18n();
+  const text = (value: string) => (lang === "ar" ? <LatinRuns text={value} /> : value);
 
   return (
     <div className="cases-further-en">
       <ol className="cases-further-en__list editorial-list">
         {items.map((item, i) => {
           const study = getEnCaseStudy(item.id);
-          const context = study ? enStudyField(item.id, "context") : "";
-          const title = study ? enStudyField(item.id, "previewTitle") : "";
-          const preview = study ? enStudyField(item.id, "previewDescription") : "";
-          const proof = study?.proofHighlight?.en ?? "";
+          const context = study ? studyField(item.id, "context", lang) : "";
+          const title = study ? studyField(item.id, "previewTitle", lang) : "";
+          const preview = study ? studyField(item.id, "previewDescription", lang) : "";
+          const proof = study ? studyField(item.id, "proofHighlight", lang) : "";
           const image = study?.image?.en;
           const hasMedia = Boolean(image?.src);
 
@@ -39,10 +41,10 @@ export function CasesFurtherEn({ items }: Props) {
               >
                 <span className="num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="cases-further-en__body editorial-row__body">
-                  {context ? <span className="kicker">{context}</span> : null}
-                  {title ? <h3 className="cases-further-en__title">{title}</h3> : null}
-                  {preview ? <span className="cases-further-en__preview">{preview}</span> : null}
-                  {proof ? <span className="cases-further-en__proof editorial-row__out">{proof}</span> : null}
+                  {context ? <span className="kicker">{text(context)}</span> : null}
+                  {title ? <h3 className="cases-further-en__title">{text(title)}</h3> : null}
+                  {preview ? <span className="cases-further-en__preview">{text(preview)}</span> : null}
+                  {proof ? <span className="cases-further-en__proof editorial-row__out">{text(proof)}</span> : null}
                 </span>
                 {hasMedia && image ? (
                   <span className="cases-further-en__media">
@@ -53,7 +55,7 @@ export function CasesFurtherEn({ items }: Props) {
                     />
                   </span>
                 ) : null}
-                <Icon name="arrow" rtl={false} />
+                <Icon name="arrow" rtl={lang === "ar"} />
               </Link>
             </li>
           );
