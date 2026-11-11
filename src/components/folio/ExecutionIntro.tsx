@@ -1,15 +1,24 @@
 import { useI18n } from "@/context/language";
+import { LatinRuns } from "@/lib/latin-runs";
 
 /** First-word lead typography; full `title` string stays the accessible heading text. */
-function DefinitionTitle({ title }: { title: string }) {
+function DefinitionTitle({ title, id }: { title: string; id?: string }) {
+  const { lang } = useI18n();
+  if (lang === "ar") {
+    return (
+      <h2 id={id} className="execution-definition__title execution-definition__title--ar">
+        <LatinRuns text={title} />
+      </h2>
+    );
+  }
   const space = title.indexOf(" ");
   if (space <= 0) {
-    return <h2 className="execution-definition__title">{title}</h2>;
+    return <h2 id={id} className="execution-definition__title">{title}</h2>;
   }
   const lead = title.slice(0, space);
   const rest = title.slice(space);
   return (
-    <h2 className="execution-definition__title">
+    <h2 id={id} className="execution-definition__title">
       <span className="execution-definition__title-lead">{lead}</span>
       <span className="execution-definition__title-rest">{rest}</span>
     </h2>
@@ -20,18 +29,18 @@ function DefinitionTitle({ title }: { title: string }) {
 export function ExecutionDefinition() {
   const { copy } = useI18n();
   return (
-    <section className="execution-definition" aria-label="Marketing execution defined">
+    <section className="execution-definition" aria-labelledby="execution-definition-title">
       <div className="shell">
         <div className="execution-definition__frame" data-reveal="clip">
           <div className="execution-definition__grid">
             <article className="execution-definition__item">
-              <DefinitionTitle title={copy("execution", "definitionTitle")} />
-              <p className="execution-definition__body">{copy("execution", "definitionText")}</p>
+              <DefinitionTitle id="execution-definition-title" title={copy("execution", "definitionTitle")} />
+              <p className="execution-definition__body"><Body text={copy("execution", "definitionText")} /></p>
             </article>
             <div className="execution-definition__divider" aria-hidden="true" />
             <article className="execution-definition__item execution-definition__item--contrast">
               <DefinitionTitle title={copy("execution", "differenceTitle")} />
-              <p className="execution-definition__body">{copy("execution", "differenceText")}</p>
+              <p className="execution-definition__body"><Body text={copy("execution", "differenceText")} /></p>
             </article>
           </div>
         </div>
@@ -40,7 +49,12 @@ export function ExecutionDefinition() {
   );
 }
 
-/** EN-only compact chapter opener before execution service modules. */
+function Body({ text }: { text: string }) {
+  const { lang } = useI18n();
+  return lang === "ar" ? <LatinRuns text={text} /> : text;
+}
+
+/** Compact chapter opener before execution service modules. */
 export function ExecutionServicesIntro() {
   const { copy } = useI18n();
   return (

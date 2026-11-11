@@ -402,7 +402,11 @@ try {
     });
     assert(leaked.length === 0, `raw-key ${route.path}`, leaked.join(","));
 
-    const unknownHashes = head.hashes.filter((href) => !KNOWN_HASHES.includes(href));
+    const unknownHashes = head.hashes.filter((href) => {
+      if (KNOWN_HASHES.includes(href)) return false;
+      if (/^#insight-[a-z0-9-]+$/.test(href)) return false;
+      return true;
+    });
     assert(unknownHashes.length === 0, `hash-target ${route.path}`, unknownHashes.join(","));
 
     await runAxe(page, route.path, route.lang);
@@ -423,13 +427,15 @@ try {
   for (const home of [
     {
       path: "/ar",
-      cta: "تواصل معنا",
-      years: "سنة خبرة",
-      markets: "خبرة في أسواق الخليج",
-      consult: "استكشفوا الاستشارات",
-      exec: "استكشفوا التنفيذ",
+      cta: "احجزوا جلسة تشخيص للنمو",
+      credStrip: "أكثر من 18 سنة خبرة في أسواق الخليج",
+      ledgerEyebrow: "أدلة من العمل",
+      ledgerTitle: "ما النتائج التي حققناها لعملائنا؟",
+      consult: "استكشفوا استشارات النمو",
+      exec: "استكشفوا التنفيذ التسويقي",
       method: ["نشخّص", "نرتّب", "ننفّذ", "نقيس ونحسّن"],
-      forbid: ["Diagnose", "Prioritize", "Execute", "Measure & Improve"]
+      forbid: ["Diagnose", "Prioritize", "Execute", "Measure & Improve"],
+      proofCta: true
     },
     {
       path: "/en",
@@ -479,11 +485,22 @@ try {
     assert(homeState.italic === "normal", `home-italic ${home.path}`, homeState.italic);
     for (const title of home.method) assert(homeState.text.includes(title), `home-method ${home.path}`, title);
     for (const title of home.forbid) assert(!homeState.text.includes(title), `home-method-en ${home.path}`, title);
-    await page.locator(".folio-hero button.go").click();
-    await page.waitForSelector("#contact-dock-panel", { timeout: 4000 });
-    assert(true, `home-dock ${home.path}`, "");
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(200);
+    if (home.proofCta) {
+      await page.locator(".folio-hero button.go").click();
+      await page.waitForFunction(() => {
+        const el = document.getElementById("proof");
+        if (!el) return false;
+        return el.getBoundingClientRect().top < 180;
+      });
+      assert(true, `home-proof ${home.path}`, "");
+      await page.evaluate(() => window.scrollTo(0, 0));
+    } else {
+      await page.locator(".folio-hero button.go").click();
+      await page.waitForSelector("#contact-dock-panel", { timeout: 4000 });
+      assert(true, `home-dock ${home.path}`, "");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+    }
   }
 
   /* ----------------------------------------------------------- user journeys */

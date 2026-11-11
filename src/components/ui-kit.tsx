@@ -4,6 +4,7 @@ import { EM } from "@/data/em.js";
 import { useI18n } from "@/context/language";
 import { toRoute } from "@/lib/routes";
 import { Dots, Icon } from "@/components/Icon";
+import { LatinRuns, RtlBrandLead } from "@/lib/latin-runs";
 import { LogoChamber } from "@/components/LogoChamber";
 import { AtlasVisual, ProofVisual, QuietVisual, RouteVisual, SystemVisual } from "@/components/folio/HeroVisual";
 
@@ -43,7 +44,28 @@ const SECTORS_HERO_SRCSET = [
   `${SECTORS_HERO_BASE}-1448.webp 1448w`
 ].join(", ");
 
+const PROOF_HERO_BASE = "/assets/images/proof/proof-hero";
+const PROOF_HERO_SRCSET = [
+  `${PROOF_HERO_BASE}-384.webp 384w`,
+  `${PROOF_HERO_BASE}-512.webp 512w`,
+  `${PROOF_HERO_BASE}-768.webp 768w`,
+  `${PROOF_HERO_BASE}-1024.webp 1024w`,
+  `${PROOF_HERO_BASE}-1280.webp 1280w`,
+  `${PROOF_HERO_BASE}-1448.webp 1448w`
+].join(", ");
+
+const INSIGHTS_HERO_BASE = "/assets/images/insights/insights-hero";
+const INSIGHTS_HERO_SRCSET = [
+  `${INSIGHTS_HERO_BASE}-384.webp 384w`,
+  `${INSIGHTS_HERO_BASE}-512.webp 512w`,
+  `${INSIGHTS_HERO_BASE}-768.webp 768w`,
+  `${INSIGHTS_HERO_BASE}-1024.webp 1024w`
+].join(", ");
+
 const HERO_ART_SIZES = "(max-width: 820px) min(100vw - 2.5rem, 80rem), min(40vw, 36rem)";
+/** EN Insights hero slot: stacked shell below 820px; ~46% of the 1.08/0.92 grid above it. */
+const INSIGHTS_HERO_SIZES =
+  "(max-width: 700px) min(21.25rem, calc(100vw - 1.5rem)), (max-width: 820px) min(34rem, calc(100vw - 2.5rem - 5.5rem)), min(36rem, calc((min(100vw - 2.5rem, 80rem) - 3.25rem) * 0.46))";
 
 /** Execution EN hero — 4:3 responsive WebP (width descriptors; no height:100% on img). */
 function ExecutionHeroArt({ alt }: { alt: string }) {
@@ -58,6 +80,52 @@ function ExecutionHeroArt({ alt }: { alt: string }) {
           sizes={HERO_ART_SIZES}
           width={1448}
           height={1086}
+          alt={alt}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+    </figure>
+  );
+}
+
+/** Proof EN hero — 4:3 responsive WebP (same sizing guards as Execution hero). */
+function ProofHeroArt({ alt }: { alt: string }) {
+  return (
+    <figure className="proof-hero-art">
+      <picture>
+        <source type="image/webp" srcSet={PROOF_HERO_SRCSET} sizes={HERO_ART_SIZES} />
+        <img
+          className="proof-hero-art__img"
+          src={`${PROOF_HERO_BASE}-1448.webp`}
+          srcSet={PROOF_HERO_SRCSET}
+          sizes={HERO_ART_SIZES}
+          width={1448}
+          height={1086}
+          alt={alt}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+    </figure>
+  );
+}
+
+/** EN Insights index hero — source 1024×768 (4:3). No upscaled files above the source. */
+function InsightsHeroArt({ alt }: { alt: string }) {
+  return (
+    <figure className="insights-hero-art">
+      <picture>
+        <source type="image/webp" srcSet={INSIGHTS_HERO_SRCSET} sizes={INSIGHTS_HERO_SIZES} />
+        <img
+          className="insights-hero-art__img"
+          src={`${INSIGHTS_HERO_BASE}-1024.webp`}
+          srcSet={INSIGHTS_HERO_SRCSET}
+          sizes={INSIGHTS_HERO_SIZES}
+          width={1024}
+          height={768}
           alt={alt}
           loading="eager"
           fetchPriority="high"
@@ -204,7 +272,7 @@ export function Go({ href, label, iconName }: { href: string; label: string; ico
       {iconName ? (
         <span className="icon-well icon-well--sm"><Icon name={iconName} rtl={lang === "ar"} /></span>
       ) : null}
-      <span>{label}</span>
+      <span>{lang === "ar" ? <LatinRuns text={label} /> : label}</span>
       <Icon name="arrow" rtl={lang === "ar"} />
     </Link>
   );
@@ -221,13 +289,15 @@ export function SectionIntro({
   text?: string;
   wide?: boolean;
 }) {
+  const { lang } = useI18n();
   const showKicker = kicker && kicker.trim() && kicker.trim() !== title.trim() ? kicker : null;
+  const copyText = (value: string) => (lang === "ar" ? <LatinRuns text={value} /> : value);
   return (
     <header className={`head${wide ? " head--wide" : ""}`} data-reveal="clip">
-      {showKicker ? <p className="kicker">{showKicker}</p> : null}
+      {showKicker ? <p className="kicker">{copyText(showKicker)}</p> : null}
       <GoldRule />
-      <h2>{title}</h2>
-      {text ? <p className="intro">{text}</p> : null}
+      <h2>{copyText(title)}</h2>
+      {text ? <p className="intro">{copyText(text)}</p> : null}
     </header>
   );
 }
@@ -259,7 +329,8 @@ export function CtaBand({
   label,
   kicker,
   tone,
-  text
+  text,
+  secondary
 }: {
   title: string;
   href: string;
@@ -267,6 +338,7 @@ export function CtaBand({
   kicker?: string;
   tone?: "strong" | "sand" | "ink";
   text?: string;
+  secondary?: { href: string; label: string };
 }) {
   const { lang } = useI18n();
   const cls = tone === "strong"
@@ -274,19 +346,42 @@ export function CtaBand({
     : tone === "ink"
       ? "section section--ink"
       : "section section--sand";
+  const labelNode = (value: string) => {
+    if (lang !== "ar") return value;
+    const phone = value.match(/^(.*?)(\+\d[\d\s]+)$/);
+    if (!phone) return <LatinRuns text={value} />;
+    return (
+      <>
+        {phone[1]}
+        <bdi dir="ltr">{phone[2].trim()}</bdi>
+      </>
+    );
+  };
+  const secondaryLink = secondary ? (
+    /^(mailto:|tel:|https?:)/.test(secondary.href) ? (
+      <a className="btn btn--ghost" href={secondary.href}>
+        {labelNode(secondary.label)}
+      </a>
+    ) : (
+      <Link className="btn btn--ghost" to={toRoute(secondary.href, lang)}>
+        {labelNode(secondary.label)} <Icon name="arrow" rtl={lang === "ar"} />
+      </Link>
+    )
+  ) : null;
   return (
     <section className={cls}>
       <div className="shell cta-band cta-band--folio">
         <div className="head">
-          {kicker ? <p className="kicker">{kicker}</p> : null}
+          {kicker ? <p className="kicker">{labelNode(kicker)}</p> : null}
           <GoldRule />
-          <h2>{title}</h2>
-          {text ? <p className="close-text">{text}</p> : null}
+          <h2>{labelNode(title)}</h2>
+          {text ? <p className="close-text">{labelNode(text)}</p> : null}
         </div>
         <div className="cta-band__actions">
           <Link className="btn btn--gold" to={toRoute(href, lang)}>
-            {label} <Icon name="arrow" rtl={lang === "ar"} />
+            {labelNode(label)} <Icon name="arrow" rtl={lang === "ar"} />
           </Link>
+          {secondaryLink}
           <CtaDirectContact />
         </div>
       </div>
@@ -300,9 +395,16 @@ export type PageHeroAction = {
   variant?: "primary" | "secondary";
 };
 
+export type PageHeroTitleRtl = {
+  pre: string;
+  brand: string;
+  line2: string;
+};
+
 export function PageHero({
   kicker,
   title,
+  titleRtl,
   lead,
   deck,
   body,
@@ -314,6 +416,8 @@ export function PageHero({
 }: {
   kicker: string;
   title: string;
+  /** Arabic two-line H1: «pre Brand:» then line2 — avoids BiDi reordering in one string. */
+  titleRtl?: PageHeroTitleRtl;
   lead?: string;
   /** Optional line between H1 and lead/body — subordinate to title, above body copy. */
   deck?: string;
@@ -323,8 +427,8 @@ export function PageHero({
   actions?: PageHeroAction[];
   variant?: "quiet" | "system" | "story" | "hush" | "editorial" | "service" | "proof" | "conversion";
   iconName?: string;
-  visual?: "none" | "chamber" | "route" | "system" | "atlas" | "proof" | "quiet" | "image" | "executionArt" | "sectorsArt";
-  /** Alt text when `visual="image"` (About), `visual="executionArt"` (Execution EN), or `visual="sectorsArt"` (Sectors EN). */
+  visual?: "none" | "chamber" | "route" | "system" | "atlas" | "proof" | "quiet" | "image" | "executionArt" | "sectorsArt" | "proofArt" | "insightsArt";
+  /** Alt text when `visual="image"` (About), `visual="executionArt"` (Execution EN), `visual="sectorsArt"` (Sectors EN), `visual="proofArt"` (Proof EN), or `visual="insightsArt"` (Insights EN). */
   imageAlt?: string;
 }) {
   const { lang } = useI18n();
@@ -339,26 +443,45 @@ export function PageHero({
     : media === "image" && imageAlt ? <AboutHeroRevealImage alt={imageAlt} />
     : media === "executionArt" && imageAlt ? <ExecutionHeroArt alt={imageAlt} />
     : media === "sectorsArt" && imageAlt ? <SectorsHeroArt alt={imageAlt} />
+    : media === "proofArt" && imageAlt ? <ProofHeroArt alt={imageAlt} />
+    : media === "insightsArt" && imageAlt ? <InsightsHeroArt alt={imageAlt} />
     : null;
   const richCopy = Boolean(deck || (body && body.length));
+  const useRtlTitle = lang === "ar" && titleRtl;
   return (
     <header
       className={`hero hero-${variant} hero-${resolved}${richCopy ? " hero--rich-copy" : ""}${media !== "none" && media !== "chamber" ? ` hero--${media}` : ""}`}
     >
       <div className={`shell hero__grid${figure ? "" : " hero__grid--solo"}`}>
-        <div className="hero-seq">
+        <div className="hero-seq" dir={lang === "ar" ? "rtl" : undefined}>
           <p className="kicker kicker-row">
             {iconName ? (
               <span className="icon-well icon-well--sm"><Icon name={iconName} rtl={lang === "ar"} /></span>
             ) : null}
-            {kicker}
+            {lang === "ar" ? <LatinRuns text={kicker} /> : kicker}
           </p>
           <GoldRule />
-          <h1 className="hero__title"><span className="hero__ink">{title}</span></h1>
-          {deck ? <p className="hero__deck">{deck}</p> : null}
-          {lead ? <p className="lead">{lead}</p> : null}
+          <h1
+            className={`hero__title${useRtlTitle ? " hero__title--rtl-split" : ""}`}
+            dir={lang === "ar" ? "rtl" : undefined}
+            lang={useRtlTitle ? "ar" : undefined}
+            aria-label={useRtlTitle ? `${titleRtl.pre} ${titleRtl.brand} ${titleRtl.line2}` : undefined}
+          >
+            {useRtlTitle ? (
+              <>
+                <span className="hero__title-line hero__title-line--lead hero__ink">
+                  <RtlBrandLead pre={titleRtl.pre} brand={titleRtl.brand} />
+                </span>
+                <span className="hero__title-line hero__ink">{titleRtl.line2}</span>
+              </>
+            ) : (
+              <span className="hero__ink">{lang === "ar" ? <LatinRuns text={title} /> : title}</span>
+            )}
+          </h1>
+          {deck ? <p className="hero__deck">{lang === "ar" ? <LatinRuns text={deck} /> : deck}</p> : null}
+          {lead ? <p className="lead">{lang === "ar" ? <LatinRuns text={lead} /> : lead}</p> : null}
           {body?.map((paragraph, index) => (
-            <p className="hero__desc" key={index}>{paragraph}</p>
+            <p className="hero__desc" key={index}>{lang === "ar" ? <LatinRuns text={paragraph} /> : paragraph}</p>
           ))}
           {actions?.length ? (
             <div className="hero-actions">

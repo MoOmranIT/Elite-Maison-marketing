@@ -1,14 +1,16 @@
 import { useState, type FocusEvent } from "react";
 import { useI18n } from "@/context/language";
+import { LatinRuns } from "@/lib/latin-runs";
 
 const BRAND_IN_TITLE = "Elite Maison";
 
 export function ExecutionDeliveryFlip() {
-  const { copy } = useI18n();
+  const { copy, lang } = useI18n();
   const [deliveryFlipped, setDeliveryFlipped] = useState(false);
-
+  const tx = (text: string) => (lang === "ar" ? <LatinRuns text={text} /> : text);
   const deliveryTitleFull = copy("execution", "deliveryTitle");
   const deliveryDescription = copy("execution", "deliveryDescription");
+  if (!deliveryTitleFull) return null;
   const brandIndex = deliveryTitleFull.indexOf(BRAND_IN_TITLE);
   const deliveryTitleLead = brandIndex >= 0 ? deliveryTitleFull.slice(0, brandIndex).trim() : deliveryTitleFull;
   const deliveryTitleTrail =
@@ -45,11 +47,11 @@ export function ExecutionDeliveryFlip() {
             <div className="execution-delivery__plane">
               <div className="execution-delivery__face execution-delivery__face--front">
                 <div className="execution-delivery__surface execution-delivery__surface--front">
-                  <p className="execution-delivery__eyebrow kicker">{copy("execution", "deliveryEyebrow")}</p>
-                  <div className="execution-delivery__headline" aria-hidden="true">
-                    <span className="execution-delivery__headline-lead">{deliveryTitleLead}</span>
+                  <p className="execution-delivery__eyebrow kicker">{tx(copy("execution", "deliveryEyebrow"))}</p>
+                  <div className="execution-delivery__headline" dir={lang === "ar" ? "rtl" : undefined} aria-hidden="true">
+                    <span className="execution-delivery__headline-lead">{tx(deliveryTitleLead)}</span>
                     {brandIndex >= 0 ? (
-                      <span className="execution-delivery__brand-row">
+                      <span className="execution-delivery__brand-row" dir="ltr" lang="en">
                         <img
                           className="execution-delivery__brand-mark"
                           src="/assets/images/logo-mark.png"
@@ -60,14 +62,14 @@ export function ExecutionDeliveryFlip() {
                       </span>
                     ) : null}
                     {deliveryTitleTrail ? (
-                      <span className="execution-delivery__headline-trail">{deliveryTitleTrail}</span>
+                      <span className="execution-delivery__headline-trail">{tx(deliveryTitleTrail)}</span>
                     ) : null}
                   </div>
                 </div>
               </div>
               <div className="execution-delivery__face execution-delivery__face--back">
                 <div className="execution-delivery__surface execution-delivery__surface--back">
-                  <p className="execution-delivery__description">{deliveryDescription}</p>
+                  <p className="execution-delivery__description">{tx(deliveryDescription)}</p>
                 </div>
               </div>
             </div>

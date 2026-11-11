@@ -11,6 +11,7 @@ import { EM } from "@/data/em.js";
 import { useI18n } from "@/context/language";
 import { Go, GoldRule } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
+import { LatinRuns } from "@/lib/latin-runs";
 
 export type ExecutionServiceItem = {
   id: string;
@@ -36,8 +37,9 @@ function safeHash(hash: string) {
   }
 }
 
-function enGallery(id: string) {
-  return (EM.EXECUTION_EN_GALLERY as Record<string, { cardGoal: string; cardService: string }>)[id] ?? {};
+function galleryCopy(id: string, lang: "ar" | "en") {
+  const source = lang === "ar" ? EM.EXECUTION_AR_GALLERY : EM.EXECUTION_EN_GALLERY;
+  return (source as Record<string, { cardGoal: string; cardService: string }>)[id] ?? {};
 }
 
 type ExecutionEnDetail = {
@@ -47,11 +49,13 @@ type ExecutionEnDetail = {
   whatYouGet: string[];
   successMetrics: string;
   bestFor: string;
-  related: { label: string; text: string; href: string };
+  related?: { label: string; text: string; href: string };
+  links?: { label: string; text: string; href: string }[];
 };
 
-function enDetail(id: string): Partial<ExecutionEnDetail> {
-  return (EM.EXECUTION_EN_DETAIL as Record<string, Partial<ExecutionEnDetail>>)[id] ?? {};
+function detailCopy(id: string, lang: "ar" | "en"): Partial<ExecutionEnDetail> {
+  const source = lang === "ar" ? EM.EXECUTION_AR_DETAIL : EM.EXECUTION_EN_DETAIL;
+  return (source as Record<string, Partial<ExecutionEnDetail>>)[id] ?? {};
 }
 
 type Props = {
@@ -64,6 +68,7 @@ type Props = {
 
 export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, gridLead }: Props) {
   const { t, loc, copy, lang } = useI18n();
+  const tx = (text: string) => (lang === "ar" ? <LatinRuns text={text} /> : text);
   const location = useLocation();
   const navigate = useNavigate();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -77,13 +82,18 @@ export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, 
   const activeIndex = Math.max(0, items.findIndex((item) => item.id === viewId));
   const total = items.length;
   const item = items[activeIndex] ?? items[0];
-  const detail = enDetail(item.id) as ExecutionEnDetail;
+  const detail = detailCopy(item.id, lang) as ExecutionEnDetail;
   const modalTitle = detail.detailTitle ?? loc(item.title);
+  const relatedLinks = detail.links?.length
+    ? detail.links
+    : detail.related
+      ? [{ label: copy("execution", "detailRelatedConsulting"), text: detail.related.text, href: detail.related.href }]
+      : [];
   const describedById = `${item.id}-lightbox-description`;
 
   const cardLabel = (entry: ExecutionServiceItem) => {
-    const en = enGallery(entry.id);
-    if (en.cardGoal && en.cardService) return `${en.cardGoal} — ${en.cardService}`;
+    const card = galleryCopy(entry.id, lang);
+    if (card.cardGoal && card.cardService) return `${card.cardGoal} — ${card.cardService}`;
     return loc(entry.title);
   };
 
@@ -208,14 +218,14 @@ export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, 
   };
 
   return (
-    <section className="section section--veiled section--geom consulting-gallery execution-gallery">
+    <section id="execution-services" className="section section--veiled section--geom consulting-gallery execution-gallery">
       <div className="shell">
-        {gridLead ? <p className="consulting-gallery__grid-lead">{gridLead}</p> : null}
+        {gridLead ? <p className="consulting-gallery__grid-lead">{tx(gridLead)}</p> : null}
         <div className="consulting-gallery__grid" role="list">
           {items.map((entry, index) => {
-            const en = enGallery(entry.id);
-            const goal = en.cardGoal ?? loc(entry.objective);
-            const service = en.cardService ?? loc(entry.title);
+            const card = galleryCopy(entry.id, lang);
+            const goal = card.cardGoal ?? loc(entry.objective);
+            const service = card.cardService ?? loc(entry.title);
             return (
               <button
                 type="button"
@@ -271,30 +281,34 @@ export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, 
             </button>
           </header>
           <div className="consulting-lightbox__content">
-            <h2 id={`${item.id}-lightbox-title`} className="consulting-lightbox__title">{modalTitle}</h2>
+            <h2 id={`${item.id}-lightbox-title`} className="consulting-lightbox__title">{tx(modalTitle)}</h2>
             <GoldRule long />
-            <h3 className="consulting-lightbox__question">{detail.detailQuestion}</h3>
-            <p id={describedById} className="consulting-lightbox__description">{detail.description}</p>
+            <h3 className="consulting-lightbox__question">{tx(detail.detailQuestion || "")}</h3>
+            <p id={describedById} className="consulting-lightbox__description">{tx(detail.description || "")}</p>
             <div className="consulting-lightbox__block">
               <p className="consulting-lightbox__label">{copy("execution", "detailWhatYouGet")}</p>
               <ul className="consulting-lightbox__list">
                 {(detail.whatYouGet ?? []).map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line}>{tx(line)}</li>
                 ))}
               </ul>
             </div>
             <div className="consulting-lightbox__block">
               <p className="consulting-lightbox__label">{copy("execution", "detailSuccessMetrics")}</p>
-              <p className="consulting-lightbox__best">{detail.successMetrics}</p>
+              <p className="consulting-lightbox__best">{tx(detail.successMetrics || "")}</p>
             </div>
             <div className="consulting-lightbox__block consulting-lightbox__block--best">
               <p className="consulting-lightbox__label">{copy("execution", "detailBestFor")}</p>
-              <p className="consulting-lightbox__best">{detail.bestFor}</p>
+              <p className="consulting-lightbox__best">{tx(detail.bestFor || "")}</p>
             </div>
-            {detail.related ? (
+            {relatedLinks.length ? (
               <div className="consulting-lightbox__related">
-                <p className="kicker consulting-lightbox__related-kicker">{copy("execution", "detailRelatedConsulting")}</p>
-                <Go href={detail.related.href} label={detail.related.text} />
+                {relatedLinks.map((link) => (
+                  <div key={`${link.label}-${link.href}`} className="consulting-lightbox__related-item">
+                    <p className="kicker consulting-lightbox__related-kicker">{tx(link.label)}</p>
+                    <Go href={link.href} label={link.text} />
+                  </div>
+                ))}
               </div>
             ) : null}
           </div>
@@ -316,7 +330,7 @@ export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, 
                     role="tab"
                     className={`consulting-lightbox__dot${index === activeIndex ? " is-active" : ""}`}
                     aria-selected={index === activeIndex}
-                    aria-label={`${index + 1} — ${enGallery(entry.id).cardService ?? loc(entry.title)}`}
+                    aria-label={`${index + 1} — ${galleryCopy(entry.id, lang).cardService ?? loc(entry.title)}`}
                     onClick={() => selectService(entry.id)}
                   />
                 ))}

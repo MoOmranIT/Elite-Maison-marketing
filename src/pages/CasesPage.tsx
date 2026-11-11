@@ -1,11 +1,16 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { EM } from "@/data/em.js";
 import { useI18n } from "@/context/language";
 import { CtaBand, Crumbs, Go, GoldRule, PageHero, SectionIntro } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
 import { RelatedPath } from "@/components/folio/RelatedPath";
+import { CasesFeaturedEn } from "@/components/cases/CasesFeaturedEn";
+import { PatchouliCaseDetailEn } from "@/components/cases/PatchouliCaseDetailEn";
+import { EnCaseStudyDetail } from "@/components/cases/EnCaseStudyDetail";
+import { CasesFurtherEn } from "@/components/cases/CasesFurtherEn";
+import { isEnCaseStudyId } from "@/lib/cases-en-study";
+import { LatinRuns } from "@/lib/latin-runs";
 import { caseName, casesArePublic, featuredCase } from "@/lib/em";
-import { toRoute } from "@/lib/routes";
 
 type CaseItem = {
   id: string;
@@ -30,71 +35,83 @@ function sectorTitle(id: string | null, loc: (v: { ar: string; en: string }) => 
 }
 
 export function CasesPage() {
-  const { t, loc, copy, lang } = useI18n();
+  const { t, copy, lang } = useI18n();
   const featured = featuredCase() as CaseItem;
   const rest = (EM.CASES as CaseItem[]).filter((item) => item.id !== featured.id);
-  const sector = sectorTitle(featured.sector, loc);
+  const heroBody = [copy("cases", "heroDesc1"), copy("cases", "heroDesc2")].filter(Boolean);
+  const heroActions = [
+    copy("cases", "heroPrimaryCta")
+      ? { label: copy("cases", "heroPrimaryCta"), href: "#case-studies", variant: "primary" as const }
+      : null,
+    copy("cases", "heroSecondaryCta")
+      ? { label: copy("cases", "heroSecondaryCta"), href: "contact.html?source=page:cases", variant: "secondary" as const }
+      : null
+  ].filter((action): action is { label: string; href: string; variant: "primary" | "secondary" } => action !== null);
+  const phoneHref = (EM.CONFIG.contact as { phoneHref: string }).phoneHref;
+  const faqTitle = copy("cases", "faqTitle");
+  const faqEyebrow = copy("cases", "faqEyebrow");
+
   return (
     <>
       <PageHero
         variant="proof"
-        visual="proof"
+        visual={copy("cases", "heroImageAlt") ? "proofArt" : "proof"}
+        imageAlt={copy("cases", "heroImageAlt") || undefined}
         iconName="proof"
         kicker={copy("cases", "eyebrow")}
         title={copy("cases", "title")}
-        lead={copy("cases", "lead")}
+        deck={copy("cases", "heroDeck") || undefined}
+        body={heroBody.length ? heroBody : undefined}
+        actions={heroActions.length ? heroActions : undefined}
       />
 
-      <section className="section section--ink case-feature">
-        <div className="shell case-feature__grid">
-          <div data-reveal="clip">
-            <p className="kicker kicker-row">
-              <span className="icon-well icon-well--sm"><Icon name="proof" rtl={lang === "ar"} /></span>
-              {copy("cases", "featuredLabel")}
-              {sector ? ` · ${sector}` : ""}
-            </p>
-            <GoldRule long />
-            <h2>{caseName(featured, loc)}</h2>
-            <p className="case-feature__challenge">{loc(featured.challenge)}</p>
-            <p className="case-feature__result">{loc(featured.result)}</p>
-            <Go href={`case.html?id=${featured.id}`} label={t("viewCase")} />
-          </div>
-          <figure className="case-mono" aria-hidden="true" data-reveal="rise">
-            <span className="case-mono__name">{caseName(featured, loc)}</span>
-            <span className="case-mono__arch" />
-          </figure>
+      <section className="section section--ink case-feature" id="case-studies">
+        <div className="shell">
+          <CasesFeaturedEn />
         </div>
       </section>
 
-      <section className="section section--veiled">
+      <section className="section section--veiled cases-further">
         <div className="shell">
           <SectionIntro kicker={copy("cases", "otherLabel")} title={copy("cases", "otherLabel")} />
-          <ol className="editorial-list">
-            {rest.map((item, i) => (
-              <li key={item.id}>
-                <Link className="editorial-row" to={toRoute(`case.html?id=${item.id}`, lang)}>
-                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="editorial-row__body">
-                    <span className="kicker">{sectorTitle(item.sector, loc) || t("proof")}</span>
-                    <strong>{caseName(item, loc)}</strong>
-                    <span className="editorial-row__q">{loc(item.challenge)}</span>
-                     <span className="editorial-row__out">{loc(item.proof)}</span>
-                  </span>
-                  <Icon name="arrow" rtl={lang === "ar"} />
-                </Link>
-              </li>
-            ))}
-          </ol>
         </div>
+        <CasesFurtherEn items={rest} />
       </section>
 
       <CtaBand
         tone="ink"
         kicker={copy("cases", "ctaEyebrow")}
         title={copy("cases", "ctaTitle")}
-        href="/contact"
-        label={t("bookCta")}
+        text={copy("cases", "ctaText") || undefined}
+        href="contact.html?source=page:cases"
+        label={copy("cases", "ctaLabel") || t("bookCta")}
+        secondary={lang === "ar" && copy("cases", "ctaPhone") ? { href: phoneHref, label: copy("cases", "ctaPhone") } : undefined}
       />
+
+      {faqTitle ? (
+        <section className="section about-faq">
+          <div className="shell">
+            {faqEyebrow ? <p className="kicker">{faqEyebrow}</p> : null}
+            <hr className="gold-rule" />
+            <h2 className="about-faq__title">{lang === "ar" ? <LatinRuns text={faqTitle} /> : faqTitle}</h2>
+            <div className="about-faq__list">
+              {(EM.CASES_FAQ as { id: string; question: { ar: string; en: string }; answer: { ar: string; en: string } }[]).map(
+                (item) => {
+                  const question = lang === "ar" ? item.question.ar : item.question.en;
+                  const answer = lang === "ar" ? item.answer.ar : item.answer.en;
+                  if (!question || !answer) return null;
+                  return (
+                    <details key={item.id} className="about-faq__item">
+                      <summary className="about-faq__question">{lang === "ar" ? <LatinRuns text={question} /> : question}</summary>
+                      <p className="about-faq__answer">{lang === "ar" ? <LatinRuns text={answer} /> : answer}</p>
+                    </details>
+                  );
+                }
+              )}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
@@ -119,6 +136,15 @@ export function CaseDetailPage() {
   const prev = sequence[currentIndex - 1];
   const next = sequence[currentIndex + 1];
   const sector = sectorTitle(item.sector, loc);
+
+  if (item.id === "patchouli") {
+    return <PatchouliCaseDetailEn item={item} prev={prev} next={next} />;
+  }
+
+  if (isEnCaseStudyId(item.id)) {
+    return <EnCaseStudyDetail item={item} prev={prev} next={next} />;
+  }
+
   return (
     <>
       <Crumbs items={[

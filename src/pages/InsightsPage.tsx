@@ -1,7 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import { EM } from "@/data/em.js";
+import { INSIGHTS_EN } from "@/data/insights-en.js";
+import { INSIGHTS_AR } from "@/data/insights-ar.js";
 import { useI18n } from "@/context/language";
 import { CtaBand, Crumbs, Go, GoldRule, PageHero, SectionIntro } from "@/components/ui-kit";
+import { InsightArticleEnView, type InsightArticleEn } from "@/components/insights/InsightArticleEn";
+import { InsightsIndexEn } from "@/components/insights/InsightsIndexEn";
 import { Icon } from "@/components/Icon";
 import { QuietVisual } from "@/components/folio/HeroVisual";
 import { RelatedPath } from "@/components/folio/RelatedPath";
@@ -38,54 +42,22 @@ function shouldShowInsightAnswer(item: InsightItem, lang: "ar" | "en"): boolean 
 }
 
 export function InsightsPage() {
-  const { t, loc, copy, lang } = useI18n();
-  const list = EM.INSIGHTS as InsightItem[];
-  const featured = list[0];
-  const rest = list.slice(1);
+  const { t, copy } = useI18n();
+  const heroBody = [copy("insights", "heroDesc1")].filter(Boolean);
   return (
     <>
       <PageHero
         variant="editorial"
-        visual="quiet"
+        visual={copy("insights", "heroImageAlt") ? "insightsArt" : "quiet"}
+        imageAlt={copy("insights", "heroImageAlt") || undefined}
         iconName="insight"
         kicker={copy("insights", "eyebrow")}
         title={copy("insights", "title")}
-        lead={copy("insights", "lead")}
+        deck={copy("insights", "heroDeck") || undefined}
+        body={heroBody.length ? heroBody : undefined}
       />
 
-      <section className="section section--veiled">
-        <div className="shell insight-feature" data-reveal="clip">
-          <p className="kicker kicker-row">
-            <span className="icon-well icon-well--sm"><Icon name="insight" rtl={lang === "ar"} /></span>
-            {copy("insights", "featuredLabel")} · {loc(featured.topic)}
-          </p>
-          <GoldRule long />
-          <h2>{loc(featured.title)}</h2>
-          <p className="insight-feature__sum">{loc(featured.summary)}</p>
-          <Go href={`insight.html?id=${featured.id}`} label={t("readInsight")} />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell">
-          <SectionIntro kicker={copy("insights", "listLabel")} title={copy("insights", "listLabel")} />
-          <ol className="editorial-list">
-            {rest.map((item, i) => (
-              <li key={item.id}>
-                <Link className="editorial-row" to={toRoute(`insight.html?id=${item.id}`, lang)}>
-                  <span className="num">{String(i + 2).padStart(2, "0")}</span>
-                  <span className="editorial-row__body">
-                    <span className="kicker">{loc(item.topic)}</span>
-                    <strong>{loc(item.title)}</strong>
-                    <span className="editorial-row__q">{loc(item.summary)}</span>
-                  </span>
-                  <Icon name="arrow" rtl={lang === "ar"} />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <InsightsIndexEn />
 
       <CtaBand
         tone="sand"
@@ -93,7 +65,7 @@ export function InsightsPage() {
         title={copy("insights", "ctaTitle")}
         text={copy("insights", "ctaText")}
         href="/contact"
-        label={t("bookCta")}
+        label={copy("insights", "ctaLabel") || t("bookCta")}
       />
     </>
   );
@@ -111,6 +83,10 @@ export function InsightDetailPage() {
         <Go href="/" label={t("backHome")} iconName="home" />
       </div>
     );
+  }
+  const article = ((lang === "ar" ? INSIGHTS_AR : INSIGHTS_EN) as Record<string, InsightArticleEn | undefined>)[item.id];
+  if (article) {
+    return <InsightArticleEnView item={item} article={article} />;
   }
   const sequence = (EM.INSIGHT_SEQUENCE as string[])
     .map((insightId) => list.find((entry) => entry.id === insightId))

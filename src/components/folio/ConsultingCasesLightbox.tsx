@@ -25,6 +25,7 @@ import { GoldRule, Go, SectionIntro } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
 
 import { RelatedPath } from "@/components/folio/RelatedPath";
+import { LatinRuns } from "@/lib/latin-runs";
 
 
 
@@ -70,7 +71,11 @@ export type ConsultServiceItem = {
 
   bestFor?: string;
 
+  lead?: string;
+
   related?: ConsultRelatedLink;
+
+  links?: ConsultRelatedLink[];
 
 };
 
@@ -106,9 +111,11 @@ function safeHash(hash: string) {
 
 
 
-function enDetail(id: string): Partial<ConsultServiceItem> {
+function serviceDetail(id: string, lang: "ar" | "en"): Partial<ConsultServiceItem> {
 
-  return (EM.CONSULTING_EN_DETAIL as Record<string, Partial<ConsultServiceItem>>)[id] ?? {};
+  const source = lang === "ar" ? EM.CONSULTING_AR_DETAIL : EM.CONSULTING_EN_DETAIL;
+
+  return (source as Record<string, Partial<ConsultServiceItem>>)[id] ?? {};
 
 }
 
@@ -167,19 +174,21 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
   const item = items[activeIndex] ?? items[0];
 
-  const detail = lang === "en" ? { ...enDetail(item.id), ...item } : item;
+  const detail = { ...item, ...serviceDetail(item.id, lang) };
 
-  const isEnDetail = lang === "en" && Boolean(detail.detailTitle);
+  const isRichDetail = Boolean(detail.detailTitle);
+
+  const tx = (text: string) => (lang === "ar" ? <LatinRuns text={text} /> : text);
 
 
 
   const cardLabel = (entry: ConsultServiceItem, index: number) => {
 
-    const en = enDetail(entry.id);
+    const localized = serviceDetail(entry.id, lang);
 
-    if (lang === "en" && en.cardQuestion && en.cardService) {
+    if (localized.cardQuestion && localized.cardService) {
 
-      return `${en.cardQuestion} — ${en.cardService}`;
+      return `${localized.cardQuestion} — ${localized.cardService}`;
 
     }
 
@@ -441,9 +450,11 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
 
 
-  const modalTitle = isEnDetail ? detail.detailTitle! : loc(item.title);
+  const modalTitle = isRichDetail ? detail.detailTitle! : loc(item.title);
 
-  const describedById = isEnDetail ? `${item.id}-lightbox-description` : `${item.id}-lightbox-challenge`;
+  const relatedLinks = detail.links?.length ? detail.links : detail.related ? [detail.related] : [];
+
+  const describedById = isRichDetail ? `${item.id}-lightbox-description` : `${item.id}-lightbox-challenge`;
 
   const gridLead = copy("consulting", "gridLead");
 
@@ -451,13 +462,13 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
   return (
 
-    <section className="section section--veiled section--geom consulting-gallery">
+    <section id="consulting-services" className="section section--veiled section--geom consulting-gallery">
 
       <div className="shell">
 
         <div className="consulting-gallery__intro-stage">
           <SectionIntro kicker={intro.kicker} title={intro.title} text={intro.text} />
-          {lang === "en" ? (
+          {deliveryTitleFull ? (
             <aside
               className={`consulting-delivery${deliveryFlipped ? " is-flipped" : ""}`}
               tabIndex={0}
@@ -483,13 +494,13 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
                 <div className="consulting-delivery__flip">
                   <div className="consulting-delivery__face consulting-delivery__face--front">
                     <div className="consulting-delivery__frame consulting-delivery__frame--front">
-                      <p className="consulting-delivery__eyebrow kicker">{copy("consulting", "deliveryEyebrow")}</p>
-                      <p className="consulting-delivery__title">
+                      <p className="consulting-delivery__eyebrow kicker">{tx(copy("consulting", "deliveryEyebrow"))}</p>
+                      <p className="consulting-delivery__title" dir={lang === "ar" ? "rtl" : undefined}>
                         <span className="consulting-delivery__title-line consulting-delivery__title-line--lead">
-                          {deliveryTitleLead}
+                          {tx(deliveryTitleLead)}
                         </span>
                         {deliveryBrandIndex >= 0 ? (
-                          <span className="consulting-delivery__brand">
+                          <span className="consulting-delivery__brand" dir="ltr" lang="en">
                             <img
                               className="consulting-delivery__brand-mark"
                               src="/assets/images/logo-mark.png"
@@ -502,7 +513,7 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
                         ) : null}
                         {deliveryTitleTrail ? (
                           <span className="consulting-delivery__title-line consulting-delivery__title-line--trail">
-                            {deliveryTitleTrail}
+                            {tx(deliveryTitleTrail)}
                           </span>
                         ) : null}
                       </p>
@@ -511,9 +522,9 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
                   <div className="consulting-delivery__face consulting-delivery__face--back" aria-hidden="true">
                     <div className="consulting-delivery__frame consulting-delivery__frame--back">
                       <p className="consulting-delivery__eyebrow kicker consulting-delivery__eyebrow--muted">
-                        {copy("consulting", "deliveryEyebrow")}
+                        {tx(copy("consulting", "deliveryEyebrow"))}
                       </p>
-                      <p className="consulting-delivery__body">{copy("consulting", "deliveryText")}</p>
+                      <p className="consulting-delivery__body">{tx(copy("consulting", "deliveryText"))}</p>
                     </div>
                   </div>
                 </div>
@@ -522,9 +533,9 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
           ) : null}
         </div>
 
-        {lang === "en" && gridLead ? (
+        {gridLead ? (
 
-          <p className="consulting-gallery__grid-lead">{gridLead}</p>
+          <p className="consulting-gallery__grid-lead">{tx(gridLead)}</p>
 
         ) : null}
 
@@ -532,11 +543,11 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
           {items.map((entry, index) => {
 
-            const en = enDetail(entry.id);
+            const localized = serviceDetail(entry.id, lang);
 
-            const question = lang === "en" && en.cardQuestion ? en.cardQuestion : loc(entry.challenge);
+            const question = localized.cardQuestion || loc(entry.challenge);
 
-            const service = lang === "en" && en.cardService ? en.cardService : loc(entry.title);
+            const service = localized.cardService || loc(entry.title);
 
             return (
 
@@ -648,17 +659,19 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
           <div className="consulting-lightbox__content">
 
-            {isEnDetail ? (
+            {isRichDetail ? (
 
               <>
 
-                <h2 id={`${item.id}-lightbox-title`} className="consulting-lightbox__title">{modalTitle}</h2>
+                <h2 id={`${item.id}-lightbox-title`} className="consulting-lightbox__title">{tx(modalTitle)}</h2>
 
                 <GoldRule long />
 
-                <h3 className="consulting-lightbox__question">{detail.detailQuestion}</h3>
+                <h3 className="consulting-lightbox__question">{tx(detail.detailQuestion || "")}</h3>
 
-                <p id={describedById} className="consulting-lightbox__description">{detail.description}</p>
+                {detail.lead ? <p className="consulting-lightbox__lead">{tx(detail.lead)}</p> : null}
+
+                <p id={describedById} className="consulting-lightbox__description">{tx(detail.description || "")}</p>
 
                 <div className="consulting-lightbox__block">
 
@@ -668,7 +681,7 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
                     {(detail.whatYouGet ?? []).map((line) => (
 
-                      <li key={line}>{line}</li>
+                      <li key={line}>{tx(line)}</li>
 
                     ))}
 
@@ -680,17 +693,25 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
                   <p className="consulting-lightbox__label">{copy("consulting", "detailBestFor")}</p>
 
-                  <p className="consulting-lightbox__best">{detail.bestFor}</p>
+                  <p className="consulting-lightbox__best">{tx(detail.bestFor || "")}</p>
 
                 </div>
 
-                {detail.related ? (
+                {relatedLinks.length ? (
 
                   <div className="consulting-lightbox__related">
 
-                    <p className="kicker consulting-lightbox__related-kicker">{detail.related.label}</p>
+                    {relatedLinks.map((link) => (
 
-                    <Go href={detail.related.href} label={detail.related.text} />
+                      <div key={`${link.label}-${link.href}`} className="consulting-lightbox__related-item">
+
+                        <p className="kicker consulting-lightbox__related-kicker">{tx(link.label)}</p>
+
+                        <Go href={link.href} label={link.text} />
+
+                      </div>
+
+                    ))}
 
                   </div>
 
@@ -772,7 +793,7 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
                     aria-selected={index === activeIndex}
 
-                    aria-label={`${index + 1} — ${lang === "en" && enDetail(entry.id).cardService ? enDetail(entry.id).cardService! : loc(entry.title)}`}
+                    aria-label={`${index + 1} — ${serviceDetail(entry.id, lang).cardService || loc(entry.title)}`}
 
                     onClick={() => selectService(entry.id)}
 
