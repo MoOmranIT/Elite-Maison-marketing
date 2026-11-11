@@ -20,6 +20,17 @@ import { createServer } from "node:http";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const ORIGIN = "https://www.elitemaisonmarketing.com";
+const { EM } = await import("../src/data/em.js");
+
+const pagePaths = ["/", "/about", "/consulting", "/execution", "/sectors", "/cases", "/insights", "/contact"];
+const canonicalPaths = [
+  ...pagePaths,
+  ...EM.CASES.map((item) => `/cases/${item.id}`),
+  ...EM.INSIGHTS.map((item) => `/insights/${item.id}`)
+];
+const expectedLocs = new Set(
+  ["ar", "en"].flatMap((lang) => canonicalPaths.map((path) => `${ORIGIN}/${lang}${path === "/" ? "" : path}`))
+);
 
 let fails = 0;
 let passes = 0;
@@ -41,12 +52,13 @@ const fileFor = (loc) => {
 
 const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-ok(locs.length === 38, "sitemap-url-count", `found=${locs.length}`);
+ok(locs.length === expectedLocs.size, "sitemap-url-count", `found=${locs.length} expected=${expectedLocs.size}`);
 ok(new Set(locs).size === locs.length, "sitemap-no-duplicates");
 ok(!locs.some((u) => /\.html|404|\?|#|preview|localhost|127\.0\.0\.1/i.test(u)), "sitemap-canonical-only");
 const arCount = locs.filter((u) => /\/ar(\/|$)/.test(u)).length;
 const enCount = locs.filter((u) => /\/en(\/|$)/.test(u)).length;
-ok(arCount === 19 && enCount === 19, "sitemap-lang-split", `ar=${arCount} en=${enCount}`);
+ok(arCount === canonicalPaths.length && enCount === canonicalPaths.length, "sitemap-lang-split", `ar=${arCount} en=${enCount} expected=${canonicalPaths.length}`);
+for (const expected of expectedLocs) ok(locs.includes(expected), "sitemap-route-registry", expected);
 for (const u of locs) ok(existsSync(fileFor(u)), "sitemap-file-exists", u);
 
 /* ---------------------------------------------------------- per-page head */

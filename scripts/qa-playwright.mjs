@@ -31,6 +31,7 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
+const { EM } = await import("../src/data/em.js");
 const BASE = process.env.QA_BASE && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/?$/.test(process.env.QA_BASE)
   ? process.env.QA_BASE.replace(/\/$/, "")
   : "http://127.0.0.1:5173";
@@ -40,34 +41,14 @@ mkdirSync(out, { recursive: true });
 /* ------------------------------------------------------------- coverage sets */
 
 /** Required axe coverage — English canonical routes. */
-const EN_ROUTES = [
-  "/en",
-  "/en/about",
-  "/en/consulting",
-  "/en/execution",
-  "/en/sectors",
-  "/en/cases",
-  "/en/cases/patchouli",
-  "/en/cases/ai-brains",
-  "/en/insights",
-  "/en/insights/gcc-market-entry-readiness",
-  "/en/contact"
+const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
+const DETAIL_PATHS = [
+  ...EM.CASES.map((item) => `cases/${item.id}`),
+  ...EM.INSIGHTS.map((item) => `insights/${item.id}`)
 ];
-
-/** Required axe coverage — Arabic canonical routes. */
-const AR_ROUTES = [
-  "/ar",
-  "/ar/about",
-  "/ar/consulting",
-  "/ar/execution",
-  "/ar/sectors",
-  "/ar/cases",
-  "/ar/cases/ai-brains",
-  "/ar/insights",
-  "/ar/insights/gcc-market-entry-readiness",
-  "/ar/contact"
-];
-
+const CANONICAL_PATHS = [...PAGE_PATHS, ...DETAIL_PATHS];
+const EN_ROUTES = CANONICAL_PATHS.map((path) => `/en${path ? `/${path}` : ""}`);
+const AR_ROUTES = CANONICAL_PATHS.map((path) => `/ar${path ? `/${path}` : ""}`);
 const ROUTES = [
   ...EN_ROUTES.map((path) => ({ path, lang: "en" })),
   ...AR_ROUTES.map((path) => ({ path, lang: "ar" }))
@@ -75,6 +56,8 @@ const ROUTES = [
 
 /** Routes exercised for overflow screenshots across all viewports. */
 const OVERFLOW_ROUTES = ["/", ...ROUTES.map((route) => route.path)];
+/** Representative visual evidence; overflow assertions still cover every route. */
+const SCREENSHOT_ROUTES = new Set(["/", "/en", "/ar", "/en/contact", "/ar/contact"]);
 
 /** Legacy `.html` entry points must land on the canonical localized route. */
 const LEGACY_ALIASES = [
@@ -112,10 +95,24 @@ const KNOWN_HASHES = [
 ];
 
 const viewports = [
+  { name: "1920", width: 1920, height: 1080 },
+  { name: "1600", width: 1600, height: 1000 },
   { name: "1440", width: 1440, height: 900 },
+  { name: "1366", width: 1366, height: 900 },
+  { name: "1280", width: 1280, height: 900 },
+  { name: "1100", width: 1100, height: 900 },
   { name: "1024", width: 1024, height: 800 },
+  { name: "960", width: 960, height: 900 },
+  { name: "920", width: 920, height: 900 },
+  { name: "901", width: 901, height: 900 },
+  { name: "900", width: 900, height: 900 },
+  { name: "820", width: 820, height: 1024 },
   { name: "768", width: 768, height: 1024 },
-  { name: "390", width: 390, height: 844 }
+  { name: "430", width: 430, height: 932 },
+  { name: "390", width: 390, height: 844 },
+  { name: "375", width: 375, height: 812 },
+  { name: "360", width: 360, height: 800 },
+  { name: "320", width: 320, height: 720 }
 ];
 
 /* ------------------------------------------------------- failure accounting */
@@ -245,11 +242,20 @@ async function open(page, path) {
 }
 
 function overflowCheck() {
-  return [...document.querySelectorAll("body *")]
-    .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 2)
+  const doc = document.documentElement;
+  const viewportWidth = doc.clientWidth;
+  const documentOverflow = doc.scrollWidth > viewportWidth + 1;
+  const elements = [...document.querySelectorAll("body *")]
     .filter((el) => !el.closest(".book, .book__strip"))
-    .slice(0, 8)
-    .map((el) => el.tagName + "." + String(el.className).split(" ")[0]);
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(({ rect }) => rect.right > viewportWidth + 2 || rect.left < -2);
+  const elementOverflow = elements.slice(0, 8).map(({ el, rect }) => {
+    const side = rect.left < -2 ? "left" : "right";
+    return `${side}:${el.tagName}.${String(el.className).split(" ")[0]}`;
+  });
+  return documentOverflow
+    ? [`document:scrollWidth=${doc.scrollWidth} clientWidth=${viewportWidth}`, ...elementOverflow]
+    : elementOverflow;
 }
 
 function brokenHashes() {
@@ -569,8 +575,10 @@ try {
       await page.waitForTimeout(250);
       const ov = await page.evaluate(overflowCheck);
       assert(ov.length === 0, `overflow ${vp.name} ${path}`, ov.join(" | "));
-      const slug = path === "/" ? "home" : path.replace(/[/?=.]/g, "_");
-      await page.screenshot({ path: join(out, `${slug}-${vp.name}.png`), fullPage: false });
+      if (SCREENSHOT_ROUTES.has(path)) {
+        const slug = path === "/" ? "home" : path.replace(/[/?=.]/g, "_");
+        await page.screenshot({ path: join(out, `${slug}-${vp.name}.png`), fullPage: false });
+      }
     }
   }
 } catch (err) {

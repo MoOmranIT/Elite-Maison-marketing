@@ -170,7 +170,66 @@ const retiredCopy = new Set([
   "يمكنكم حجز وقت للاستشارة إذا كان السؤال يحتاج إلى نقاش، أو إرسال استفسار مختصر إذا كنتم تريدون مشاركة السياق أولًا. وإن كان الطريق المباشر أنسب، فواتساب والبريد والهاتف موجودة هنا أيضًا.",
   "Book time for a consultation if the question needs a conversation, or send a short inquiry if you want to share the context first. If a direct route is easier, WhatsApp, email and phone are here too.",
   "احجزوا وقتًا للاستشارة إذا كان السؤال يحتاج إلى نقاش، أو أرسلوا استفسارًا إذا كنتم تريدون اختبار ملاءمة الحوار أولًا. لا تحتاجون إلى اختيار خدمة قبل أن نفهم السياق.",
-  "Book time for a consultation if the question needs a conversation, or send an inquiry if you want to test whether the dialogue makes sense first. You do not need to choose a service before we understand the context."
+  "Book time for a consultation if the question needs a conversation, or send an inquiry if you want to test whether the dialogue makes sense first. You do not need to choose a service before we understand the context.",
+  // Superseded by the current homepage and About editorial revisions.
+  "استشارات استراتيجية للنمو والتسويق",
+  "Strategic Growth & Marketing Consultancy",
+  "Achieved growth",
+  "Elite Maison مكتب استشاري للنمو والتسويق في أسواق الخليج. نعمل على الأسئلة التي تضمن اجوبتها مزيدًا من الكفاءة والجودة: ماذا يعيق النمو؟ أين يتوقف قرار الطلب؟ وما الذي يستحق الأولوية؟",
+  "Elite Maison is a growth and marketing consultancy serving GCC markets. We work on the questions whose answers lead to greater efficiency and quality: What is holding growth back? Where does the buying decision stall? And what deserves priority?",
+  "خبرة تقرأ السوق وتجد مكاناً فوق المنافسات.",
+  "Experience that reads the market and finds a position above the competition.",
+  "نبحث عن جذر المشكلة، لا وصف لها.",
+  "نحول التشخيص الى مقترحات",
+  "التغيير يُرى، لا يُحكى",
+  "We start with the details that make a difference.",
+  "نقرأ العمل والسوق ورحلة العميل، نفصل العرض عن السبب، ونرتب الأولويات قبل إضافة أي نشاط. ثم نتابع ما تغيّر ونحسّن بناءً على الدليل.",
+  "We read the business, market and customer journey, separate symptoms from causes, and set priorities before adding activity. Then we review what changed and improve based on evidence.",
+  "تحددون الاتجاه الذي يناسبكم، لكن المعيار ثابت، نجاح يبنى على ارقام.",
+  "You choose the direction that suits you, but the standard stays the same: success built on numbers.",
+  "استراتيجية تستحق التنفيذ، وتنفيذ يظل مرتبطًا بالقرار.",
+  "Strategy worth executing. Execution guided by the same discipline.",
+  "الاستشارة.",
+  "Consulting.",
+  "نحدد ما يعيق النمو، وما الذي يستحق الأولوية، وما الذي يجب أن ينتظر.",
+  "We identify what is constraining growth, what deserves priority and what should wait.",
+  "Execution.",
+  "نحوّل الاتجاه إلى حملات وقنوات وأنظمة يمكن تشغيلها وقياسها.",
+  "We turn direction into campaigns, channels and systems that can be run and measured.",
+  "السياق يغيّر القرار",
+  "نعمل عبر عدة قطاعات:",
+  "We work across multiple sectors:",
+  "نتائج تتكلم، والحكم للأرقام.",
+  "Results speak. The numbers have the final say.",
+  "If something needs to change, start there.",
+  "أرسلوا استفسارًا إذا كان السؤال يحتاج إلى نقاش، وسيتابع الفريق معكم مباشرة.",
+  "Send us an inquiry if your question calls for a conversation, and our team will follow up with you directly.",
+  "التسويق ليس بالضرورة المشكلة، لكنه بالضرورة الحل",
+  "ننظر الى العمل ككيان، ونحوله الى سلسلة مدروسة من النجاحات",
+  "نعمل من التشخيص والاستراتيجية إلى الإدارة والإشراف على التنفيذ والقياس، ونبقي السؤال التجاري الأصلي حاضرًا حتى لا يتحول التسويق إلى نشاط منفصل عن النتيجة.",
+  "خبرة تقرأ السياق، لا الحالة المجردة.",
+  "أكثر من 18 عامًا من العمل في المنطقة تعني أن السؤال يُقرأ داخل السوق والمرحلة والقيود الفعلية، لا كتمرين نظري منفصل.",
+  "التسويق لا يملك النتيجة وحده.",
+  "المبيعات والتشغيل وتجربة العميل قد تغيّر النتيجة بقدر ما تغيّرها الحملة. لذلك نقرأ نقاط الاتصال بينها بدل تحسين كل جزء بمعزل عن الآخر.",
+  "الخليج ليس سوقًا واحدًا.",
+  "تختلف طريقة الشراء والثقة والقنوات وسرعة القرار بين سوق وآخر وقطاع وآخر. المنهج ثابت؛ الإجابة ليست كذلك.",
+  "نطاق العمل يتبع موضع المشكلة.",
+  "نحدد ما يحتاج إلى أن يتغيّر، ثم نبني نطاق العمل حول القرار والتنفيذ اللذين يخدمانه.",
+  "نفهم أين تبدأ المشكلة وأين تظهر، ونفصل الأعراض عن الأسباب.",
+  "Find where the problem begins and where it appears, separating symptoms from causes.",
+  "نختار ما يستحق الآن، ونقبل بوضوح ما يجب أن ينتظر.",
+  "Choose what deserves attention now, and be explicit about what should wait.",
+  "نحوّل القرار إلى عمل له مالك وإيقاع وطريقة متابعة.",
+  "Turn the decision into work with ownership, rhythm and a way to follow it.",
+  "نقرأ ما تغيّر وما لم يتغيّر، ثم نحسّن بناءً على الدليل.",
+  "Read what changed and what did not, then improve based on evidence.",
+  "تشخيص مركز، خيارات واضحة، وخارطة تساعد الفريق على معرفة ما يجب أن يحدث بعد ذلك.",
+  "عندما لا يكفي أن تكون الاستراتيجية صحيحة",
+  "قيادة مترابطة من القرار إلى التشغيل والقياس والتحسين، بدل أن تنتهي العلاقة عند تسليم الخطة.",
+  "نبني أو نعيد ترتيب الأنظمة والأدوات حول ما يحتاجه الفريق فعلًا للرؤية والمتابعة والتنفيذ.",
+  "عندما يحتاج النمو إلى إيقاع قيادة مستمر",
+  "متابعة للمبادرات والفرق والمؤشرات حتى تبقى الأولويات متصلة بما يحدث فعلًا في السوق والعمل.",
+  "فلنبدأ من السؤال، ثم نتحدث عن الحل."
 ]);
 const expected = [];
 const retired = [];
@@ -223,7 +282,7 @@ console.log(`expected strings: ${expected.length}`);
 console.log(`exact matches:    ${matches.length}`);
 console.log(`exceptions:       ${exceptions.length}`);
 console.log(`coverage:         ${coverage}%`);
-console.log(`retired booking strings: ${retired.length}`);
+console.log(`retired strings:        ${retired.length}`);
 if (exceptions.length) {
   console.log("\nEXCEPTIONS (approved in deck, not found verbatim in shipped source):");
   for (const item of exceptions) {
