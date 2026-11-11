@@ -1,0 +1,27 @@
+---
+description: Arabic pages must match the English page design and structure
+alwaysApply: true
+---
+
+# Arabic–English design parity
+
+Every Arabic page is the exact design and structural counterpart of its English page.
+
+Keep identical between languages:
+
+- Page structure and section order
+- Layout, grid, column proportions, and content hierarchy
+- The same image files, placement, size, crop, and responsive behavior
+- Colors, backgrounds, borders, type scale, spacing, and visual treatments
+- Cards, buttons, links, accordions, and other components
+- Breakpoints and responsive behavior
+
+The only intended differences are Arabic copy, RTL direction, and the text alignment and reading flow RTL requires.
+
+Do not redesign, simplify, rearrange, or reinterpret an English page for Arabic. Do not add or remove visual elements. Do not create Arabic-specific images. Keep brand names, methodology labels, emails, phone numbers, and Latin tokens legible with bidirectional isolation. Do not change font size, line height, or spacing to compensate for Arabic copy length.
+
+## RTL copy and mixed Arabic–Latin titles
+
+Arabic heroes and headings use `dir="rtl"` on the text column (`hero-seq`, `h1`) where the English page does not set direction.
+
+Do not put «Arabic + Latin brand + colon + more Arabic» in one copy string for an `h1`; BiDi will reorder it (e.g. `شركة … : عن Elite Maison`). Split in data (`titlePre`, `titleBrand`, `title` as line 2) and render with `PageHero` `titleRtl` and `RtlBrandLead` (`dir="rtl"`, `text-align: right`, `<bdi dir="ltr">` for the brand — avoid multi-column grids that wrap «pre» under the Latin on narrow widths). Other mixed copy still goes through `LatinRuns`.
