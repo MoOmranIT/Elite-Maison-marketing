@@ -7,6 +7,7 @@ import { ExecutionDefinition, ExecutionServicesIntro } from "@/components/folio/
 import { ExecutionCasesLightbox, type ExecutionServiceItem } from "@/components/folio/ExecutionCasesLightbox";
 import { ExecutionDeliveryFlip } from "@/components/folio/ExecutionDeliveryFlip";
 import { useHashSelect } from "@/hooks/useHashSelect";
+import { CommercialRouteLinks } from "@/components/folio/CommercialRouteLinks";
 
 export function ExecutionPage() {
   const { t, copy, lang } = useI18n();
@@ -58,6 +59,7 @@ export function ExecutionPage() {
         gridLead={copy("execution", "galleryGridLead")}
       />
       <ExecutionDeliveryFlip />
+      <CommercialRouteLinks kind="execution" />
       <CtaBand
         tone="strong"
         kicker={copy("execution", "ctaEyebrow")}

@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { spawn } from "node:child_process";
 import { join } from "node:path";
+import { getRenderableRoutes, getIndexableRoutes, getRouteByPath, isIndexableRoute } from "../src/lib/route-registry.js";
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
@@ -77,9 +78,28 @@ try {
   check(existsSync(DIST), "dist exists");
   await waitForServer();
 
-  for (const path of ["/ar", "/en", "/ar/about", "/en/consulting", "/ar/cases/patchouli", "/en/insights/ai-insight", "/ar/contact"]) {
+  for (const path of ["/ar", "/en", "/ar/about", "/en/consulting", "/en/insights/ai-insight", "/ar/contact"]) {
     await expect200(path);
   }
+
+  if (!external) {
+    for (const route of getRenderableRoutes()) {
+      for (const lang of ["ar", "en"]) {
+        await expect200(`/${lang}${route.path === "/" ? "" : route.path}`);
+      }
+    }
+    console.log(`INFO renderable route coverage: ${getRenderableRoutes().length * 2} localized pages`);
+  }
+
+  const sitemapResponse = await expect200("/sitemap.xml");
+  check(sitemapResponse.headers.get("content-type")?.startsWith("application/xml"), "sitemap served as XML");
+  const sitemapBody = await sitemapResponse.text();
+  const sitemapCount = [...sitemapBody.matchAll(/<loc>/g)].length;
+  check(sitemapCount === getIndexableRoutes().length * 2, `sitemap contains ${getIndexableRoutes().length * 2} indexable URLs`);
+  check((await expect200("/llms.txt")).headers.get("content-type")?.startsWith("text/plain"), "llms.txt served as plain text");
+  const robotsResponse = await expect200("/robots.txt");
+  const robots = await robotsResponse.text();
+  check(robots.includes("Sitemap: https://www.elitemaisonmarketing.com/sitemap.xml"), "robots.txt references canonical sitemap");
 
   for (const [path, type] of [["/assets/images/elite-architecture.avif", "image/avif"], ["/assets/images/favicon-32.png", "image/png"]]) {
     const response = await expect200(path);
@@ -88,15 +108,23 @@ try {
 
   await expectRedirect("/ar/about/", "/ar/about");
   await expect200("/ar/about");
+  await expectRedirect("/ar/consulting/business-growth/", "/ar/consulting/business-growth");
   await expectRedirect("/about.html", "/en/about");
-  await expectRedirect("/case.html?id=patchouli", "/en/cases/patchouli");
+  const patchouli = getRouteByPath("/cases/patchouli");
+  if (patchouli && isIndexableRoute(patchouli)) {
+    await expectRedirect("/case.html?id=patchouli", "/en/cases/patchouli");
+    await expect200("/ar/cases/patchouli");
+  } else {
+    check((await request("/case.html?id=patchouli")).status === 404, "unpublished legacy case returns 404");
+  }
   await expectRedirect("/insight.html?id=ai-insight", "/en/insights/ai-insight");
   await expectRedirect("/insight.html?id=gcc-market-entry-readiness", "/en/insights/gcc-market-entry-readiness");
 
-  const notFound = await request("/__node-hosting-404-test__");
-  check(notFound.status === 404, "unknown page returns real 404");
-  check((await notFound.text()).includes("noindex") && (await request("/__node-hosting-404-test__")).status === 404, "404 serves branded noindex document");
-
+  for (const invalid of ["/__node-hosting-404-test__", "/en/consulting/not-a-service", "/ar/execution/not-a-service", "/en/sectors/not-a-sector", "/ar/unknown-location"]) {
+    const notFound = await request(invalid);
+    check(notFound.status === 404, `${invalid} returns real 404`);
+    check((await notFound.text()).includes("noindex"), `${invalid} serves branded noindex document`);
+  }
   for (const path of ["/package.json", "/%2e%2e/package.json", "/%2e%2e%2fpackage.json", "/server.mjs"]) {
     const response = await request(path);
     check(response.status === 404, `${path} cannot expose source files`);

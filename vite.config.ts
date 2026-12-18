@@ -56,15 +56,81 @@ function prerenderedRouteFallback(outDir: string): Plugin {
 }
 
 const outDir = fileURLToPath(new URL("./dist", import.meta.url));
+const rootDir = fileURLToPath(new URL(".", import.meta.url));
+const srcDir = fileURLToPath(new URL("./src", import.meta.url));
+
+function publicationContentAliases(): Plugin {
+  const dataDir = process.env.EM_BUILD_DATA_DIR;
+  const casesArePublic = process.env.EM_BUILD_CASES_PUBLIC === "1";
+  const restrictedOverride =
+    process.env.EM_PUBLICATION_APPROVED === "0" ||
+    process.env.EM_ANONYMIZE_CASES === "1";
+  if (restrictedOverride && !dataDir) {
+    throw new Error("Restricted case builds must use scripts/build-production.mjs for pre-bundle filtering.");
+  }
+  if (!dataDir && casesArePublic) return { name: "em-publication-content-aliases" };
+
+  const generatedEm = dataDir ? join(dataDir, "em.js") : "";
+  const generatedGeoPages = dataDir ? join(dataDir, "geo-pages.js") : "";
+  const restrictedCasesPage = join(rootDir, "src", "pages", "RestrictedCasesPage.tsx");
+  const isRouteRegistry = (importer?: string) =>
+    importer?.replace(/\\/g, "/").endsWith("/src/lib/route-registry.js") === true;
+  const generatedData = (file: string) => (dataDir ? join(dataDir, file) : "");
+  const restrictedDataAliases: Record<string, string> = dataDir && !casesArePublic
+    ? {
+        "@/data/insights-en.js": generatedData("insights-en.js"),
+        "@/data/insights-ar.js": generatedData("insights-ar.js"),
+        "@/data/cases-en-study.js": generatedData("cases-en-study.js"),
+        "@/data/cases-ar-study.js": generatedData("cases-ar-study.js"),
+        "@/data/cases-en-image-data.js": generatedData("cases-en-image-data.js")
+      }
+    : {};
+  return {
+    name: "em-publication-content-aliases",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (dataDir && (source === "@/data/em.js" || (source === "../data/em.js" && isRouteRegistry(importer)))) {
+        return generatedEm;
+      }
+      if (dataDir && (source === "@/data/geo-pages.js" || (source === "../data/geo-pages.js" && isRouteRegistry(importer)))) {
+        return generatedGeoPages;
+      }
+      if (restrictedDataAliases[source]) return restrictedDataAliases[source];
+      if (dataDir && !casesArePublic && source === "@/pages/CasesPage") return restrictedCasesPage;
+      return null;
+    }
+  };
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prerenderedRouteFallback(outDir)],
+  plugins: [publicationContentAliases(), react(), tailwindcss(), prerenderedRouteFallback(outDir)],
   appType: "spa",
-  publicDir: "public",
+  publicDir: process.env.EM_BUILD_PUBLIC_DIR || "public",
   resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url))
-    }
+    alias: [
+      ...(process.env.EM_BUILD_DATA_DIR
+        ? [
+            { find: "@/data/em.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "em.js") },
+            { find: "@/data/geo-pages.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "geo-pages.js") },
+            { find: "../data/em.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "em.js") },
+            { find: "../data/geo-pages.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "geo-pages.js") },
+            ...(process.env.EM_BUILD_CASES_PUBLIC === "1"
+              ? []
+              : [
+                  { find: "@/pages/CasesPage", replacement: join(rootDir, "src", "pages", "RestrictedCasesPage.tsx") },
+                  { find: "@/data/insights-en.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "insights-en.js") },
+                  { find: "@/data/insights-ar.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "insights-ar.js") },
+                  { find: "@/data/cases-en-study.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "cases-en-study.js") },
+                  { find: "@/data/cases-ar-study.js", replacement: join(process.env.EM_BUILD_DATA_DIR, "cases-ar-study.js") },
+                  {
+                    find: "@/data/cases-en-image-data.js",
+                    replacement: join(process.env.EM_BUILD_DATA_DIR, "cases-en-image-data.js")
+                  }
+                ])
+          ]
+        : []),
+      { find: "@", replacement: srcDir }
+    ]
   },
   server: {
     host: "127.0.0.1",
@@ -77,6 +143,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          const normalized = id.replace(/\\/g, "/");
+          const generatedDataDir = process.env.EM_BUILD_DATA_DIR?.replace(/\\/g, "/");
+          if (normalized.includes("/src/data/") || (generatedDataDir && normalized.startsWith(generatedDataDir))) {
+            return "site-data";
+          }
           if (!id.includes("node_modules")) return;
           if (id.includes("react-dom") || id.includes("/react/") || id.includes("\\react\\") || id.includes("react-router")) {
             return "react-vendor";

@@ -8,6 +8,7 @@ import { toRoute as hrefTo } from "@/lib/routes";
 import { SwitchMode } from "@/components/ui/switch-mode";
 import { parsePath } from "@/lib/i18n-path";
 import { LatinRuns } from "@/lib/latin-runs";
+import { AnalyticsConsent } from "@/components/layout/AnalyticsConsent";
 
 type NavItem = { id: string; href: string; ar: string; en: string };
 
@@ -243,6 +244,7 @@ export function Footer() {
             <Icon name="phone" rtl={lang === "ar"} /><span>{c.phone}</span>
           </a>
         </div>
+        <AnalyticsConsent />
       </div>
     </footer>
   );

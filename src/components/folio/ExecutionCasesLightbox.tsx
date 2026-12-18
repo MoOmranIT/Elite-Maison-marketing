@@ -12,6 +12,7 @@ import { useI18n } from "@/context/language";
 import { Go, GoldRule } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
 import { LatinRuns } from "@/lib/latin-runs";
+import { casesArePublic } from "@/lib/em";
 
 export type ExecutionServiceItem = {
   id: string;
@@ -84,11 +85,11 @@ export function ExecutionCasesLightbox({ items, activeId, onSelect, serviceIds, 
   const item = items[activeIndex] ?? items[0];
   const detail = detailCopy(item.id, lang) as ExecutionEnDetail;
   const modalTitle = detail.detailTitle ?? loc(item.title);
-  const relatedLinks = detail.links?.length
+  const relatedLinks = (detail.links?.length
     ? detail.links
     : detail.related
       ? [{ label: copy("execution", "detailRelatedConsulting"), text: detail.related.text, href: detail.related.href }]
-      : [];
+      : []).filter((link) => casesArePublic() || !link.href.startsWith("case.html"));
   const describedById = `${item.id}-lightbox-description`;
 
   const cardLabel = (entry: ExecutionServiceItem) => {

@@ -67,16 +67,18 @@ export function CasesPage() {
 
       <section className="section section--ink case-feature" id="case-studies">
         <div className="shell">
-          <CasesFeaturedEn />
+          {casesArePublic() ? <CasesFeaturedEn /> : <p>{t("casePublicationPending")}</p>}
         </div>
       </section>
 
-      <section className="section section--veiled cases-further">
-        <div className="shell">
-          <SectionIntro kicker={copy("cases", "otherLabel")} title={copy("cases", "otherLabel")} />
-        </div>
-        <CasesFurtherEn items={rest} />
-      </section>
+      {casesArePublic() ? (
+        <section className="section section--veiled cases-further">
+          <div className="shell">
+            <SectionIntro kicker={copy("cases", "otherLabel")} title={copy("cases", "otherLabel")} />
+          </div>
+          <CasesFurtherEn items={rest} />
+        </section>
+      ) : null}
 
       <CtaBand
         tone="ink"
@@ -88,7 +90,7 @@ export function CasesPage() {
         secondary={lang === "ar" && copy("cases", "ctaPhone") ? { href: phoneHref, label: copy("cases", "ctaPhone") } : undefined}
       />
 
-      {faqTitle ? (
+      {casesArePublic() && faqTitle ? (
         <section className="section about-faq">
           <div className="shell">
             {faqEyebrow ? <p className="kicker">{faqEyebrow}</p> : null}
@@ -121,7 +123,7 @@ export function CaseDetailPage() {
   const { t, loc, lang } = useI18n();
   const list = EM.CASES as CaseItem[];
   const item = list.find((c) => c.id === id);
-  if (!item) {
+  if (!item || !casesArePublic()) {
     return (
       <div className="not-found shell">
         <h1>{t("notFound")}</h1>

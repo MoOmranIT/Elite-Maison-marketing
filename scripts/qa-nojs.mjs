@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
+import { getRenderableRoutes } from "../src/lib/route-registry.js";
 
 const ROOT = process.cwd();
 const PORT = 4177;
@@ -17,18 +18,12 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const out = join(ROOT, ".qa");
 mkdirSync(out, { recursive: true });
 
-const NOJS_ROUTES = [
-  { path: "/ar", lang: "ar" },
-  { path: "/en", lang: "en" },
-  { path: "/ar/consulting", lang: "ar" },
-  { path: "/en/consulting", lang: "en" },
-  { path: "/ar/contact", lang: "ar" },
-  { path: "/en/contact", lang: "en" },
-  { path: "/en/execution", lang: "en" },
-  { path: "/ar/sectors", lang: "ar" },
-  { path: "/en/cases/patchouli", lang: "en" },
-  { path: "/ar/insights/ai-insight", lang: "ar" }
-];
+const NOJS_ROUTES = ["ar", "en"].flatMap((lang) =>
+  getRenderableRoutes().map((route) => ({
+    path: `/${lang}${route.path === "/" ? "" : route.path}`,
+    lang
+  }))
+);
 
 const notes = [];
 const failures = [];

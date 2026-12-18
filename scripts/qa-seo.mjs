@@ -1,5 +1,6 @@
 /**
- * SEO / discoverability audit (Phase 5, §63). Dev-only, zero dependencies.
+ * SEO / discoverability audit (Phase 5, §63). No npm dependencies; XML uses
+ * Python's standard-library parser.
  *
  * Static checks over dist/ (no server needed):
  *   titles, descriptions (+lengths, +duplicates), canonical, hreflang
@@ -16,20 +17,21 @@ import { readFileSync, existsSync, createReadStream, statSync } from "node:fs";
 import { join, dirname, extname, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "node:http";
+import { spawnSync } from "node:child_process";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
+const PUBLIC = join(ROOT, "public");
 const ORIGIN = "https://www.elitemaisonmarketing.com";
+const { getCanonicalRoutes, getIndexableRoutes, getRouteById, getRouteByPath, LEGACY_ROUTE_PATHS } =
+  await import("../src/lib/route-registry.js");
 const { EM } = await import("../src/data/em.js");
 
-const pagePaths = ["/", "/about", "/consulting", "/execution", "/sectors", "/cases", "/insights", "/contact"];
-const canonicalPaths = [
-  ...pagePaths,
-  ...EM.CASES.map((item) => `/cases/${item.id}`),
-  ...EM.INSIGHTS.map((item) => `/insights/${item.id}`)
-];
+const routes = getCanonicalRoutes();
+const indexableRoutes = getIndexableRoutes();
+const canonicalPaths = indexableRoutes.map((route) => route.path);
 const expectedLocs = new Set(
-  ["ar", "en"].flatMap((lang) => canonicalPaths.map((path) => `${ORIGIN}/${lang}${path === "/" ? "" : path}`))
+  ["ar", "en"].flatMap((lang) => indexableRoutes.map((route) => `${ORIGIN}/${lang}${route.path === "/" ? "" : route.path}`))
 );
 
 let fails = 0;
@@ -48,10 +50,94 @@ const fileFor = (loc) => {
   return join(DIST, rel === "" ? "index.html" : rel, "index.html");
 };
 
+/* --------------------------------------------------------- route registry */
+
+const expectedTypeCounts = {
+  home: 1,
+  about: 1,
+  consulting: 1,
+  "consulting-detail": 8,
+  execution: 1,
+  "execution-detail": 6,
+  sectors: 1,
+  "sector-detail": 6,
+  cases: 1,
+  case: 5,
+  insights: 1,
+  insight: 6,
+  contact: 1,
+  geo: 3
+};
+const actualTypeCounts = Object.fromEntries(
+  Object.keys(expectedTypeCounts).map((type) => [type, routes.filter((route) => route.type === type).length])
+);
+for (const [type, count] of Object.entries(expectedTypeCounts)) {
+  ok(actualTypeCounts[type] === count, `registry-count-${type}`, `found=${actualTypeCounts[type]} expected=${count}`);
+}
+ok(routes.length === 42, "registry-total", `found=${routes.length}`);
+ok(new Set(routes.map((route) => route.id)).size === routes.length, "registry-unique-ids");
+ok(new Set(routes.map((route) => route.path)).size === routes.length, "registry-unique-paths");
+ok(routes.every((route) => route.path === "/" || /^\/[a-z0-9/-]+$/.test(route.path)), "registry-canonical-path-shape");
+
+const originalPaths = [
+  "/", "/about", "/consulting", "/execution", "/sectors", "/cases", "/insights", "/contact",
+  "/cases/attractive-smile", "/cases/bloom", "/cases/bin-ablan", "/cases/patchouli", "/cases/ai-brains",
+  "/insights/growth-guide", "/insights/sales-article", "/insights/expansion-brief",
+  "/insights/ai-insight", "/insights/cx-check", "/insights/gcc-market-entry-readiness"
+];
+ok(originalPaths.length === 19, "registry-baseline-localized-count", `localized=${originalPaths.length * 2}`);
+for (const path of originalPaths) ok(Boolean(getRouteByPath(path)), `registry-original-route-${path}`);
+ok(
+  routes.filter((route) => ["consulting-detail", "execution-detail", "sector-detail", "geo"].includes(route.type)).length === 23,
+  "registry-expansion-localized-count",
+  "expected 23 added canonical routes / 46 localized pages"
+);
+for (const [legacy, path] of Object.entries(LEGACY_ROUTE_PATHS)) {
+  ok(Boolean(getRouteByPath(path)), `legacy-map-target-${legacy}`, path);
+}
+for (const route of routes) {
+  if (route.parentPath) ok(Boolean(getRouteByPath(route.parentPath)), `registry-parent-${route.id}`, route.parentPath);
+  for (const id of route.relatedServices || []) {
+    const related = getRouteById(id);
+    ok(related?.type === "consulting-detail" || related?.type === "execution-detail", `registry-service-reference-${route.id}`, id);
+  }
+  for (const id of route.relatedSectors || []) {
+    ok(getRouteById(id)?.type === "sector-detail", `registry-sector-reference-${route.id}`, id);
+  }
+  for (const id of route.supportingCaseIds || []) {
+    ok(getRouteById(`case-${id}`)?.type === "case", `registry-case-reference-${route.id}`, id);
+  }
+  for (const id of route.supportingInsightIds || []) {
+    ok(getRouteById(`insight-${id}`)?.type === "insight", `registry-insight-reference-${route.id}`, id);
+  }
+  if (["consulting-detail", "execution-detail", "sector-detail", "geo"].includes(route.type)) {
+    for (const lang of ["ar", "en"]) {
+      const intent = route.intent?.[lang];
+      ok(Boolean(intent?.primary && intent.topic && intent.audience && intent.distinction), `registry-intent-${route.id}-${lang}`);
+    }
+  }
+}
+for (const id of [...EM.CASES.map((item) => item.id)]) {
+  ok(getRouteByPath(`/cases/${id}`)?.id === `case-${id}`, `registry-case-source-${id}`);
+}
+for (const id of [...EM.INSIGHTS.map((item) => item.id)]) {
+  ok(getRouteByPath(`/insights/${id}`)?.id === `insight-${id}`, `registry-insight-source-${id}`);
+}
+for (const path of ["/unknown", "/consulting/not-a-service", "/sectors/not-a-sector"]) {
+  ok(getRouteByPath(path) === null, `registry-unknown-${path}`);
+}
+
 /* ------------------------------------------------------------ sitemap map */
 
 const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+const xmlParser = process.platform === "win32" ? "python" : "python3";
+const xmlResult = spawnSync(xmlParser, ["-c", "import sys, xml.etree.ElementTree as ET; ET.parse(sys.stdin)"], {
+  input: sitemap,
+  encoding: "utf8"
+});
+ok(xmlResult.status === 0, "sitemap-xml-well-formed", xmlResult.stderr.trim());
 ok(locs.length === expectedLocs.size, "sitemap-url-count", `found=${locs.length} expected=${expectedLocs.size}`);
 ok(new Set(locs).size === locs.length, "sitemap-no-duplicates");
 ok(!locs.some((u) => /\.html|404|\?|#|preview|localhost|127\.0\.0\.1/i.test(u)), "sitemap-canonical-only");
@@ -60,6 +146,30 @@ const enCount = locs.filter((u) => /\/en(\/|$)/.test(u)).length;
 ok(arCount === canonicalPaths.length && enCount === canonicalPaths.length, "sitemap-lang-split", `ar=${arCount} en=${enCount} expected=${canonicalPaths.length}`);
 for (const expected of expectedLocs) ok(locs.includes(expected), "sitemap-route-registry", expected);
 for (const u of locs) ok(existsSync(fileFor(u)), "sitemap-file-exists", u);
+const publicSitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8").replace(/\r\n/g, "\n");
+ok(publicSitemap === sitemap.replace(/\r\n/g, "\n"), "public-generated-sitemap-match");
+
+const routeByPath = new Map(routes.map((route) => [route.path, route]));
+const today = new Date();
+const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+let lastmodMissing = 0;
+let lastmodInvalid = 0;
+for (const entry of sitemapEntries) {
+  const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1] || "";
+  const routePath = loc.replace(ORIGIN, "").replace(/^\/(?:ar|en)/, "") || "/";
+  const route = routeByPath.get(routePath);
+  const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  if (!route?.lastmod) {
+    if (lastmod) lastmodInvalid += 1;
+    else lastmodMissing += 1;
+    continue;
+  }
+  const timestamp = Date.parse(lastmod || "");
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(lastmod || "") && !Number.isNaN(timestamp);
+  if (!validDate || lastmod !== route.lastmod || timestamp > todayUtc + 86400000) lastmodInvalid += 1;
+}
+ok(lastmodInvalid === 0, "sitemap-lastmod-valid", `invalid=${lastmodInvalid}`);
+console.log(`INFO sitemap-lastmod omitted=${lastmodMissing} (routes without a trustworthy modification date)`);
 
 /* ---------------------------------------------------------- per-page head */
 
@@ -146,10 +256,11 @@ for (const u of locs) {
         ok(items.every((it) => String(it.item || "").startsWith(ORIGIN)), `crumb-absolute ${scope}`);
       }
       if (node["@type"] === "Organization") {
-        ok(node.name === "Elite Maison Marketing Consultancies", `org-name ${scope}`);
+        ok(node.name === "Elite Maison Marketing", `org-name ${scope}`);
+        ok(node.legalName === "Elite Maison Marketing Consultancies", `org-legal-name-preserved ${scope}`);
       }
       if (node["@type"] === "WebSite") {
-        ok(node.name === "Elite Maison" && !!node["@id"], `website-entity ${scope}`);
+        ok(node.name === "Elite Maison Marketing" && !!node["@id"], `website-entity ${scope}`);
       }
     }
   }
@@ -164,7 +275,73 @@ for (const u of locs) {
   ok(ogImage === `${ORIGIN}/assets/images/og-share.png`, `og-image ${scope}`);
   ok(!!tag(html, /<meta name="twitter:card" content="([^"]*)"/i), `twitter-card ${scope}`);
   ok(tag(html, /<meta property="og:site_name" content="([^"]*)"/i) === "Elite Maison", `site-name ${scope}`);
+
+  const routePath = scope.replace(/^\/(?:ar|en)/, "") || "/";
+  const route = routeByPath.get(routePath);
+  if (route && ["consulting-detail", "execution-detail", "sector-detail", "geo"].includes(route.type)) {
+    const graph = JSON.parse(tag(html, /<script type="application\/ld\+json" id="em-jsonld">([\s\S]*?)<\/script>/i));
+    const types = (graph["@graph"] || []).map((node) => node["@type"]);
+    ok(types.includes("WebPage") && types.includes("BreadcrumbList"), `commercial-webpage-schema ${scope}`);
+    if (route.type === "consulting-detail" || route.type === "execution-detail") {
+      ok(types.includes("Service"), `service-schema ${scope}`);
+    }
+  }
 }
+
+/* --------------------------------------- crawlability / internal link graph */
+
+const linkGraph = new Map();
+const unresolvedInternalLinks = [];
+for (const loc of expectedLocs) {
+  const html = readFileSync(fileFor(loc), "utf8");
+  const edges = new Set();
+  for (const match of html.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1/gi)) {
+    const rawHref = match[2].replace(/&amp;/g, "&").trim();
+    if (!rawHref || rawHref.startsWith("#")) continue;
+    let target;
+    try {
+      target = new URL(rawHref, loc);
+    } catch {
+      continue;
+    }
+    if (target.origin !== ORIGIN || /^\/assets\//.test(target.pathname)) continue;
+    const path = target.pathname.replace(/\/+$/, "") || "/";
+    if (/\.(?:html?|pdf)$/i.test(path)) {
+      unresolvedInternalLinks.push(`${loc} -> ${rawHref}`);
+      continue;
+    }
+    if (!/^\/(?:ar|en)(?:\/|$)/.test(path)) continue;
+    const targetLoc = `${ORIGIN}${path}`;
+    if (!expectedLocs.has(targetLoc)) {
+      unresolvedInternalLinks.push(`${loc} -> ${rawHref}`);
+      continue;
+    }
+    edges.add(targetLoc);
+  }
+  linkGraph.set(loc, edges);
+}
+ok(unresolvedInternalLinks.length === 0, "internal-links-resolve", unresolvedInternalLinks.slice(0, 10).join(" | "));
+
+const unreachable = [];
+for (const lang of ["ar", "en"]) {
+  const start = `${ORIGIN}/${lang}`;
+  const visited = new Set();
+  const pending = [start];
+  while (pending.length) {
+    const current = pending.shift();
+    if (!current || visited.has(current)) continue;
+    visited.add(current);
+    for (const next of linkGraph.get(current) || []) {
+      if (!visited.has(next)) pending.push(next);
+    }
+  }
+  for (const route of indexableRoutes) {
+    const loc = `${ORIGIN}/${lang}${route.path === "/" ? "" : route.path}`;
+    if (!visited.has(loc)) unreachable.push(loc);
+  }
+}
+ok(unreachable.length === 0, "sitemap-routes-reachable-from-home", unreachable.slice(0, 15).join(", "));
+console.log(`INFO crawl graph localized_routes=${expectedLocs.size} reachable=${expectedLocs.size - unreachable.length}`);
 
 const dupTitles = [...titles.entries()].filter(([, v]) => v.length > 1);
 ok(dupTitles.length === 0, "duplicate-titles", JSON.stringify(dupTitles.slice(0, 3)));
@@ -185,6 +362,12 @@ ok(shell.includes(`rel="canonical" href="${ORIGIN}/en"`), "shell-canonical-en");
 const robotsTxt = readFileSync(join(DIST, "robots.txt"), "utf8");
 const closed = /Disallow: \//.test(robotsTxt) && !/Sitemap:/.test(robotsTxt);
 console.log(`INFO robots-mode=${closed ? "PRE-RELEASE-closed" : "production-open"}`);
+if (!closed) {
+  ok(robotsTxt.includes(`Sitemap: ${ORIGIN}/sitemap.xml`), "robots-canonical-sitemap");
+  ok(/User-agent: OAI-SearchBot[\s\S]*?Allow: \//.test(robotsTxt), "robots-allows-oai-search");
+  ok(/User-agent: GPTBot[\s\S]*?Disallow: \//.test(robotsTxt), "robots-keeps-gptbot-blocked");
+  ok(/User-agent: \*[\s\S]*?Allow: \//.test(robotsTxt), "robots-allows-general-crawling");
+}
 
 /* ------------------------------------------------------------- og asset */
 
@@ -238,7 +421,7 @@ if (process.argv.includes("--serve")) {
     return { status: res.status, body };
   };
   // Canonicals 200 + identical across agents (no UA discrimination).
-  for (const sample of [`/ar`, `/en`, `/ar/consulting`, `/en/cases/bloom`, `/ar/insights/cx-check`, `/en/contact`]) {
+  for (const sample of [`/ar`, `/en`, `/ar/consulting`, `/en/consulting/market-entry`, `/ar/execution/ai-automation`, `/en/sectors/healthcare`, `/ar/growth-marketing-consultancy-dubai`, `/en/cases/bloom`, `/ar/insights/cx-check`, `/en/contact`]) {
     const ref = await fetchAs(sample, "browser");
     ok(ref.status === 200, `serve-200 ${sample}`, `got=${ref.status}`);
     for (const ua of ["googlebot", "bingbot", "oai"]) {
@@ -247,7 +430,7 @@ if (process.argv.includes("--serve")) {
     }
   }
   // Unknown + legacy aliases 404 (no soft-404 duplicates).
-  for (const bad of [`/ar/nope`, `/consulting.html`, `/about.html`, `/en/case.html`]) {
+  for (const bad of [`/ar/nope`, `/en/consulting/not-a-service`, `/ar/sectors/not-a-sector`, `/consulting.html`, `/about.html`, `/en/case.html`]) {
     const ref = await fetchAs(bad, "browser");
     ok(ref.status === 404, `serve-404 ${bad}`, `got=${ref.status}`);
     const g = await fetchAs(bad, "googlebot");

@@ -5,6 +5,7 @@ import { CtaBand, GoldRule, PageHero } from "@/components/ui-kit";
 import { LatinRuns } from "@/lib/latin-runs";
 import { ConsultingCasesLightbox, type ConsultServiceItem } from "@/components/folio/ConsultingCasesLightbox";
 import { useHashSelect } from "@/hooks/useHashSelect";
+import { CommercialRouteLinks } from "@/components/folio/CommercialRouteLinks";
 
 const CONSULT_IDS = (EM.CONSULTING as { id: string }[]).map((item) => item.id);
 
@@ -73,6 +74,7 @@ export function ConsultingPage() {
           text: copy("consulting", "decisionText")
         }}
       />
+      <CommercialRouteLinks kind="consulting" />
       <CtaBand
         tone="ink"
         kicker={copy("consulting", "ctaEyebrow")}

@@ -30,10 +30,11 @@ console.log(`  publicationApproved : ${config.publicationApproved}`);
 console.log(`  anonymizeCases      : ${config.anonymizeCases}`);
 console.log(`  siteUrl             : ${config.siteUrl}`);
 console.log(`  contact             : ${config.contact.email} · ${config.contact.phone}`);
-console.log(`  result              : client names and metrics are ${isPublic ? "PUBLIC" : "hidden"}`);
+console.log(`  result              : named case content is ${isPublic ? "enabled" : "restricted"} for the production build`);
 
 if (!isPublic) {
-  console.log("\nOK — cases render with anonymous names and no standalone metrics.");
+  console.log("\nOK — restricted production builds remove case-bearing data before bundling.");
+  console.log("Run `npm run qa:publication-artifacts` to verify every emitted artifact.");
   process.exit(0);
 }
 

@@ -14,6 +14,7 @@ import { SectorsPage } from "@/pages/SectorsPage";
 import { CasesPage, CaseDetailPage } from "@/pages/CasesPage";
 import { InsightsPage, InsightDetailPage } from "@/pages/InsightsPage";
 import { ContactPage } from "@/pages/ContactPage";
+import { CommercialDetailPage } from "@/pages/CommercialDetailPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
 function fallbackLang(search: string): Lang {
@@ -73,13 +74,17 @@ export function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="consulting" element={<ConsultingPage />} />
+        <Route path="consulting/:slug" element={<CommercialDetailPage routeType="consulting-detail" />} />
         <Route path="execution" element={<ExecutionPage />} />
+        <Route path="execution/:slug" element={<CommercialDetailPage routeType="execution-detail" />} />
         <Route path="sectors" element={<SectorsPage />} />
+        <Route path="sectors/:slug" element={<CommercialDetailPage routeType="sector-detail" />} />
         <Route path="cases" element={<CasesPage />} />
         <Route path="cases/:id" element={<CaseDetailPage />} />
         <Route path="insights" element={<InsightsPage />} />
         <Route path="insights/:id" element={<InsightDetailPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path=":slug" element={<CommercialDetailPage routeType="geo" />} />
         <Route path="*" element={<CompatRedirect />} />
       </Route>
     </Routes>

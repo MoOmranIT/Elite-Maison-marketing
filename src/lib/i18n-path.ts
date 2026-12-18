@@ -1,4 +1,5 @@
 import type { Lang } from "@/context/language";
+import { getRouteByPath } from "@/lib/route-registry.js";
 
 export const LANGS = ["ar", "en"] as const;
 export const DEFAULT_LANG: Lang = "en";
@@ -26,7 +27,8 @@ export function withLang(path: string, lang: Lang): string {
 }
 
 export function swapLang(pathname: string, search: string, hash: string, next: Lang) {
-  const { path } = parsePath(pathname);
+  const { path: parsedPath } = parsePath(pathname);
+  const path = getRouteByPath(parsedPath)?.path || parsedPath;
   const params = new URLSearchParams(search);
   params.delete("lang");
   const qs = params.toString();
@@ -34,13 +36,12 @@ export function swapLang(pathname: string, search: string, hash: string, next: L
 }
 
 export function pageKey(path: string) {
-  if (path === "/" || path === "") return "home";
-  if (path.startsWith("/cases/") && path.split("/").filter(Boolean).length >= 2) return "case";
-  if (path.startsWith("/insights/") && path.split("/").filter(Boolean).length >= 2) return "insight";
-  return path.replace(/^\//, "").split("/")[0] || "home";
+  return getRouteByPath(path)?.type || "not-found";
 }
 
 export function pageId(path: string) {
+  const route = getRouteByPath(path);
+  if (route?.entityId) return route.entityId;
   const parts = path.split("/").filter(Boolean);
   return parts[1] || "";
 }

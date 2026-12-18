@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22.18"
   },
+  "overrides": {
+    "semver": "^7.8.6"
+  },
   "scripts": {
     "dev": "vite",
     "build": "node --env-file=.env.production scripts/build-production.mjs",
@@ -21,6 +24,9 @@
     "check:release": "node --env-file=.env.production scripts/check-release.mjs",
     "qa:inquiry": "tsx scripts/qa-inquiry.mjs",
     "qa:copy": "node scripts/qa-copy.mjs",
+    "qa:publication": "node scripts/qa-publication-gate.mjs",
+    "qa:publication-artifacts": "node --env-file=.env.production scripts/qa-publication-artifacts.mjs",
+    "seo:handover": "node --env-file=.env.production scripts/generate-seo-handover.mjs",
     "qa:i18n": "node scripts/qa-i18n-contract.mjs",
     "qa:copy-contract": "node scripts/qa-copy-contract.mjs",
     "qa:seo": "node scripts/qa-seo.mjs",
@@ -33,6 +39,7 @@
     "qa:nojs": "node scripts/qa-nojs.mjs",
     "qa:harden": "node scripts/qa-harden.mjs",
     "qa:typeset": "node scripts/qa-typeset-contrast.mjs",
+    "qa:visual": "node scripts/qa-visual-evidence.mjs",
     "qa:phase3b": "node scripts/qa-phase3b.mjs",
     "qa:phase3c1": "node scripts/qa-phase3c1.mjs"
   },
@@ -47,7 +54,7 @@
     "motion": "^12.23.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-router-dom": "^7.8.2",
+    "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.13",
     "vite": "^7.1.4"

@@ -4,7 +4,7 @@ import { useI18n } from "@/context/language";
 import { CtaBand, Crumbs, Go, GoldRule } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
 import { RelatedPath } from "@/components/folio/RelatedPath";
-import { caseName } from "@/lib/em";
+import { caseName, casesArePublic } from "@/lib/em";
 import { toRoute } from "@/lib/routes";
 import { InsightArticleBody } from "@/components/insights/InsightArticleBody";
 import { InsightReadingRail, InsightReadingRailMobile } from "@/components/insights/InsightReadingRail";
@@ -133,7 +133,7 @@ export function InsightArticleEnView({
               <div className="insight-article-en__related-paths">
                 <GoldRule />
                 <RelatedPath id={item.id} kind="insight" />
-                {item.relatedCase ? (
+                {item.relatedCase && casesArePublic() ? (
                   <Go
                     href={`case.html?id=${item.relatedCase}`}
                     label={`${t("relatedCase")}: ${caseName(EM.CASES.find((entry: { id: string }) => entry.id === item.relatedCase), loc)}`}

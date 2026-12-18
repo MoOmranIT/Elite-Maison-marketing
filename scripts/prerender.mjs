@@ -17,7 +17,7 @@
  */
 import "./lib/register-alias.mjs";
 
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +25,7 @@ const { EM } = await import("@/data/em.js");
 const { buildSeo, absUrl } = await import("@/lib/seo.ts");
 const { buildJsonLd } = await import("@/lib/schema.ts");
 const { withLang } = await import("@/lib/i18n-path.ts");
+const { getRenderableRoutes, getIndexableRoutes } = await import("@/lib/route-registry.js");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -40,17 +41,21 @@ const shell = readFileSync(SHELL, "utf8");
 
 /* ------------------------------------------------------------------ routes */
 
-const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
+const routes = getRenderableRoutes();
+const indexableRoutes = getIndexableRoutes();
+const paths = routes.map((route) => route.path);
+const casesArePublic = EM.CONFIG.publicationApproved !== false && !EM.CONFIG.anonymizeCases;
 
-/** Indexable paths, language-neutral. Order matches public/sitemap.xml. */
-function routePaths() {
-  const paths = PAGE_PATHS.map((page) => (page ? `/${page}` : "/"));
-  for (const item of EM.CASES) paths.push(`/cases/${item.id}`);
-  for (const item of EM.INSIGHTS) paths.push(`/insights/${item.id}`);
-  return paths;
+if (!casesArePublic) {
+  for (const lang of LANGS) {
+    const casesDir = join(DIST, lang, "cases");
+    if (!existsSync(casesDir)) continue;
+    for (const entry of readdirSync(casesDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) rmSync(join(casesDir, entry.name), { recursive: true, force: true });
+    }
+  }
+  rmSync(join(DIST, "assets", "images", "cases"), { recursive: true, force: true });
 }
-
-const paths = routePaths();
 
 /* ---------------------------------------------------------------- escaping */
 
@@ -205,18 +210,20 @@ writeFileSync(join(DIST, "404.html"), notFoundShell, "utf8");
 
 function sitemapXml() {
   const entries = [];
-  for (const path of paths) {
+  for (const route of indexableRoutes) {
+    const path = route.path;
     for (const lang of LANGS) {
       const url = absUrl(withLang(path, lang));
       entries.push(
         [
           "  <url>",
           `    <loc>${escapeText(url)}</loc>`,
+          route.lastmod ? `    <lastmod>${escapeText(route.lastmod)}</lastmod>` : null,
           `    <xhtml:link rel="alternate" hreflang="ar" href="${escapeAttr(absUrl(withLang(path, "ar")))}"/>`,
           `    <xhtml:link rel="alternate" hreflang="en" href="${escapeAttr(absUrl(withLang(path, "en")))}"/>`,
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeAttr(absUrl(withLang(path, "en")))}"/>`,
           "  </url>"
-        ].join("\n")
+        ].filter(Boolean).join("\n")
       );
     }
   }
@@ -232,14 +239,47 @@ function sitemapXml() {
 const generatedSitemap = sitemapXml();
 writeFileSync(join(DIST, "sitemap.xml"), generatedSitemap, "utf8");
 
-const normalizeEol = (value) => value.replace(/\r\n/g, "\n");
 const committedSitemapPath = join(ROOT, "public", "sitemap.xml");
-if (existsSync(committedSitemapPath) && normalizeEol(readFileSync(committedSitemapPath, "utf8")) !== normalizeEol(generatedSitemap)) {
-  console.warn(
-    "[prerender] WARNING: public/sitemap.xml differs from the routes derived from src/data/em.js.\n" +
-    "            dist/sitemap.xml is authoritative for this build. Update public/sitemap.xml to match."
-  );
+writeFileSync(committedSitemapPath, generatedSitemap, "utf8");
+
+function llmsTxt() {
+  const groupedTypes = [
+    ["Core pages", ["home", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"]],
+    ["Consulting services", ["consulting-detail"]],
+    ["Execution services", ["execution-detail"]],
+    ["Sectors", ["sector-detail"]],
+    ["Geographic commercial pages", ["geo"]],
+    ["Case studies", ["case"]],
+    ["Insights", ["insight"]]
+  ];
+  const lines = [
+    "# Elite Maison Marketing",
+    "",
+    `> ${EM.PAGES.home.description.en}`,
+    "",
+    `Canonical website: ${absUrl("")}`,
+    `Contact: ${EM.CONFIG.contact.email} · ${EM.CONFIG.contact.phone}`,
+    "",
+    "The company is based in Dubai, UAE and serves businesses across GCC markets. Its methodology is Diagnose → Prioritize → Execute → Measure & Improve.",
+    ""
+  ];
+  for (const [heading, types] of groupedTypes) {
+    lines.push(`## ${heading}`, "");
+    for (const route of indexableRoutes.filter((item) => types.includes(item.type))) {
+      for (const lang of LANGS) {
+        const localizedPath = withLang(route.path, lang);
+        const seo = buildSeo(route.path, lang);
+        lines.push(`- [${seo.title}](${absUrl(localizedPath)})`);
+      }
+    }
+    lines.push("");
+  }
+  return `${lines.join("\n").trim()}\n`;
 }
+
+const generatedLlms = llmsTxt();
+writeFileSync(join(DIST, "llms.txt"), generatedLlms, "utf8");
+writeFileSync(join(ROOT, "public", "llms.txt"), generatedLlms, "utf8");
 
 /* ------------------------------------------------------------------ report */
 
@@ -248,7 +288,7 @@ const publicCases = EM.CONFIG.publicationApproved !== false && !EM.CONFIG.anonym
   : 0;
 
 console.log(`[prerender] ${written} static pages across ${paths.length} routes × ${LANGS.length} languages`);
-console.log(`[prerender] wrote dist/404.html and dist/sitemap.xml (${paths.length * LANGS.length} URLs)`);
+console.log(`[prerender] wrote dist/404.html, sitemap.xml (${indexableRoutes.length * LANGS.length} URLs) and llms.txt`);
 if (publicCases) {
   console.log(`[prerender] NOTE: publicationApproved=true — ${publicCases} named client cases are indexable.`);
   console.log("            Run `npm run check:release` before deploying to a public origin.");

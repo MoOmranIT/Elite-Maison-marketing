@@ -8,7 +8,7 @@
  * This replaces the Chromium snapshot step entirely. No browser is launched.
  *
  * Hard gates:
- *   - exactly 38 canonical pages (19 AR + 19 EN)
+ *   - every route in the canonical route registry for both languages
  *   - each page has non-empty #root markup
  *   - each page has at least one meaningful H1
  *   - each page has data-ssg="1" marker
@@ -20,25 +20,17 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const { EM } = await import("@/data/em.js");
 const { withLang } = await import("@/lib/i18n-path.ts");
+const { getRenderableRoutes } = await import("@/lib/route-registry.js");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const SSR_ENTRY = join(ROOT, ".ssr", "entry-server.js");
 
 const LANGS = ["ar", "en"];
-const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
-
-function routePaths() {
-  const paths = PAGE_PATHS.map((page) => (page ? `/${page}` : "/"));
-  for (const item of EM.CASES) paths.push(`/cases/${item.id}`);
-  for (const item of EM.INSIGHTS) paths.push(`/insights/${item.id}`);
-  return paths;
-}
-
-const paths = routePaths();
-const EXPECTED_PAGES = paths.length * LANGS.length; // 38
+const routes = getRenderableRoutes();
+const paths = routes.map((route) => route.path);
+const EXPECTED_PAGES = paths.length * LANGS.length;
 
 // Load the SSR bundle (compiled by `vite build --ssr`)
 let renderRoute;

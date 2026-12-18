@@ -653,8 +653,8 @@ AR: إذا كان السؤال ما زال غير واضح، فهنا نبدأ،
 EN: If the question is still unclear, that is where we start. Tell us about your challenge, and we will define the right scope.
 
 **Button label**
-AR: احجزوا جلسة تشخيص للنمو
-EN: Book a growth diagnostic
+AR: أرسلوا استفسارًا للاستشارة
+EN: Send a consultation inquiry
 
 **Phone button**
 AR: اتصلوا بنا على +971 55 540 0705
@@ -820,7 +820,7 @@ EN: We build, measure and improve each piece until it becomes part of growth tha
 AR: نحوّل الاتجاه إلى حملات وقنوات وأنظمة وتفعيل يمكن تشغيله ومتابعته وتحسينه. الهدف ليس المزيد من النشاط، بل تنفيذ يخدم نتيجة تجارية واضحة.
 
 **Hero actions**
-EN: Book a growth diagnostic
+EN: Send a consultation inquiry
 EN: View execution services
 
 **Visible GEO answer (AR only on `/ar/execution`)**
@@ -1040,7 +1040,7 @@ EN eyebrow: Sector Experience
 EN deck: The sector changes the question before it changes the answer.
 EN body 1: Elite Maison provides growth and marketing consulting across six sectors in the GCC: healthcare, FMCG, food & beverage and hospitality, retail and distribution, e-commerce, and education and training.
 EN body 2: Buying behaviour, decision cycles, channels and trust signals change by sector, so we keep the discipline in how we think without carrying a ready-made answer from one market into another.
-EN primary CTA: Book a growth diagnostic
+EN primary CTA: Send a consultation inquiry
 EN secondary CTA: View all sectors
 
 **Visible GEO answer (AR page only)**
@@ -1275,7 +1275,7 @@ EN: Every case begins with a question and ends with a result that can be proven.
 EN: View case studies
 
 **Secondary action** (English hero only)
-EN: Book a growth diagnostic
+EN: Send a consultation inquiry
 
 ## Featured case preview (English only — `/en/cases`)
 The English featured block below the Proof hero is a concise preview: eyebrow → H2 title → preview description → Read the case, with the Le Patchouli artwork (`EM.COPY.casesFeatured.*`). Full Challenge / Strategy / Execution / Result / Services live on `/en/cases/patchouli` only. Arabic Proof keeps its legacy featured-case composition.

@@ -9,7 +9,7 @@ import { InsightsIndexEn } from "@/components/insights/InsightsIndexEn";
 import { Icon } from "@/components/Icon";
 import { QuietVisual } from "@/components/folio/HeroVisual";
 import { RelatedPath } from "@/components/folio/RelatedPath";
-import { caseName } from "@/lib/em";
+import { caseName, casesArePublic } from "@/lib/em";
 import { toRoute } from "@/lib/routes";
 
 type InsightItem = {
@@ -218,7 +218,7 @@ export function InsightDetailPage() {
             {item.id === "expansion-brief" && (
               <Go href={`insight.html?id=growth-guide`} label={`${t("relatedInsights")}: ${loc({ ar: "متى تصبح خارطة النمو أداة قرار فعلية؟", en: "When does a growth roadmap become a real decision tool?" })}`} />
             )}
-            {item.relatedCase && (
+            {item.relatedCase && casesArePublic() && (
               <Go
                 href={`case.html?id=${item.relatedCase}`}
                 label={`${t("relatedCase")}: ${caseName(EM.CASES.find((c: { id: string }) => c.id === item.relatedCase), loc)}`}

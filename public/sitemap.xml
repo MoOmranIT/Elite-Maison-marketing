@@ -2,12 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.elitemaisonmarketing.com/ar</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/en</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en"/>
@@ -26,36 +28,42 @@
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/ar/consulting</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/en/consulting</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/ar/execution</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/en/execution</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/ar/sectors</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/en/sectors</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors"/>
@@ -95,6 +103,286 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/contact"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/business-growth</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/business-growth"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/business-growth"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/business-growth"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/business-growth</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/business-growth"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/business-growth"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/business-growth"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/sales-development</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/sales-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/sales-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/sales-development"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/sales-development</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/sales-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/sales-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/sales-development"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/market-entry</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/market-entry"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/market-entry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/market-entry"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/market-entry</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/market-entry"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/market-entry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/market-entry"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/business-model</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/business-model"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/business-model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/business-model"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/business-model</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/business-model"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/business-model"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/business-model"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/franchise-development</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/franchise-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/franchise-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/franchise-development"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/franchise-development</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/franchise-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/franchise-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/franchise-development"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/private-label</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/private-label"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/private-label"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/private-label"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/private-label</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/private-label"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/private-label"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/private-label"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/customer-experience</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/customer-experience"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/customer-experience"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/customer-experience"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/customer-experience</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/customer-experience"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/customer-experience"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/customer-experience"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/consulting/executive-growth</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/executive-growth"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/executive-growth"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/executive-growth"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/consulting/executive-growth</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/consulting/executive-growth"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/consulting/executive-growth"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/consulting/executive-growth"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/performance-marketing</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/performance-marketing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/performance-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/performance-marketing"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/performance-marketing</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/performance-marketing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/performance-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/performance-marketing"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/digital-campaigns</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/digital-campaigns"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/digital-campaigns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/digital-campaigns"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/digital-campaigns</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/digital-campaigns"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/digital-campaigns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/digital-campaigns"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/marketing-operations</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/marketing-operations"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/marketing-operations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/marketing-operations"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/marketing-operations</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/marketing-operations"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/marketing-operations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/marketing-operations"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/ai-automation</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/ai-automation"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/ai-automation</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/ai-automation"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/branding</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/branding"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/branding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/branding"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/branding</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/branding"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/branding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/branding"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/execution/marketing-activation</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/marketing-activation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/marketing-activation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/marketing-activation"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/execution/marketing-activation</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/execution/marketing-activation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/execution/marketing-activation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/execution/marketing-activation"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/healthcare</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/healthcare"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/healthcare</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/healthcare"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/food-beverage-hospitality</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/food-beverage-hospitality"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/food-beverage-hospitality"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/food-beverage-hospitality"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/food-beverage-hospitality</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/food-beverage-hospitality"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/food-beverage-hospitality"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/food-beverage-hospitality"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/fmcg</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/fmcg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/fmcg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/fmcg"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/fmcg</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/fmcg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/fmcg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/fmcg"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/retail-distribution</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/retail-distribution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/retail-distribution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/retail-distribution"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/retail-distribution</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/retail-distribution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/retail-distribution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/retail-distribution"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/ecommerce</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/ecommerce"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/ecommerce</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/ecommerce"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/sectors/education-training</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/education-training"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/education-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/education-training"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/sectors/education-training</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/sectors/education-training"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/sectors/education-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/sectors/education-training"/>
   </url>
   <url>
     <loc>https://www.elitemaisonmarketing.com/ar/cases/attractive-smile</loc>
@@ -227,5 +515,47 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/insights/gcc-market-entry-readiness"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/insights/gcc-market-entry-readiness"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/insights/gcc-market-entry-readiness"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/growth-marketing-consultancy-dubai</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/growth-marketing-consultancy-dubai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/growth-marketing-consultancy-dubai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/growth-marketing-consultancy-dubai"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/growth-marketing-consultancy-dubai</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/growth-marketing-consultancy-dubai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/growth-marketing-consultancy-dubai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/growth-marketing-consultancy-dubai"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/marketing-consultant-uae</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/marketing-consultant-uae"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/marketing-consultant-uae"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/marketing-consultant-uae"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/marketing-consultant-uae</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/marketing-consultant-uae"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/marketing-consultant-uae"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/marketing-consultant-uae"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/ar/growth-consulting-saudi-arabia</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/growth-consulting-saudi-arabia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/growth-consulting-saudi-arabia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/growth-consulting-saudi-arabia"/>
+  </url>
+  <url>
+    <loc>https://www.elitemaisonmarketing.com/en/growth-consulting-saudi-arabia</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elitemaisonmarketing.com/ar/growth-consulting-saudi-arabia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elitemaisonmarketing.com/en/growth-consulting-saudi-arabia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.elitemaisonmarketing.com/en/growth-consulting-saudi-arabia"/>
   </url>
 </urlset>

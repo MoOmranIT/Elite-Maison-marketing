@@ -1,9 +1,10 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { useI18n } from "@/context/language";
 import { GoldRule } from "@/components/ui-kit";
 import { Icon } from "@/components/Icon";
 import { FormField } from "@/components/folio/FormField";
 import { formsubmitUrl, INQUIRY_LIMITS, submitInquiry, validateInquiry, type InquiryPayload } from "@/lib/inquiry";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 type FieldId = "name" | "email" | "company" | "phone" | "message";
 
@@ -43,11 +44,21 @@ export function ContactInquiryForm({ labels, sectionId = "contact-form", classNa
   const summaryRef = useRef<HTMLDivElement>(null);
   const submitErrorRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const formStarted = useRef(false);
 
   function setField(id: FieldId, value: string) {
     setValues((prev) => ({ ...prev, [id]: value }));
     if (errors[id]) setErrors((prev) => ({ ...prev, [id]: undefined }));
     if (submitError) setSubmitError(false);
+  }
+
+  function onFormFocus(event: FocusEvent<HTMLFormElement>) {
+    if (formStarted.current) return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || target.closest(".contact-honeypot")) return;
+    if (!target.matches("input:not([type='hidden']), textarea, select")) return;
+    formStarted.current = true;
+    trackAnalyticsEvent("contact_form_start");
   }
 
   function validate() {
@@ -95,6 +106,7 @@ export function ContactInquiryForm({ labels, sectionId = "contact-form", classNa
       return;
     }
     setDone(true);
+    trackAnalyticsEvent("generate_lead");
     requestAnimationFrame(() => statusRef.current?.focus());
   }
 
@@ -109,7 +121,7 @@ export function ContactInquiryForm({ labels, sectionId = "contact-form", classNa
           {labels.successTitle ? <p>{labels.successText}</p> : null}
         </div>
       ) : (
-        <form className="contact-form" noValidate onSubmit={onSubmit} aria-busy={sending}>
+        <form className="contact-form" noValidate onSubmit={onSubmit} onFocusCapture={onFormFocus} aria-busy={sending}>
           <div className="contact-honeypot" inert>
             <label htmlFor="website">Website</label>
             <input id="website" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
