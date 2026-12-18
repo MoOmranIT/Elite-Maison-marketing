@@ -5,6 +5,7 @@
  * Regression coverage for the typeset contrast pass:
  *   - .challenge-grid .go uses readable gold-ink, not decorative gold
  *   - .section--plum .method p uses high-contrast ivory on plum
+ *   - Homepage hero outcome text uses readable gold-ink
  */
 
 import { chromium } from "playwright";
@@ -47,6 +48,7 @@ function assert(condition, name, detail) {
 
 function cssContract() {
   const siteCss = readFileSync(join(ROOT, "assets", "css", "site.css"), "utf8");
+  const folioCss = readFileSync(join(ROOT, "assets", "css", "folio.css"), "utf8");
   assert(
     /\.challenge-grid\s+\.go\s*\{[^}]*color:\s*var\(--gold-ink\)/.test(siteCss),
     "css-challenge-go",
@@ -66,6 +68,16 @@ function cssContract() {
     !/\.section--plum\s+\.method\s+p\s*\{\s*color:\s*var\(--gold\)/.test(siteCss),
     "css-plum-method-p-not-gold",
     ".section--plum .method p must not use pure var(--gold)"
+  );
+  assert(
+    /\.folio-hero\s+\.hero__ink--outcome\s*\{[^}]*color:\s*var\(--gold-ink\)/.test(folioCss),
+    "css-hero-outcome-gold-ink",
+    ".folio-hero outcome text must use var(--gold-ink)"
+  );
+  assert(
+    !/\.folio-hero\s+\.hero__ink--outcome\s*\{[^}]*color:\s*var\(--gold\)/.test(folioCss),
+    "css-hero-outcome-not-gold",
+    ".folio-hero outcome text must not use pure var(--gold)"
   );
   note("CSS contract checks complete");
 }
@@ -222,6 +234,13 @@ async function main() {
         await page.waitForSelector("main", { timeout: 20000 });
         await page.waitForTimeout(500);
         await injectChallengeGrid(page);
+
+        if (route.path === "/ar" || route.path === "/en") {
+          const outcome = await measureContrast(page, ".folio-hero .hero__ink--outcome");
+          assert(!outcome.missing, `hero-outcome-present ${route.path}@${vp.name}`, "missing target");
+          assert(outcome.ratio >= 4.5, `hero-outcome-contrast ${route.path}@${vp.name}`, `ratio=${outcome.ratio} fg=${outcome.color} bg=${outcome.effectiveBackground}`);
+          note(`HERO-OUTCOME ${route.path}@${vp.name} fg=${outcome.color} bg=${outcome.effectiveBackground} ratio=${outcome.ratio}`);
+        }
 
         if (route.path.endsWith("/about")) {
           await page.waitForSelector(".section--plum .method article > p:not(.kicker)", { timeout: 20000 });

@@ -9,6 +9,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { pageKey, parsePath } from "@/lib/i18n-path";
 import { useHeroLive } from "@/hooks/useHeroLive";
 import { useRouteScroll } from "@/hooks/useRouteScroll";
+import { trackAnalyticsEvent, trackPageView } from "@/lib/analytics";
 
 function markRevealed(el: Element) {
   if (el.classList.contains("gold-rule")) el.classList.add("is-draw");
@@ -83,6 +84,41 @@ export function Layout() {
     const { path } = parsePath(location.pathname);
     document.body.dataset.page = pageKey(path);
   }, [location.pathname]);
+
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onConsentChange = () => trackPageView(window.location.pathname);
+    const onContactLink = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (/^mailto:/i.test(href)) {
+        trackAnalyticsEvent("click_email");
+        return;
+      }
+      if (/^tel:/i.test(href)) {
+        trackAnalyticsEvent("click_phone");
+        return;
+      }
+      try {
+        const host = new URL(href, window.location.href).hostname.toLowerCase();
+        if (host === "wa.me" || host === "api.whatsapp.com") trackAnalyticsEvent("click_whatsapp");
+      } catch {
+        return;
+      }
+    };
+    window.addEventListener("em-analytics-consent-change", onConsentChange);
+    document.addEventListener("click", onContactLink);
+    return () => {
+      window.removeEventListener("em-analytics-consent-change", onConsentChange);
+      document.removeEventListener("click", onContactLink);
+    };
+  }, []);
 
   useEffect(() => {
     let stop = () => undefined as void;

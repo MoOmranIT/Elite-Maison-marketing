@@ -2,14 +2,18 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  getLocalizedRoutePath,
+  isIndexableRoute,
+  getRouteByPath,
+  LEGACY_REDIRECTS
+} from "./src/lib/route-registry.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const DIST = resolve(ROOT, "dist");
 const HOST = "0.0.0.0";
 const PRODUCTION_APEX = "elitemaisonmarketing.com";
 const PRODUCTION_WWW = "www.elitemaisonmarketing.com";
-const CASE_IDS = new Set(["attractive-smile", "bloom", "bin-ablan", "patchouli", "ai-brains"]);
-const INSIGHT_IDS = new Set(["growth-guide", "sales-article", "expansion-brief", "ai-insight", "cx-check", "gcc-market-entry-readiness"]);
 const MIME = {
   ".avif": "image/avif", ".css": "text/css; charset=utf-8", ".gif": "image/gif",
   ".html": "text/html; charset=utf-8", ".ico": "image/x-icon", ".jpeg": "image/jpeg",
@@ -55,19 +59,18 @@ function productionHostRedirect(req, res, target) {
 
 function legacyTarget(url) {
   const path = url.pathname.toLowerCase();
-  const simple = {
-    "/index.html": "/en", "/about.html": "/en/about", "/consulting.html": "/en/consulting",
-    "/execution.html": "/en/execution", "/sectors.html": "/en/sectors", "/cases.html": "/en/cases",
-    "/insights.html": "/en/insights", "/contact.html": "/en/contact"
-  };
-  if (simple[path]) return simple[path];
+  if (LEGACY_REDIRECTS[path]) return LEGACY_REDIRECTS[path];
   if (path === "/case.html") {
     const id = url.searchParams.get("id");
-    return id ? (CASE_IDS.has(id) ? `/en/cases/${id}` : null) : "/en/cases";
+    if (!id) return getLocalizedRoutePath(getRouteByPath("/cases"), "en");
+    const route = getRouteByPath(`/cases/${id}`);
+    return route?.type === "case" && isIndexableRoute(route) ? getLocalizedRoutePath(route, "en") : null;
   }
   if (path === "/insight.html") {
     const id = url.searchParams.get("id");
-    return id ? (INSIGHT_IDS.has(id) ? `/en/insights/${id}` : null) : "/en/insights";
+    if (!id) return getLocalizedRoutePath(getRouteByPath("/insights"), "en");
+    const route = getRouteByPath(`/insights/${id}`);
+    return route?.type === "insight" ? getLocalizedRoutePath(route, "en") : null;
   }
   return undefined;
 }
@@ -177,6 +180,15 @@ function handle(req, res) {
   const target = `${decodedPath}${url.search}`;
   if (productionHostRedirect(req, res, target)) return;
 
+  const routePath = (decodedPath.replace(/^\/(?:ar|en)(?=\/|$)/, "") || "/")
+    .replace(/\/index\.html\/?$/i, "")
+    .replace(/\/+$/, "") || "/";
+  const route = getRouteByPath(routePath);
+  if (route?.type === "case" && !isIndexableRoute(route)) {
+    sendNotFound(req, res);
+    return;
+  }
+
   const legacy = legacyTarget(url);
   if (legacy !== undefined) {
     if (legacy === null) {
@@ -210,11 +222,12 @@ function handle(req, res) {
 }
 
 const PORT = parsePort(process.env.PORT);
+let server;
 if (!existsSync(DIST)) {
   console.error(`[server] dist directory not found: ${DIST}`);
   process.exitCode = 1;
 } else {
-  const server = createServer(handle);
+  server = createServer(handle);
   server.on("error", (error) => {
     console.error(`[server] ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;
@@ -222,4 +235,4 @@ if (!existsSync(DIST)) {
   server.listen(PORT, HOST, () => console.log(`[server] serving ${DIST} on http://${HOST}:${PORT}`));
 }
 
-export { handle };
+export { handle, server };

@@ -1,14 +1,13 @@
 /** Approved English editorial copy for /en/contact only. */
 export const CONTACT_EN = {
   seo: {
-    title: "Contact Elite Maison | Book a Growth Diagnostic in the GCC",
+    title: "Contact Elite Maison | Growth and Marketing Consultancy in the GCC",
     description:
-      "Contact Elite Maison, a growth and marketing consultancy serving the GCC. Book a growth diagnostic by phone or email and tell us your biggest growth question."
+      "Contact Elite Maison, a growth and marketing consultancy serving the GCC. Send an inquiry by phone or email and tell us your biggest growth question."
   },
   hero: {
     eyebrow: "Start with a conversation",
-    title:
-      "Contact Elite Maison: book a growth diagnostic with a GCC growth and marketing consultancy",
+    title: "Contact Elite Maison about your growth question",
     intro:
       "Elite Maison is a growth and marketing consultancy serving businesses across the GCC, and the quickest way to start is a conversation about your biggest growth question. Call us, email us or send the form below, and a member of our team will follow up directly."
   },
@@ -73,7 +72,7 @@ export const CONTACT_EN = {
   },
   form: {
     title: "Tell us about your business and your biggest growth question",
-    submit: "Book a growth diagnostic",
+    submit: "Send a consultation inquiry",
     success: "Thank you. A member of our team will follow up directly",
     privacy:
       "We use your details only to respond to your enquiry. The form is submitted through an external service that delivers the message to us."
@@ -82,7 +81,7 @@ export const CONTACT_EN = {
     eyebrow: "Start with a conversation",
     title: "Ready to find what's holding your growth back?",
     text: "Tell us about your business and your biggest growth question. A member of our team will follow up directly.",
-    button: "Book a growth diagnostic"
+    button: "Send a consultation inquiry"
   },
   faq: {
     eyebrow: "FAQs",

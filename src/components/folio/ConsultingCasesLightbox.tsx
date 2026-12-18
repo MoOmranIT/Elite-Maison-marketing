@@ -26,6 +26,7 @@ import { Icon } from "@/components/Icon";
 
 import { RelatedPath } from "@/components/folio/RelatedPath";
 import { LatinRuns } from "@/lib/latin-runs";
+import { casesArePublic } from "@/lib/em";
 
 
 
@@ -452,7 +453,8 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
 
   const modalTitle = isRichDetail ? detail.detailTitle! : loc(item.title);
 
-  const relatedLinks = detail.links?.length ? detail.links : detail.related ? [detail.related] : [];
+  const relatedLinks = (detail.links?.length ? detail.links : detail.related ? [detail.related] : [])
+    .filter((link) => casesArePublic() || !link.href.startsWith("case.html"));
 
   const describedById = isRichDetail ? `${item.id}-lightbox-description` : `${item.id}-lightbox-challenge`;
 

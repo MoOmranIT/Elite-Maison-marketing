@@ -69,7 +69,7 @@ function Arrow({ rtl }: { rtl: boolean }) {
  * 1 — سجل الأثر: الثقة أولًا، وبكل الأرقام لا برقم واحد
  * ======================================================================== */
 export function ImpactLedger() {
-  const { loc, copy, lang } = useI18n();
+  const { t, loc, copy, lang } = useI18n();
   const cases = EM.CASES as CaseItem[];
   const public_ = casesArePublic();
 
@@ -81,11 +81,12 @@ export function ImpactLedger() {
           <DrawRule long />
           <h2 id="hv-ledger-title">{copy("home", "casesTitle")}</h2>
           {copy("home", "casesDeck") ? <p className="intro"><HomeText text={copy("home", "casesDeck")} /></p> : null}
-          {!public_ && copy("home", "ledgerAnon") ? <p className="hv-note">{copy("home", "ledgerAnon")}</p> : null}
+          {!public_ ? <p className="hv-note">{t("casePublicationPending")}</p> : null}
         </Reveal>
 
-        <ul className="hv-ledger__list">
-          {cases.map((item, i) => {
+        {public_ ? (
+          <ul className="hv-ledger__list">
+            {cases.map((item, i) => {
             const ledger = lang === "en" ? homeLedgerRowsEn[item.id] : homeLedgerRowsAr[item.id];
             const metricUnit = ledger?.metricUnit || (item.metric ? loc(item.metric.unit) : "");
             const award = ledger?.award || loc(item.proof);
@@ -146,11 +147,12 @@ export function ImpactLedger() {
                 </Link>
               </Reveal>
             </li>
-            );
-          })}
-        </ul>
+              );
+            })}
+          </ul>
+        ) : null}
 
-        {copy("home", "ledgerCta") ? (
+        {public_ && copy("home", "ledgerCta") ? (
           <Reveal delay={0.1}>
             <Go href="/cases" label={copy("home", "ledgerCta")} />
           </Reveal>

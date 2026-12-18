@@ -14,6 +14,7 @@ import { useCompact } from "@/hooks/useHashSelect";
 
 import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
+import { casesArePublic } from "@/lib/em";
 
 const SECTOR_IDS = (EM.SECTORS as { id: string }[]).map((item) => item.id);
 
@@ -136,7 +137,7 @@ function SectorDetailBody({
         </div>
       </div>
 
-      {detail.proof ? (
+      {detail.proof && casesArePublic() ? (
         <div className="sectors-navigator__proof">
           <p className="sectors-navigator__proof-label">{detail.proofLabel}</p>
           <p className="sectors-navigator__proof-body">

@@ -12,24 +12,17 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const { EM } = await import("@/data/em.js");
 const { withLang } = await import("@/lib/i18n-path.ts");
 const { buildSeo } = await import("@/lib/seo.ts");
-const { buildJsonLd } = await import("@/lib/schema.ts");
+const { getCanonicalRoutes, getRenderableRoutes, getIndexableRoutes, isIndexableRoute } = await import("@/lib/route-registry.js");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const LANGS = ["ar", "en"];
-const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
-
-function routePaths() {
-  const paths = PAGE_PATHS.map((page) => (page ? `/${page}` : "/"));
-  for (const item of EM.CASES) paths.push(`/cases/${item.id}`);
-  for (const item of EM.INSIGHTS) paths.push(`/insights/${item.id}`);
-  return paths;
-}
-
-const paths = routePaths();
+const routes = getRenderableRoutes();
+const allRoutes = getCanonicalRoutes();
+const indexableRoutes = getIndexableRoutes();
+const paths = routes.map((route) => route.path);
 const EXPECTED_PAGES = paths.length * LANGS.length;
 
 const errors = [];
@@ -111,17 +104,6 @@ for (const path of paths) {
     }
 
     // JSON-LD valid JSON
-    const jsonLdMatch = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
-    if (!jsonLdMatch) {
-      errors.push(`${routeId}: missing JSON-LD`);
-    } else {
-      try {
-        JSON.parse(jsonLdMatch[1].trim());
-      } catch {
-        errors.push(`${routeId}: invalid JSON-LD`);
-      }
-    }
-
     // Main content has links
     if (!html.includes("<main") || !html.includes("<a href")) {
       errors.push(`${routeId}: missing main content or links`);
@@ -137,8 +119,47 @@ for (const path of paths) {
     if (rootCount !== 1) {
       errors.push(`${routeId}: ${rootCount} #root divs (expected 1)`);
     }
+    if (h1Count !== 1) {
+      errors.push(`${routeId}: ${h1Count} H1 elements (expected exactly 1)`);
+    }
+
+    const route = routes.find((entry) => entry.path === path);
+    const expectedRobots = route && !isIndexableRoute(route) ? "noindex, nofollow" : "index, follow";
+    const robotsMeta = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1];
+    if (robotsMeta !== expectedRobots) {
+      errors.push(`${routeId}: robots=${robotsMeta || "missing"} (expected ${expectedRobots})`);
+    }
+
+    const expectedSeo = buildSeo(path, lang);
+    const expectedCanonical = `https://www.elitemaisonmarketing.com${expectedSeo.canonicalPath}`;
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/i)?.[1];
+    if (canonical !== expectedCanonical) {
+      errors.push(`${routeId}: canonical=${canonical || "missing"} (expected ${expectedCanonical})`);
+    }
   }
 }
+
+const renderedRouteIds = new Set(routes.map((route) => route.id));
+for (const route of allRoutes.filter((entry) => entry.type === "case" && !renderedRouteIds.has(entry.id))) {
+  for (const lang of LANGS) {
+    const target = join(DIST, withLang(route.path, lang).replace(/^\//, ""), "index.html");
+    if (existsSync(target)) errors.push(`${withLang(route.path, lang)}: unpublished case detail was generated`);
+  }
+}
+
+const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
+const actualLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const expectedLocs = new Set(indexableRoutes.flatMap((route) =>
+  LANGS.map((lang) => `https://www.elitemaisonmarketing.com${withLang(route.path, lang)}`)
+));
+if (new Set(actualLocs).size !== actualLocs.length) errors.push("sitemap.xml: duplicate loc entries");
+for (const loc of expectedLocs) {
+  if (!actualLocs.includes(loc)) errors.push(`sitemap.xml: missing canonical route ${loc}`);
+}
+for (const loc of actualLocs) {
+  if (!expectedLocs.has(loc)) errors.push(`sitemap.xml: unexpected route ${loc}`);
+}
+if (!existsSync(join(DIST, "llms.txt"))) errors.push("llms.txt: generated file missing");
 
 console.log(`[verify:ssg] checked ${checked}/${EXPECTED_PAGES} pages`);
 

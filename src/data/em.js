@@ -33,10 +33,9 @@ EM.CONTACT_EN = CONTACT_EN;
 EM.CONFIG = {
   /*
    * PUBLIC LAUNCH GATE
-   * publicationApproved is true so this site can show named cases and figures in client review.
-   * Before any public launch, confirm legal/commercial approval of client names and metrics.
-   * If approval is not final: set publicationApproved to false (or anonymizeCases to true).
-   * That one switch hides public names and standalone metrics across the site.
+   * The production build replaces case-bearing source modules with a filtered
+   * payload before client/SSR bundling whenever either publication gate closes.
+   * Source data remains here; do not serve raw Vite output for a restricted build.
    */
   publicationApproved: true,
   anonymizeCases: false,
@@ -176,7 +175,13 @@ EM.I18N = {
     dockPanel: "قنوات التواصل",
     dockWhatsapp: "واتساب",
     dockEmail: "البريد",
-    dockPhone: "اتصال"
+    dockPhone: "اتصال",
+    analyticsPrivacyChoices: "خيارات الخصوصية",
+    analyticsConsentTitle: "خيارات الخصوصية والتحليلات",
+    analyticsConsentCopy: "بموافقتكم، يقيس Google Analytics زيارات الموقع واستخدام قنوات التواصل. قد تعالج Google بيانات الاستخدام والجهاز. لا نرسل محتويات نموذج الاستفسار إلى التحليلات. يمكن تغيير اختياركم من هذه الصفحة.",
+    analyticsAllow: "السماح بالتحليلات",
+    analyticsReject: "رفض التحليلات",
+    casePublicationPending: "دراسات الحالة غير متاحة حتى استكمال اعتماد نشرها."
   },
   en: {
     skip: "Skip to content",
@@ -185,7 +190,7 @@ EM.I18N = {
     menuClose: "Close menu",
     langTo: "التبديل إلى العربية",
     langBtn: "ع",
-    bookCta: "Book a growth diagnostic",
+    bookCta: "Send a consultation inquiry",
     bookShort: "Send an inquiry",
     exploreCta: "Explore consulting",
     exploreProof: "Explore the proof",
@@ -281,7 +286,13 @@ EM.I18N = {
     dockPanel: "Contact channels",
     dockWhatsapp: "WhatsApp",
     dockEmail: "Email",
-    dockPhone: "Call"
+    dockPhone: "Call",
+    analyticsPrivacyChoices: "Privacy choices",
+    analyticsConsentTitle: "Privacy and analytics choices",
+    analyticsConsentCopy: "With your permission, Google Analytics measures site visits and use of contact links. Google may process usage and device information. We do not send inquiry form contents to Analytics. You can change this choice on this page.",
+    analyticsAllow: "Allow analytics",
+    analyticsReject: "Reject analytics",
+    casePublicationPending: "Case studies are unavailable until publication approval is complete."
   }
 };
 
@@ -323,9 +334,9 @@ EM.PAGES = {
     description: { ar: "إجابة مباشرة من مكتبة Elite Maison لصانع القرار.", en: "A direct answer from the Elite Maison library for a decision-maker." }
   },
   contact: {
-    title: { ar: "تواصلوا مع Elite Maison | احجزوا جلسة تشخيص للنمو في الخليج", en: CONTACT_EN.seo.title },
+    title: { ar: "تواصلوا مع Elite Maison | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
     description: {
-      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. احجزوا جلسة تشخيص للنمو عبر الهاتف أو البريد، وأخبرونا بسؤال النمو الأهم لديكم.",
+      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
       en: CONTACT_EN.seo.description
     }
   }
@@ -1048,7 +1059,7 @@ Object.assign(EM.I18N.ar, {
   footerLegal: "© 2026 Elite Maison. استشارات النمو والتسويق، الإمارات ودول الخليج."
 });
 Object.assign(EM.I18N.en, {
-  bookCta: "Book a growth diagnostic",
+  bookCta: "Send a consultation inquiry",
   bookShort: "Send an inquiry",
   startConversation: "Start with the challenge",
   exploreCta: "Explore consulting",
@@ -1068,8 +1079,8 @@ Object.assign(EM.I18N.en, {
 
 Object.assign(EM.PAGES, {
   home: {
-    title: { ar: "Elite Maison | استشارات النمو والتسويق في دول الخليج", en: "Elite Maison | Growth & Marketing Consultancy in GCC Markets" },
-    description: { ar: "Elite Maison شركة استشارات نمو وتسويق تساعد الشركات في دول الخليج عبر تشخيص ما يعيق النمو، تنفيذ الحلول، وقياس النتائج بخبرة تتجاوز 18 سنة في أسواق الخليج.", en: "Growth and marketing consultancy in GCC markets connecting diagnosis, strategy, sales, execution and measurement to turn decisions into trackable progress." }
+    title: { ar: "Elite Maison Marketing | استشارات النمو والتسويق في دبي", en: "Elite Maison Marketing | Growth Consulting in Dubai" },
+    description: { ar: "استشارات نمو وتسويق مقرها دبي تخدم الشركات في الإمارات وأسواق الخليج، وتربط التشخيص بالاستراتيجية والمبيعات والتنفيذ والقياس.", en: "Dubai-based growth and marketing consultancy for businesses in Dubai, the UAE and GCC, connecting diagnosis, strategy, sales, execution and measurement." }
   },
   about: {
     title: { ar: "من نحن | Elite Maison، استشارات النمو والتسويق في دول الخليج", en: "About Elite Maison | Growth & Marketing Consultancy in the GCC" },
@@ -1079,15 +1090,15 @@ Object.assign(EM.PAGES, {
     }
   },
   consulting: {
-    title: { ar: "استشارات النمو لشركات الخليج | Elite Maison", en: "Growth & Marketing Consulting | Clearer Decisions Before More Activity | Elite Maison" },
-    description: { ar: "تقدم Elite Maison استشارات نمو للشركات في الخليج: ثماني خدمات تشخّص ما يعيق النمو وتحوّله إلى خريطة طريق يعمل بها فريقكم.", en: "Consulting across growth, sales, market expansion, product and customer experience to diagnose constraints, set priorities and build a usable path forward." }
+    title: { ar: "استشارات النمو وتطوير الأعمال والتسويق في الخليج | Elite Maison", en: "Business Growth & Marketing Consulting in the GCC | Elite Maison" },
+    description: { ar: "ثماني خدمات استشارية تساعد شركات الخليج على تشخيص عوائق النمو، وترتيب الأولويات، وربط القرار بخارطة طريق قابلة للاستخدام.", en: "Eight consulting services help GCC businesses diagnose growth constraints, set priorities and connect decisions to a practical roadmap." }
   },
   execution: {
-    title: { ar: "التنفيذ التسويقي لشركات الخليج | Elite Maison", en: "Marketing Execution | From Strategy to Measurable Operations | Elite Maison" },
-    description: { ar: "تقدم Elite Maison التنفيذ التسويقي للشركات في الخليج: ست خدمات من الحملات والقنوات إلى الأنظمة، ولكل منها مؤشرات نجاح متفق عليها.", en: "Execution across performance marketing, campaigns, systems, automation and brand, with measurement and improvement tied to a clear commercial outcome." }
+    title: { ar: "خدمات التنفيذ التسويقي للشركات في الخليج | Elite Maison", en: "Marketing Execution Services in the GCC | Elite Maison" },
+    description: { ar: "ست خدمات تنفيذية تشمل التسويق القائم على الأداء والحملات والأنظمة والأتمتة والهوية، مع قياس يتصل بالهدف التجاري.", en: "Six execution services span performance marketing, campaigns, systems, automation and branding, measured against the agreed commercial objective." }
   },
   sectors: {
-    title: { ar: "استشارات التسويق والنمو حسب القطاع في دول الخليج | Elite Maison", en: "Sector Experience | Different Context, Different Decision | Elite Maison" },
+    title: { ar: "استشارات التسويق والنمو حسب القطاع | Elite Maison", en: "Marketing & Growth Consulting by Industry | Elite Maison" },
     description: { ar: "تقدم Elite Maison استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.", en: "Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and education, with each sector read through its commercial context." }
   },
   cases: {
@@ -1099,9 +1110,9 @@ Object.assign(EM.PAGES, {
     description: { ar: "مقالات من Elite Maison عن خرائط النمو، تسرّب الطلب قبل أن يصبح إيراداً، جاهزية دخول الأسواق، الأتمتة، وتجربة العميل.", en: "Practical thinking on growth, revenue, expansion, AI and customer experience, written for decision-makers rather than content volume." }
   },
   contact: {
-    title: { ar: "تواصلوا مع Elite Maison | احجزوا جلسة تشخيص للنمو في الخليج", en: CONTACT_EN.seo.title },
+    title: { ar: "تواصلوا مع Elite Maison | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
     description: {
-      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. احجزوا جلسة تشخيص للنمو عبر الهاتف أو البريد، وأخبرونا بسؤال النمو الأهم لديكم.",
+      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
       en: CONTACT_EN.seo.description
     }
   }
@@ -1117,11 +1128,11 @@ Object.assign(EM.COPY.home, {
   accent: { ar: "قرارات أفضل.", en: "Better decisions." },
   outcome: { ar: "نمو محقق.", en: "Measurable growth." },
   heroPrimaryCta: {
-    ar: "احجزوا جلسة تشخيص للنمو",
-    en: "Book a growth diagnostic"
+    ar: "أرسلوا استفسارًا للاستشارة",
+    en: "Send a consultation inquiry"
   },
   heroSecondaryCta: {
-    ar: "اطلعوا على نتائجنا",
+    ar: "اطلعوا على دراسات الحالة",
     en: ""
   },
   heroStatement: {
@@ -1240,33 +1251,33 @@ Object.assign(EM.COPY.home, {
     "attractive-smile": {
       titleLine: "Attractive Smile Medical Center · Healthcare",
       bullets: [
-        { label: "Challenge", text: "Expanding to new capacity with unpredictable demand." },
-        { label: "Move", text: "Rebuild the patient journey and demand channels around booking intent, not impressions." },
-        { label: "Result", text: "12 consecutive days of full bookings, up from 2 before." }
+        { label: "Challenge", text: "The medical centre was entering an expansion phase. The challenge was how to support it with steadier demand and bookings." },
+        { label: "Move", text: "Connected the expansion objective to the demand path, focusing on what could turn interest into bookings more consistently." },
+        { label: "Result", text: "Revenue growth and more stable demand, with 12 consecutive days of bookings." }
       ]
     },
     bloom: {
       titleLine: "Bloom / Perfect Foodstuff · FMCG",
       bullets: [
-        { label: "Challenge", text: "Strong product, but sales channels were leaving revenue on the table." },
-        { label: "Move", text: "Re-mapped channels and the sales model around where buyers actually purchase." },
-        { label: "Result", text: "AED 65K average monthly revenue, 65% growth in 9 months." }
+        { label: "Challenge", text: "The product and market were there, but the growth model and sales channels were not capturing the available commercial potential." },
+        { label: "Move", text: "Redesigned sales channels to support the new model and give the business a clearer commercial path." },
+        { label: "Result", text: "From AED 18K in Q1 to AED 40K, then an average of AED 65K per month." }
       ]
     },
     "bin-ablan": {
       titleLine: "Bin Ablan · Retail & Distribution",
       bullets: [
-        { label: "Challenge", text: "Expansion without clarity on where and how." },
-        { label: "Move", text: "Market-by-market entry plan and distribution-channel prioritization." },
-        { label: "Result", text: "Launched across 5 countries in 9 months." }
+        { label: "Challenge", text: "Growth required new markets and distribution channels. Before expanding, the business needed a clearer decision on where and how." },
+        { label: "Move", text: "Developed a regional expansion strategy, opened markets and developed distribution channels." },
+        { label: "Result", text: "New markets in Canada, Oman, Kuwait, Saudi Arabia and Libya, alongside new distribution channels." }
       ]
     },
     patchouli: {
       titleLine: "Le Patchouli Café · F&B",
       bullets: [
-        { label: "Challenge", text: "Branch success that couldn't be copied." },
-        { label: "Move", text: "Turned what worked into a documented, repeatable franchise model." },
-        { label: "Result", text: "11 franchise branches live." }
+        { label: "Challenge", text: "How could success at one location become a model that could be repeated as the brand expanded?" },
+        { label: "Move", text: "Built a more repeatable franchise model." },
+        { label: "Result", text: "11 franchise branches." }
       ]
     },
     "ai-brains": {
@@ -1274,7 +1285,7 @@ Object.assign(EM.COPY.home, {
       bullets: [
         { label: "Challenge", text: "A broad AI concept with no clear commercial value." },
         { label: "Move", text: "Defined where the value sits and built it into a measurable project." },
-        { label: "Result", text: "Award for Best AI-Supporting Project from Dubai Quality Group & HDTC." }
+        { label: "Result", text: "Award for Best AI-Supporting Project." }
       ]
     }
   },
@@ -1282,11 +1293,11 @@ Object.assign(EM.COPY.home, {
     "attractive-smile": {
       titleBrand: "Attractive Smile Medical Center",
       titleIndustry: "الرعاية الصحية",
-      award: "12 يوماً متتالية من الحجوزات المكتملة.",
+      award: "12 يوماً متتالية من الحجوزات.",
       bullets: [
-        { label: "التحدي", text: "التوسع إلى طاقة استيعابية جديدة في ظل طلب لا يمكن التنبؤ به." },
-        { label: "الإجراء", text: "إعادة بناء رحلة المريض وقنوات الطلب حول نية الحجز." },
-        { label: "النتيجة", text: "حجوزات مكتملة لمدة 12 يوماً متتالية، مقابل يومين فقط قبل ذلك." }
+        { label: "التحدي", text: "كان المركز يدخل مرحلة توسع، وكان التحدي دعمها بطلب وحجوزات أكثر استقراراً." },
+        { label: "الإجراء", text: "ربط هدف التوسع بمسار الطلب، والتركيز على ما يساعد الاهتمام على التحول إلى حجوزات بصورة أكثر انتظاماً." },
+        { label: "النتيجة", text: "حجوزات متواصلة لمدة 12 يوماً." }
       ]
     },
     bloom: {
@@ -1296,7 +1307,7 @@ Object.assign(EM.COPY.home, {
       bullets: [
         { label: "التحدي", text: "المنتج والسوق كانا موجودين، لكن نموذج النمو وقنوات البيع لم يلتقطا الإمكانات المتاحة بالقدر الكافي." },
         { label: "الإجراء", text: "أعدنا رسم القنوات ونموذج البيع حول المكان الذي يشتري منه العملاء فعلاً." },
-        { label: "النتيجة", text: "من 18 ألف درهم في الربع الأول إلى 40 ألفاً، ثم متوسط 65 ألف درهم شهرياً، أي نمو بنسبة 65% خلال 9 أشهر." }
+        { label: "النتيجة", text: "من 18 ألف درهم في الربع الأول إلى 40 ألفاً، ثم متوسط 65 ألف درهم شهرياً." }
       ]
     },
     "bin-ablan": {
@@ -1306,7 +1317,7 @@ Object.assign(EM.COPY.home, {
       bullets: [
         { label: "التحدي", text: "النمو كان يتطلب أسواقاً وقنوات توزيع جديدة، وكان لا بد من حسم أين وكيف يحدث التوسع قبل البدء." },
         { label: "الإجراء", text: "استراتيجية توسع إقليمي ربطت اختيار السوق بطريق الدخول وتطوير قنوات التوزيع." },
-        { label: "النتيجة", text: "أسواق جديدة في كندا، عُمان، الكويت، السعودية وليبيا، مع قنوات توزيع جديدة خلال 9 أشهر." }
+        { label: "النتيجة", text: "أسواق جديدة في كندا، عُمان، الكويت، السعودية وليبيا، إلى جانب قنوات توزيع جديدة." }
       ]
     },
     patchouli: {
@@ -1315,8 +1326,8 @@ Object.assign(EM.COPY.home, {
       award: "11 فرعاً بنظام الامتياز التجاري.",
       bullets: [
         { label: "التحدي", text: "كيف يصبح نجاح العلامة في موقعها نموذجاً يمكن تكراره عند التوسع." },
-        { label: "الإجراء", text: "حوّلنا ما نجح إلى نموذج امتياز موثّق وقابل للتكرار." },
-        { label: "النتيجة", text: "11 فرعاً بنظام الامتياز التجاري تعمل اليوم." }
+        { label: "الإجراء", text: "حوّلنا ما نجح إلى نموذج امتياز تجاري قابل للتكرار." },
+        { label: "النتيجة", text: "11 فرعاً بنظام الامتياز التجاري." }
       ]
     },
     "ai-brains": {
@@ -1326,15 +1337,15 @@ Object.assign(EM.COPY.home, {
       bullets: [
         { label: "التحدي", text: "الفكرة كانت موجودة، لكن قيمتها وكيفية تحويلها إلى مشروع يمكن تطبيقه وقياسه كانت مجهولة." },
         { label: "الإجراء", text: "حددنا أين تكمن القيمة، وبنيناها في مشروع قابل للقياس." },
-        { label: "النتيجة", text: "جائزة أفضل مشروع داعم للذكاء الاصطناعي من قبل Dubai Quality Group & HDTC." }
+        { label: "النتيجة", text: "جائزة أفضل مشروع داعم للذكاء الاصطناعي." }
       ]
     }
   },
   closeEyebrow: { ar: "ابدأوا بمحادثة", en: "Start with a conversation" },
   closeTitle: { ar: "هل أنتم مستعدون لمعرفة ما يعيق نموكم؟", en: "Ready to find what's holding your growth back?" },
   closeDeck: { ar: "إذا كان هناك شيء يجب أن يتغيّر، فلنبدأ منه.", en: "" },
-  closeText: { ar: "أخبرونا عن عملكم وأكبر سؤال لديكم حول النمو، وسيتابع معكم أحد أعضاء فريقنا مباشرة.", en: "Tell us about your business and your biggest growth question. A senior member of our team will respond within one business day." },
-  closeCta: { ar: "احجزوا جلسة تشخيص للنمو", en: "" },
+  closeText: { ar: "أخبرونا عن عملكم وأكبر سؤال لديكم حول النمو، وسيتابع معكم أحد أعضاء فريقنا مباشرة.", en: "Tell us about your business and your biggest growth question. A senior member of our team will follow up directly." },
+  closeCta: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   years: { ar: "سنة خبرة", en: "years of experience" },
   markets: { ar: "خبرة في أسواق الخليج", en: "market experience" },
   photoAlt: { ar: "فضاء معماري هادئ يحتضن علامة Elite Maison.", en: "A quiet architectural space holding the Elite Maison mark." },
@@ -1404,7 +1415,7 @@ Object.assign(EM.COPY.about, {
     en: "Tell us what your business is trying to solve, and we'll show you how consulting can help."
   },
   ctaCloseLabel: { ar: "استكشفوا استشارات النمو", en: "Explore growth consulting" },
-  ctaCloseBook: { ar: "احجزوا جلسة تشخيص للنمو", en: "" },
+  ctaCloseBook: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   faqEyebrow: { ar: "", en: "FAQs" },
   faqTitle: { ar: "الأسئلة الشائعة عن Elite Maison", en: "Questions people usually ask before the conversation starts." }
 });
@@ -1420,7 +1431,7 @@ EM.PILLARS.forEach((item) => {
 });
 EM.METHOD = [
   { ar: { title: "نشخّص", text: "نحدد أين تبدأ المشكلة الحقيقية، لا العَرَض الظاهر." }, en: { title: "Diagnose", text: "Find the real bottleneck, not the visible symptom." } },
-  { ar: { title: "نرتّب", text: "نقرر ما يستحق التنفيذ الآن وما يمكن أن ينتظر." }, en: { title: "Prioritize", text: "Pick the 20% of moves that drive 80% of results." } },
+  { ar: { title: "نرتّب", text: "نقرر ما يستحق التنفيذ الآن وما يمكن أن ينتظر." }, en: { title: "Prioritize", text: "Focus on the moves most likely to make a material difference." } },
   { ar: { title: "ننفّذ", text: "نطلق حملات وقنوات وأنظمة محددة الهدف." }, en: { title: "Execute", text: "Launch focused campaigns, channels and systems." } },
   { ar: { title: "نقيس ونحسّن", text: "نراجع النتائج مقابل مؤشرات متفق عليها، ونحسّن بناءً على الدليل." }, en: { title: "Measure & Improve", text: "Review results monthly and double down on what works." } }
 ];
@@ -1656,7 +1667,7 @@ Object.assign(EM.COPY.consulting, {
   heroDeck: { ar: "نبدأ من القرار الذي يصنع الفرق.", en: "" },
   heroDesc1: { ar: "تقدم Elite Maison استشارات نمو للشركات في دول الخليج.", en: "" },
   heroDesc2: { ar: "نحدد ما يعيق النمو، نرتّب الأولويات، ونحوّل تحديكم التجاري إلى قرار واضح وخريطة طريق يستطيع فريقكم العمل بها.", en: "" },
-  heroPrimaryCta: { ar: "احجزوا جلسة تشخيص للنمو", en: "" },
+  heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   heroSecondaryCta: { ar: "اطلعوا على خدمات الاستشارات", en: "" },
   answer: { ar: "استشارات النمو خدمة تساعد الشركة على اكتشاف ما يقيّد نموها، تحديد الفرص التي تستحق الأولوية، والعمل بخريطة طريق واضحة، تقدمها Elite Maison للشركات في أسواق الخليج، وترتبط بالنتائج التجارية، مع وثائق الاستراتيجية.", en: "Growth consulting is a service that helps a business find what is constraining its growth, decide which opportunities deserve priority, and act on a clear roadmap. Elite Maison delivers it for companies across GCC markets, tied to commercial results rather than strategy documents alone." },
   audienceTitle: { ar: "لمن تناسب استشارات النمو؟", en: "Who is growth consulting for?" },
@@ -1683,7 +1694,7 @@ Object.assign(EM.COPY.consulting, {
     ar: "إذا كان السؤال ما زال غير واضح، فهنا نبدأ، ننطلق من المسألة كما هي، ومنها تتحدد طريقة العمل.",
     en: "If the question is still unclear, that is where we start. Tell us about your challenge, and we will define the right scope."
   },
-  ctaPrimary: { ar: "احجزوا جلسة تشخيص للنمو", en: "" },
+  ctaPrimary: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   ctaPhone: { ar: "اتصلوا بنا على +971 55 540 0705", en: "" },
   faqEyebrow: { ar: "", en: "FAQs" },
   faqTitle: { ar: "FAQ", en: "Common questions about growth consulting" }
@@ -1721,7 +1732,7 @@ Object.assign(EM.COPY.execution, {
     ar: "مسار يتجه من الغموض نحو تنفيذ أوضح في اتجاه Elite Maison",
     en: "A path moving from uncertainty to confident execution toward Elite Maison"
   },
-  heroPrimaryCta: { ar: "احجزوا جلسة تشخيص للنمو", en: "Book a growth diagnostic" },
+  heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroSecondaryCta: { ar: "اطلعوا على خدمات التنفيذ", en: "View execution services" },
   definitionTitle: { ar: "ما هو التنفيذ التسويقي؟", en: "What is marketing execution?" },
   definitionText: {
@@ -1792,7 +1803,7 @@ Object.assign(EM.COPY.sectors, {
     ar: "Elite Maison توجّه قراراً تجارياً نحو مسار القطاع المناسب.",
     en: "Elite Maison guiding a business decision toward the right sector path."
   },
-  heroPrimaryCta: { ar: "احجزوا جلسة تشخيص للنمو", en: "Book a growth diagnostic" },
+  heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroSecondaryCta: { ar: "اطلعوا على كل القطاعات", en: "View all sectors" },
   meaningEyebrow: { ar: "معنى الخبرة القطاعية", en: "Sector experience meaning" },
   meaningTitle: { ar: "ماذا تعني الخبرة القطاعية في Elite Maison؟", en: "What does sector experience mean at Elite Maison?" },
@@ -1840,7 +1851,7 @@ Object.assign(EM.COPY.cases, {
   },
   heroDesc2: { ar: "كل حالة تبدأ بسؤال، وتنتهي بنتيجة يمكن إثباتها.", en: "Every case begins with a question and ends with a result that can be proven." },
   heroPrimaryCta: { ar: "اطلعوا على دراسات الحالة", en: "View case studies" },
-  heroSecondaryCta: { ar: "احجزوا جلسة تشخيص للنمو", en: "Book a growth diagnostic" },
+  heroSecondaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroImageAlt: {
     ar: "Elite Maison تعرض نتائج نمو وتسويق من دراسات حالة في الخليج.",
     en: "Elite Maison Proof — illustrated growth and marketing outcomes from GCC case studies."
@@ -1919,7 +1930,7 @@ Object.assign(EM.COPY.insights, {
   ctaEyebrow: { ar: "عندما يصبح السؤال عمليًا", en: "When the question becomes practical" },
   ctaTitle: { ar: "عندما يصبح السؤال عملياً، يمكننا نقله من المقال إلى واقع العمل.", en: "When the question becomes practical, we can move it from the article into the business." },
   ctaText: { ar: "نبدأ بالسياق، ثم نحدد إن كانت الخطوة التالية قراراً استشارياً أم تنفيذاً، أو وضوحاً أكبر قبل أي منهما.", en: "We start with the context, then decide whether the next step is advisory, execution, or simply more clarity before either." },
-  ctaLabel: { ar: "احجزوا جلسة تشخيص للنمو", en: "" }
+  ctaLabel: { ar: "أرسلوا استفساراً للاستشارة", en: "" }
 });
 
 Object.assign(EM.COPY.contact, {

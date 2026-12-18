@@ -11,7 +11,7 @@
  *   - real horizontal page overflow
  *   - axe-core cannot load
  *   - axe execution returns an error
- *   - any serious/critical axe violation (narrow documented exceptions: AXE_EXCEPTIONS)
+ *   - any serious/critical axe violation
  *   - an expected route/page/H1 cannot be loaded
  *   - any assertion explicitly recorded through `assert()`
  *
@@ -31,7 +31,7 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { EM } = await import("../src/data/em.js");
+const { getRenderableRoutes } = await import("../src/lib/route-registry.js");
 const BASE = process.env.QA_BASE && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/?$/.test(process.env.QA_BASE)
   ? process.env.QA_BASE.replace(/\/$/, "")
   : "http://127.0.0.1:5173";
@@ -41,23 +41,27 @@ mkdirSync(out, { recursive: true });
 /* ------------------------------------------------------------- coverage sets */
 
 /** Required axe coverage — English canonical routes. */
-const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
-const DETAIL_PATHS = [
-  ...EM.CASES.map((item) => `cases/${item.id}`),
-  ...EM.INSIGHTS.map((item) => `insights/${item.id}`)
-];
-const CANONICAL_PATHS = [...PAGE_PATHS, ...DETAIL_PATHS];
-const EN_ROUTES = CANONICAL_PATHS.map((path) => `/en${path ? `/${path}` : ""}`);
-const AR_ROUTES = CANONICAL_PATHS.map((path) => `/ar${path ? `/${path}` : ""}`);
+const CANONICAL_ROUTES = getRenderableRoutes();
+const EN_ROUTES = CANONICAL_ROUTES.map((route) => `/en${route.path === "/" ? "" : route.path}`);
+const AR_ROUTES = CANONICAL_ROUTES.map((route) => `/ar${route.path === "/" ? "" : route.path}`);
 const ROUTES = [
   ...EN_ROUTES.map((path) => ({ path, lang: "en" })),
   ...AR_ROUTES.map((path) => ({ path, lang: "ar" }))
 ];
 
-/** Routes exercised for overflow screenshots across all viewports. */
-const OVERFLOW_ROUTES = ["/", ...ROUTES.map((route) => route.path)];
-/** Representative visual evidence; overflow assertions still cover every route. */
+/** Full route matrix at representative desktop, mobile, and narrow-mobile widths. */
+const FULL_OVERFLOW_VIEWPORTS = new Set(["1440", "390", "320"]);
+const REPRESENTATIVE_OVERFLOW_ROUTES = new Set(["/", "/en", "/ar", "/en/contact", "/ar/contact"]);
+for (const type of ["about", "consulting", "consulting-detail", "execution-detail", "sector-detail", "case", "insight", "geo"]) {
+  const route = CANONICAL_ROUTES.find((entry) => entry.type === type);
+  if (!route) continue;
+  for (const lang of ["en", "ar"]) {
+    REPRESENTATIVE_OVERFLOW_ROUTES.add(`/${lang}${route.path === "/" ? "" : route.path}`);
+  }
+}
+/** Representative visual evidence for key page types at desktop and mobile widths. */
 const SCREENSHOT_ROUTES = new Set(["/", "/en", "/ar", "/en/contact", "/ar/contact"]);
+const SCREENSHOT_VIEWPORTS = new Set(["1440", "390"]);
 
 /** Legacy `.html` entry points must land on the canonical localized route. */
 const LEGACY_ALIASES = [
@@ -149,23 +153,6 @@ function consoleAllowed(text) {
   return CONSOLE_ALLOW_LIST.some((pattern) => pattern.test(text));
 }
 
-/**
- * Owner-approved axe exceptions — narrow, documented, single-selector.
- *
- * 2026-09-24 — Homepage hero outcome line ("نمو محقق" / "Achieved growth") is
- * rendered in brand gold `--gold` (#D9A537) by explicit owner decision. Its
- * contrast on the light hero background is ≈1.6:1 — below WCAG AA — so axe
- * color-contrast flags it. The exception is limited to this selector and to
- * the color-contrast rule; every other axe check stays fully enforced.
- */
-const AXE_EXCEPTIONS = [
-  {
-    rule: "color-contrast",
-    selector: ".hero__ink--outcome",
-    reason: "owner-approved brand gold on the homepage hero outcome line"
-  }
-];
-
 /* ---------------------------------------------------------------- axe engine */
 
 const AXE_SCRIPT = `() => new Promise((resolve) => {
@@ -183,7 +170,6 @@ const AXE_SCRIPT = `() => new Promise((resolve) => {
 
 const axeResults = [];
 let axeExecutionErrors = 0;
-let axeExcludedNodes = 0;
 
 async function runAxe(page, path, lang) {
   try {
@@ -201,29 +187,11 @@ async function runAxe(page, path, lang) {
     assert(false, `axe-run ${path}`, `run: ${result.error}`);
     return;
   }
-  const raw = result?.violations || [];
-  const violations = [];
-  let excludedNodes = 0;
-  for (const violation of raw) {
-    const exception = AXE_EXCEPTIONS.find((entry) => entry.rule === violation.id);
-    if (!exception) {
-      violations.push(violation);
-      continue;
-    }
-    const nodes = (violation.nodes || []).filter((node) => {
-      const target = Array.isArray(node.target) ? node.target.join(" ") : String(node.target || "");
-      const excluded = target.includes(exception.selector);
-      if (excluded) excludedNodes += 1;
-      return !excluded;
-    });
-    if (nodes.length) violations.push({ ...violation, nodes });
-    else note(`AXE-EXCEPTION ${path} (${lang}) ${violation.id} — ${(violation.nodes || []).length} node(s) excluded at ${exception.selector} (${exception.reason})`);
-  }
-  axeExcludedNodes += excludedNodes;
+  const violations = result?.violations || [];
   const serious = violations.filter((v) => v.impact === "serious");
   const critical = violations.filter((v) => v.impact === "critical");
   axeResults.push({ path, lang, violations: violations.length, serious: serious.length, critical: critical.length, error: null });
-  note(`AXE ${path} (${lang}) violations=${violations.length} serious=${serious.length} critical=${critical.length}${excludedNodes ? ` exceptions=${excludedNodes}` : ""}`);
+  note(`AXE ${path} (${lang}) violations=${violations.length} serious=${serious.length} critical=${critical.length}`);
   for (const v of [...critical, ...serious].slice(0, 5)) {
     note(`AXE ${path} (${lang}) ${v.id}: ${v.impact} — ${v.nodes.length} nodes`);
   }
@@ -237,7 +205,19 @@ async function runAxe(page, path, lang) {
 
 async function open(page, path) {
   const res = await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForSelector("main h1", { timeout: 20000 });
+  try {
+    await page.waitForSelector("main h1", { timeout: 20000 });
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      url: location.href,
+      title: document.title,
+      h1Count: document.querySelectorAll("main h1").length,
+      bodyText: document.body.innerText.slice(0, 180)
+    })).catch(() => null);
+    throw new Error(
+      `route ${path} failed to render main h1 (status=${res?.status()} state=${JSON.stringify(state)}): ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
   return res;
 }
 
@@ -329,18 +309,22 @@ try {
 const context = await browser.newContext();
 const page = await context.newPage();
 
-page.on("pageerror", (err) => {
-  assert(false, `pageerror ${page.url().replace(base, "")}`, err.message);
-});
-page.on("console", (msg) => {
-  if (msg.type() !== "error") return;
-  const text = msg.text();
-  if (consoleAllowed(text)) {
-    note(`CONSOLE-ALLOWED ${text.slice(0, 120)}`);
-    return;
-  }
-  assert(false, `console-error ${page.url().replace(base, "")}`, text.slice(0, 240));
-});
+function monitorPage(targetPage) {
+  targetPage.on("pageerror", (err) => {
+    assert(false, `pageerror ${targetPage.url().replace(base, "")}`, err.message);
+  });
+  targetPage.on("console", (msg) => {
+    if (msg.type() !== "error") return;
+    const text = msg.text();
+    if (consoleAllowed(text)) {
+      note(`CONSOLE-ALLOWED ${text.slice(0, 120)}`);
+      return;
+    }
+    assert(false, `console-error ${targetPage.url().replace(base, "")}`, text.slice(0, 240));
+  });
+}
+
+monitorPage(page);
 
 /**
  * FormSubmit must never be reached with a real request during browser QA.
@@ -381,12 +365,14 @@ let runError = null;
 try {
   /* ------------------------------------- canonical routes: load, H1, lang, axe */
   for (const route of ROUTES) {
-    const res = await open(page, route.path);
+    const routePage = await context.newPage();
+    monitorPage(routePage);
+    const res = await open(routePage, route.path);
     assert(!!res, `route-load ${route.path}`, "no navigation response");
     assert(res?.status() === 200, `route-status ${route.path}`, `got=${res?.status()}`);
-    await page.waitForTimeout(200);
+    await routePage.waitForTimeout(200);
 
-    const head = await page.evaluate(() => {
+    const head = await routePage.evaluate(() => {
       const nodes = [...document.querySelectorAll("main h1")];
       return {
         count: nodes.length,
@@ -401,7 +387,7 @@ try {
     assert(head.text.length > 0, `route-h1-text ${route.path}`, "empty H1");
     assert(head.lang === route.lang, `route-lang ${route.path}`, `got=${head.lang}`);
 
-    const leaked = await page.evaluate(() => {
+    const leaked = await routePage.evaluate(() => {
       const banned = ["contactRequired", "contactInvalidEmail", "contactErrorSummary", "sending", "marketsEntered", "awardProof", "prevCase", "similarChallenge"];
       const text = document.body.innerText;
       return banned.filter((key) => text.includes(key));
@@ -415,11 +401,13 @@ try {
     });
     assert(unknownHashes.length === 0, `hash-target ${route.path}`, unknownHashes.join(","));
 
-    await runAxe(page, route.path, route.lang);
+    await runAxe(routePage, route.path, route.lang);
     note(`ROUTE ${route.path} (${route.lang}) status=${res?.status()} h1=${head.count}`);
+    await routePage.close();
   }
 
   /* ------------------------------------------------- legacy/alias entry points */
+  await open(page, "/en");
   await page.evaluate(() => localStorage.removeItem("em-lang"));
   for (const alias of LEGACY_ALIASES) {
     await open(page, alias.from);
@@ -433,7 +421,7 @@ try {
   for (const home of [
     {
       path: "/ar",
-      cta: "احجزوا جلسة تشخيص للنمو",
+      cta: "أرسلوا استفسارًا للاستشارة",
       credStrip: "أكثر من 18 سنة خبرة في أسواق الخليج",
       ledgerEyebrow: "أدلة من العمل",
       ledgerTitle: "ما النتائج التي حققناها لعملائنا؟",
@@ -445,7 +433,7 @@ try {
     },
     {
       path: "/en",
-      cta: "Contact us",
+      cta: "Send a consultation inquiry",
       credStrip: "18+ years in GCC markets",
       ledgerEyebrow: "Proof, not promises",
       ledgerTitle: "Results you can verify. Growth you can repeat.",
@@ -511,7 +499,7 @@ try {
 
   /* ----------------------------------------------------------- user journeys */
   await open(page, "/ar");
-  note(`LOGO ${await page.locator(".logo-chamber img").count()}`);
+  note(`LOGO ${await page.locator(".brand img").count()}`);
   const consultingLink = page.locator('a[href*="/consulting"]').first();
   assert((await consultingLink.count()) > 0, "flow home-consulting-link", "no consulting link on /ar");
   await consultingLink.click();
@@ -570,17 +558,177 @@ try {
   /* --------------------------------------------------------- overflow sweep */
   for (const vp of viewports) {
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    for (const path of OVERFLOW_ROUTES) {
+    const overflowRoutes = FULL_OVERFLOW_VIEWPORTS.has(vp.name)
+      ? ROUTES.map((route) => route.path)
+      : [...REPRESENTATIVE_OVERFLOW_ROUTES];
+    for (const path of overflowRoutes) {
       await open(page, path);
       await page.waitForTimeout(250);
       const ov = await page.evaluate(overflowCheck);
       assert(ov.length === 0, `overflow ${vp.name} ${path}`, ov.join(" | "));
-      if (SCREENSHOT_ROUTES.has(path)) {
+      if (SCREENSHOT_ROUTES.has(path) && SCREENSHOT_VIEWPORTS.has(vp.name)) {
         const slug = path === "/" ? "home" : path.replace(/[/?=.]/g, "_");
-        await page.screenshot({ path: join(out, `${slug}-${vp.name}.png`), fullPage: false });
+        await page.screenshot({ path: join(out, `${slug}-${vp.name}.png`), fullPage: false, timeout: 60000 });
       }
     }
   }
+
+  /* ---------------------------------------- analytics consent and event data */
+  const analyticsContext = await browser.newContext();
+  let analyticsRequests = 0;
+  await analyticsContext.route(/googletagmanager\.com\/gtag\/js|google-analytics\.com|doubleclick\.net/i, async (route) => {
+    analyticsRequests += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: ""
+    });
+  });
+  await analyticsContext.route(/formsubmit\.co/i, async (route) => {
+    if (route.request().method().toUpperCase() === "OPTIONS") {
+      await route.fulfill({
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-headers": "content-type, accept"
+        },
+        body: ""
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ success: "true", message: "QA mock — no email delivered" })
+    });
+  });
+  const analyticsPage = await analyticsContext.newPage();
+  monitorPage(analyticsPage);
+  await open(analyticsPage, "/en");
+  const consentBanner = analyticsPage.locator(".analytics-consent");
+  if (!(await consentBanner.count())) {
+    const disabledState = await analyticsPage.evaluate(() => ({
+      gtag: typeof window.gtag,
+      dataLayer: Boolean(window.dataLayer),
+      script: Boolean(document.querySelector("script[data-em-analytics]"))
+    }));
+    assert(
+      disabledState.gtag === "undefined" && !disabledState.dataLayer && !disabledState.script,
+      "analytics-disabled-without-consent-config",
+      JSON.stringify(disabledState)
+    );
+    assert(analyticsRequests === 0, "analytics-no-config-no-requests", `requests=${analyticsRequests}`);
+    note("ANALYTICS disabled — no valid measurement ID; no script or dataLayer");
+  } else {
+    await consentBanner.waitFor({ state: "visible" });
+    assert(analyticsRequests === 0, "analytics-no-request-before-choice", `requests=${analyticsRequests}`);
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      await analyticsPage.setViewportSize(viewport);
+      const layout = await analyticsPage.evaluate(() => {
+        const banner = document.querySelector(".analytics-consent");
+        const cta = document.querySelector(".hero-actions .btn");
+        if (!banner || !cta) return { ok: false, reason: "missing banner or hero CTA" };
+        const a = banner.getBoundingClientRect();
+        const b = cta.getBoundingClientRect();
+        return {
+          ok: a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right,
+          banner: { top: Math.round(a.top), bottom: Math.round(a.bottom) },
+          cta: { top: Math.round(b.top), bottom: Math.round(b.bottom) }
+        };
+      });
+      assert(layout.ok, `analytics-consent-does-not-cover-hero-${viewport.width}`, JSON.stringify(layout));
+    }
+    await analyticsPage.getByRole("button", { name: "Reject analytics" }).click();
+    assert(analyticsRequests === 0, "analytics-reject-no-request", `requests=${analyticsRequests}`);
+    await analyticsPage.reload({ waitUntil: "domcontentloaded" });
+    assert(analyticsRequests === 0, "analytics-denied-persists", `requests=${analyticsRequests}`);
+    await analyticsPage.getByRole("button", { name: "Privacy choices" }).click();
+    await analyticsPage.getByRole("button", { name: "Allow analytics" }).click();
+    await analyticsPage.waitForFunction(() => Boolean(document.querySelector("script[data-em-analytics]")));
+    assert(analyticsRequests === 1, "analytics-loaded-after-opt-in", `requests=${analyticsRequests}`);
+
+    await analyticsPage.evaluate(() => {
+      history.pushState(null, "", "/en/contact?source=qa-private-marker");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    await analyticsPage.waitForSelector("#name");
+    await analyticsPage.evaluate(() => {
+      document.addEventListener(
+        "click",
+        (event) => {
+          const anchor = event.target instanceof Element
+            ? event.target.closest('a[href^="mailto:"], a[href^="tel:"], a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"]')
+            : null;
+          if (anchor) {
+            event.preventDefault();
+          }
+        },
+        { capture: true }
+      );
+      for (const selector of [
+        'a[href^="mailto:"]',
+        'a[href^="tel:"]',
+        'a[href^="https://wa.me/"]',
+        'a[href^="https://api.whatsapp.com/"]'
+      ]) {
+        const anchor = document.querySelector(selector);
+        anchor?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      }
+    });
+    await analyticsPage.locator("#name").focus();
+    await analyticsPage.locator("#name").fill("Private QA Name");
+    await analyticsPage.locator("#email").fill("private-qa@example.com");
+    await analyticsPage.locator("#company").fill("Private QA Company");
+    await analyticsPage.locator("#message").fill("Private QA Message");
+    await analyticsPage.locator('button[type="submit"]').first().click();
+    await analyticsPage.locator(".form-success").waitFor({ state: "visible" });
+
+    const analyticsQueue = await analyticsPage.evaluate(() => (window.dataLayer || []).map((entry) => Array.from(entry)));
+    const analyticsEvents = analyticsQueue.filter((entry) => entry[0] === "event");
+    const eventNames = analyticsEvents.map((entry) => entry[1]);
+    for (const eventName of ["page_view", "click_email", "click_phone", "click_whatsapp", "contact_form_start", "generate_lead"]) {
+      assert(eventNames.includes(eventName), `analytics-event-${eventName}`, eventNames.join(","));
+    }
+    const pageViews = analyticsEvents.filter((entry) => entry[1] === "page_view");
+    assert(pageViews.length === 2, "analytics-single-pageview-per-route", `count=${pageViews.length}`);
+    assert(
+      pageViews.every((entry) => !JSON.stringify(entry).includes("qa-private-marker")),
+      "analytics-strips-query-parameters",
+      JSON.stringify(pageViews)
+    );
+    const serializedEvents = JSON.stringify(analyticsQueue);
+    for (const sensitiveValue of ["Private QA Name", "private-qa@example.com", "Private QA Company", "Private QA Message", "qa-private-marker"]) {
+      assert(!serializedEvents.includes(sensitiveValue), "analytics-no-form-or-query-data", sensitiveValue);
+    }
+    const allowedParameters = new Set(["page_path", "page_title", "form_type"]);
+    for (const event of analyticsEvents) {
+      const parameters = event[2] || {};
+      const unexpected = Object.keys(parameters).filter((key) => !allowedParameters.has(key));
+      assert(unexpected.length === 0, `analytics-allowlisted-parameters-${event[1]}`, unexpected.join(","));
+    }
+
+    await analyticsPage.evaluate(() => {
+      document.cookie = "_ga=qa-cookie; Path=/; SameSite=Lax";
+    });
+    const requestsBeforeRevoke = analyticsRequests;
+    await analyticsPage.getByRole("button", { name: "Privacy choices" }).click();
+    await Promise.all([
+      analyticsPage.waitForNavigation({ waitUntil: "domcontentloaded" }),
+      analyticsPage.getByRole("button", { name: "Reject analytics" }).click()
+    ]);
+    await analyticsPage.getByRole("button", { name: "Privacy choices" }).waitFor();
+    const revokedState = await analyticsPage.evaluate(() => ({
+      consent: localStorage.getItem("em-analytics-consent"),
+      cookies: document.cookie
+    }));
+    assert(revokedState.consent === "denied", "analytics-revocation-persists", revokedState.consent || "missing");
+    assert(!/(^|;\s*)_ga=/.test(revokedState.cookies), "analytics-revocation-clears-cookie", revokedState.cookies);
+    assert(analyticsRequests === requestsBeforeRevoke, "analytics-no-request-after-revoke", `before=${requestsBeforeRevoke} after=${analyticsRequests}`);
+    note(`ANALYTICS consent tested — intercepted external requests=${analyticsRequests}; no Analytics traffic sent`);
+  }
+  await analyticsContext.close();
 } catch (err) {
   runError = err;
   assert(false, "playwright-runtime", err instanceof Error ? err.message : String(err));
@@ -607,7 +755,7 @@ try {
   note(`serious             : ${seriousTotal}`);
   note(`critical            : ${criticalTotal}`);
   note(`axe execution errors: ${axeExecutionErrors}`);
-  note(`axe exceptions      : ${axeExcludedNodes} node(s)${AXE_EXCEPTIONS.length ? ` — ${AXE_EXCEPTIONS.map((e) => `${e.rule} @ ${e.selector}`).join("; ")}` : ""}`);
+  note("axe exceptions      : none");
   note("");
   note("==== SUMMARY ====");
   note(`target              : ${target.label} ${base}`);

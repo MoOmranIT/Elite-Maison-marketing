@@ -24,23 +24,14 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const { EM } = await import("@/data/em.js");
 const { withLang } = await import("@/lib/i18n-path.ts");
+const { getRenderableRoutes } = await import("../src/lib/route-registry.js");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const PORT = Number(process.env.SNAPSHOT_PORT || 4174);
 const BASE = `http://127.0.0.1:${PORT}`;
 const LANGS = ["ar", "en"];
-const PAGE_PATHS = ["", "about", "consulting", "execution", "sectors", "cases", "insights", "contact"];
-
-function routePaths() {
-  const paths = PAGE_PATHS.map((page) => (page ? `/${page}` : "/"));
-  for (const item of EM.CASES) paths.push(`/cases/${item.id}`);
-  for (const item of EM.INSIGHTS) paths.push(`/insights/${item.id}`);
-  return paths;
-}
-
 async function launchBrowser() {
   const { chromium } = await import("playwright");
   const attempts = [
@@ -149,10 +140,9 @@ const stats = {
   skipped: [],
   rootInjectFailed: []
 };
-// Every canonical route must be captured in both languages. 19 routes x 2 = 38.
-const CANONICAL_ROUTES = routePaths();
-const EXPECTED_PAGES = 38;
-const plannedPages = CANONICAL_ROUTES.length * LANGS.length;
+// Every canonical route must be captured in both languages.
+const CANONICAL_ROUTES = getRenderableRoutes().map((route) => route.path);
+const EXPECTED_PAGES = CANONICAL_ROUTES.length * LANGS.length;
 
 try {
   await waitForPreview();
@@ -213,9 +203,6 @@ try {
 /* ------------------------------------------------------------ hard gate */
 
 const problems = [];
-if (plannedPages !== EXPECTED_PAGES) {
-  problems.push(`route plan is ${plannedPages} pages, expected exactly ${EXPECTED_PAGES} (check src/data/em.js CASES/INSIGHTS counts)`);
-}
 if (stats.pages !== EXPECTED_PAGES) {
   problems.push(`only ${stats.pages}/${EXPECTED_PAGES} pages snapshotted`);
 }

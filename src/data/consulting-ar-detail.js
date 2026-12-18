@@ -53,7 +53,7 @@ export const CONSULTING_AR_DETAIL = {
     links: [
       {
         label: "دليل من العمل",
-        text: "Bin Ablan: أسواق جديدة في كندا وعُمان والكويت والسعودية وليبيا، مع قنوات توزيع جديدة، وإطلاق في 5 دول خلال 9 أشهر.",
+        text: "Bin Ablan: أسواق جديدة في كندا وعُمان والكويت والسعودية وليبيا، مع قنوات توزيع جديدة.",
         href: "case.html?id=bin-ablan"
       },
       { label: "مقال", text: "السوق يفتح أبوابه. والنجاح يجب أن يُكتسب.", href: "insight.html?id=gcc-market-entry-readiness" }

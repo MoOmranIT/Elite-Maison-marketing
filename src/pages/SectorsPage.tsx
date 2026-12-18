@@ -4,6 +4,7 @@ import { CtaBand, PageHero } from "@/components/ui-kit";
 import { LatinRuns } from "@/lib/latin-runs";
 import { SectorsDefinition } from "@/components/folio/SectorsIntro";
 import { SectorsNavigator } from "@/components/folio/SectorsNavigator";
+import { CommercialRouteLinks } from "@/components/folio/CommercialRouteLinks";
 
 export function SectorsPage() {
   const { t, copy, lang } = useI18n();
@@ -48,6 +49,7 @@ export function SectorsPage() {
           <SectorsNavigator />
         </div>
       </section>
+      <CommercialRouteLinks kind="sectors" />
       <CtaBand
         tone="sand"
         kicker={copy("sectors", "ctaEyebrow")}

@@ -21,6 +21,7 @@ const SOURCE_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".json", ".htm
 const EXTRA_SOURCES = [join(ROOT, "index.html")];
 const AS_JSON = process.argv.includes("--json");
 const SELF_CHECK = process.argv.includes("--self-check");
+const { EM } = await import("../src/data/em.js");
 
 function collapse(text) {
   return String(text).replace(/\s+/g, " ").trim();
@@ -253,8 +254,49 @@ for (const item of expected) {
   else exceptions.push(item);
 }
 
+function ledgerText(locale, id) {
+  const rows = EM.COPY.home[locale === "en" ? "ledgerRowsEn" : "ledgerRowsAr"];
+  const row = rows?.[id];
+  return [row?.award, ...(row?.bullets || []).map((bullet) => bullet.text)].filter(Boolean).join(" ");
+}
+
+const evidenceChecks = [
+  ["en-attractive-smile", "attractive-smile", "12 consecutive days of bookings", /full bookings|up from 2/i],
+  ["ar-attractive-smile", "attractive-smile", "12 يوماً متتالية من الحجوزات", /مكتملة|مقابل يومين/i, "ar"],
+  ["en-bloom", "bloom", "AED 18K in Q1 to AED 40K", /65%|9 months/i],
+  ["ar-bloom", "bloom", "من 18 ألف درهم في الربع الأول إلى 40 ألفاً", /65%|9 أشهر/i, "ar"],
+  ["en-bin-ablan", "bin-ablan", "Canada, Oman, Kuwait, Saudi Arabia and Libya", /9 months/i],
+  ["ar-bin-ablan", "bin-ablan", "كندا، عُمان، الكويت، السعودية وليبيا", /9 أشهر/i, "ar"],
+  ["en-patchouli", "patchouli", "11 franchise branches", /documented|live|today/i],
+  ["ar-patchouli", "patchouli", "11 فرعاً بنظام الامتياز التجاري", /موثّق|تعمل اليوم/i, "ar"],
+  ["en-ai-brains", "ai-brains", "Award for Best AI-Supporting Project", /Dubai Quality Group|HDTC/i],
+  ["ar-ai-brains", "ai-brains", "جائزة أفضل مشروع داعم للذكاء الاصطناعي", /Dubai Quality Group|HDTC/i, "ar"]
+];
+const evidenceFailures = evidenceChecks.flatMap(([label, id, required, forbidden, locale = "en"]) => {
+  const text = ledgerText(locale, id);
+  return text.includes(required) && !forbidden.test(text) ? [] : [{ label, required, text }];
+});
+const claimPolicyChecks = [
+  {
+    label: "method-avoids-unapproved-performance-percentages",
+    text: (EM.METHOD || []).map((item) => item.text?.en || "").join(" "),
+    forbidden: /\b\d+\s?%/
+  },
+  {
+    label: "contact-avoids-unapproved-response-time",
+    text: EM.COPY.home.closeText.en,
+    forbidden: /one business day|within \d+ (?:business )?days?|respond within|reply within/i
+  },
+  {
+    label: "contact-uses-inquiry-not-booking-cta",
+    text: haystack,
+    forbidden: /book a (?:growth )?diagnostic|book a consultation|احجزوا جلسة/i
+  }
+];
+const claimPolicyFailures = claimPolicyChecks.filter((check) => check.forbidden.test(check.text));
+
 const coverage = Number(((matches.length / (expected.length || 1)) * 100).toFixed(2));
-const status = exceptions.length ? "FAIL" : "PASS";
+const status = exceptions.length || evidenceFailures.length || claimPolicyFailures.length ? "FAIL" : "PASS";
 
 if (AS_JSON) {
   const payload = JSON.stringify({
@@ -263,6 +305,8 @@ if (AS_JSON) {
     expectedStrings: expected.length,
     exactMatches: matches.length,
     exceptions,
+    evidenceFailures,
+    claimPolicyFailures,
     retiredCopy,
     coveragePercent: coverage
   }, null, 2);
@@ -282,6 +326,8 @@ console.log(`expected strings: ${expected.length}`);
 console.log(`exact matches:    ${matches.length}`);
 console.log(`exceptions:       ${exceptions.length}`);
 console.log(`coverage:         ${coverage}%`);
+console.log(`evidence checks:  ${evidenceChecks.length - evidenceFailures.length}/${evidenceChecks.length}`);
+console.log(`claim policy:     ${claimPolicyChecks.length - claimPolicyFailures.length}/${claimPolicyChecks.length}`);
 console.log(`retired strings:        ${retired.length}`);
 if (exceptions.length) {
   console.log("\nEXCEPTIONS (approved in deck, not found verbatim in shipped source):");
@@ -289,5 +335,17 @@ if (exceptions.length) {
     console.log(`  [${item.lang}] ${item.where} :: ${item.text.slice(0, 150)}`);
   }
 }
+if (evidenceFailures.length) {
+  console.log("\nEVIDENCE CHECK FAILURES:");
+  for (const item of evidenceFailures) {
+    console.log(`  ${item.label} :: expected "${item.required}" in "${item.text}"`);
+  }
+}
+if (claimPolicyFailures.length) {
+  console.log("\nCLAIM POLICY FAILURES:");
+  for (const item of claimPolicyFailures) {
+    console.log(`  ${item.label} :: ${item.text}`);
+  }
+}
 
-process.exit(exceptions.length ? 1 : 0);
+process.exit(exceptions.length || evidenceFailures.length || claimPolicyFailures.length ? 1 : 0);

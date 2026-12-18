@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 import { EM } from "@/data/em.js";
+import { CommercialRouteLinks } from "@/components/folio/CommercialRouteLinks";
 import {
   ClosingSection,
   DeliveryPath,
@@ -110,6 +111,7 @@ export function HomePage() {
       <DeliveryPath />
       <TwoPaths />
       <SectorsSection />
+      <CommercialRouteLinks kind="regions" />
       <HomeFaq />
       <ClosingSection />
     </>

@@ -1,5 +1,11 @@
 import type { Lang } from "@/context/language";
 import { parsePath, withLang } from "@/lib/i18n-path";
+import {
+  getRouteByPath,
+  getSectorRoute,
+  getServiceRoute,
+  LEGACY_ROUTE_PATHS
+} from "@/lib/route-registry.js";
 
 export function mapHref(href: string): string {
   if (!href) return "/";
@@ -13,21 +19,28 @@ export function mapHref(href: string): string {
   const id = params.get("id");
   params.delete("id");
   const remainingQuery = params.toString() ? `?${params.toString()}` : "";
-  const map: Record<string, string> = {
-    "": "/",
-    "index.html": "/",
-    "about.html": "/about",
-    "consulting.html": "/consulting",
-    "execution.html": "/execution",
-    "sectors.html": "/sectors",
-    "cases.html": "/cases",
-    "insights.html": "/insights",
-    "contact.html": "/contact",
-    "case.html": id ? `/cases/${id}` : "/cases",
-    "insight.html": id ? `/insights/${id}` : "/insights"
-  };
-  if (map[file]) {
-    return map[file] + remainingQuery + hash;
+  if (file === "consulting.html" && hashPart) {
+    const route = getServiceRoute("consulting", hashPart);
+    if (route) return route.path + remainingQuery;
+  }
+  if (file === "execution.html" && hashPart) {
+    const route = getServiceRoute("execution", hashPart);
+    if (route) return route.path + remainingQuery;
+  }
+  if (file === "sectors.html" && hashPart) {
+    const route = getSectorRoute(hashPart);
+    if (route) return route.path + remainingQuery;
+  }
+  if (file === "case.html") {
+    const route = id ? getRouteByPath(`/cases/${id}`) : getRouteByPath("/cases");
+    return (route?.path || "/cases") + remainingQuery + hash;
+  }
+  if (file === "insight.html") {
+    const route = id ? getRouteByPath(`/insights/${id}`) : getRouteByPath("/insights");
+    return (route?.path || "/insights") + remainingQuery + hash;
+  }
+  if (file === "" || LEGACY_ROUTE_PATHS[file]) {
+    return (LEGACY_ROUTE_PATHS[file] || "/") + remainingQuery + hash;
   }
   if (file.startsWith("cases/") || file.startsWith("insights/") || file.startsWith("about") || file.startsWith("consulting") || file.startsWith("execution") || file.startsWith("sectors") || file.startsWith("contact")) {
     return `/${file}${remainingQuery}${hash}`;
