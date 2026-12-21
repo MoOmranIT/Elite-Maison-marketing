@@ -4,12 +4,12 @@ export const GEO_PAGES = [
     path: "/growth-marketing-consultancy-dubai",
     metadata: {
       en: {
-        title: "Growth & Marketing Consultancy in Dubai | Elite Maison",
-        description: "Dubai-based Elite Maison connects growth diagnosis, marketing consulting and execution for businesses in Dubai, the UAE and wider GCC."
+        title: "Growth & Marketing Consultancy in Dubai | Elite Maison Marketing",
+        description: "Dubai-based Elite Maison Marketing connects growth diagnosis, marketing consulting and execution for businesses in Dubai, the UAE and wider GCC."
       },
       ar: {
-        title: "استشارات النمو والتسويق في دبي | Elite Maison",
-        description: "استشارات نمو وتسويق من مقر Elite Maison في دبي، تربط تشخيص النمو بالاستراتيجية والتنفيذ للشركات في الإمارات وأسواق الخليج."
+        title: "استشارات النمو والتسويق في دبي | Elite Maison Marketing",
+        description: "استشارات نمو وتسويق من مقر Elite Maison Marketing في دبي، تربط تشخيص النمو بالاستراتيجية والتنفيذ للشركات في الإمارات وأسواق الخليج."
       }
     },
     intent: {
@@ -41,7 +41,7 @@ export const GEO_PAGES = [
         title: "Growth & Marketing Consultancy in Dubai",
         kicker: "Based in Dubai, serving the GCC",
         question: "How can a Dubai business decide what should move next?",
-        answer: "Elite Maison is a Dubai-based growth and marketing consultancy. We help businesses clarify the commercial constraint, choose the work that deserves priority, and connect consulting with execution and measurement. The work starts with the business question rather than an assumed campaign or channel.",
+        answer: "Elite Maison Marketing is a Dubai-based growth and marketing consultancy. We help businesses clarify the commercial constraint, choose the work that deserves priority, and connect consulting with execution and measurement. The work starts with the business question rather than an assumed campaign or channel.",
         contextTitle: "Start with the commercial decision",
         context: "Growth questions can sit in the offer, sales path, customer experience, channel choice or the way work is coordinated. We diagnose the issue before recommending a response, then connect the decision to a practical route forward.",
         scope: "We connect the commercial objective to the customer path, available capacity and a practical follow-up plan.",
@@ -61,8 +61,8 @@ export const GEO_PAGES = [
         evidenceIntro: "These published examples show relevant sector work; their inclusion does not claim that a project took place in Dubai.",
         faq: [
           {
-            question: "Is Elite Maison based in Dubai?",
-            answer: "Yes. Elite Maison identifies Dubai, UAE as its base and serves businesses across the wider GCC."
+            question: "Is Elite Maison Marketing based in Dubai?",
+            answer: "Yes. Elite Maison Marketing identifies Dubai, UAE as its base and serves businesses across the wider GCC."
           },
           {
             question: "Does the work stop at marketing strategy?",
@@ -74,7 +74,7 @@ export const GEO_PAGES = [
         title: "استشارات النمو والتسويق في دبي",
         kicker: "مقرنا في دبي وخدمتنا لأسواق الخليج",
         question: "كيف تحدد شركة في دبي ما الذي يستحق أن يتحرك بعد ذلك؟",
-        answer: "Elite Maison شركة استشارات نمو وتسويق مقرها دبي. نساعد الشركات على توضيح العائق التجاري، واختيار ما يستحق الأولوية، وربط الاستشارة بالتنفيذ والقياس. يبدأ العمل من سؤال الشركة، لا من افتراض أن الحل حملة أو قناة بعينها.",
+        answer: "Elite Maison Marketing شركة استشارات نمو وتسويق مقرها دبي. نساعد الشركات على توضيح العائق التجاري، واختيار ما يستحق الأولوية، وربط الاستشارة بالتنفيذ والقياس. يبدأ العمل من سؤال الشركة، لا من افتراض أن الحل حملة أو قناة بعينها.",
         contextTitle: "ابدؤوا بالقرار التجاري",
         context: "قد يرتبط سؤال النمو بالعرض، أو مسار البيع، أو تجربة العميل، أو اختيار القناة، أو تنسيق العمل. نشخّص موضع المشكلة قبل اقتراح الاستجابة، ثم نربط القرار بمسار عملي للمتابعة.",
         scope: "نربط الهدف التجاري بمسار العميل والقدرة المتاحة وخطة عملية للمتابعة.",
@@ -94,8 +94,8 @@ export const GEO_PAGES = [
         evidenceIntro: "تعرض هذه الأمثلة المنشورة أعمالًا ذات صلة بالقطاعات؛ ولا يعني إدراجها أن تنفيذها كان في دبي.",
         faq: [
           {
-            question: "هل مقر Elite Maison في دبي؟",
-            answer: "نعم. مقر Elite Maison في دبي، الإمارات، وتعمل مع شركات في أسواق الخليج."
+            question: "هل مقر Elite Maison Marketing في دبي؟",
+            answer: "نعم. مقر Elite Maison Marketing في دبي، الإمارات، وتعمل مع شركات في أسواق الخليج."
           },
           {
             question: "هل يقتصر العمل على الاستراتيجية التسويقية؟",
@@ -110,11 +110,11 @@ export const GEO_PAGES = [
     path: "/marketing-consultant-uae",
     metadata: {
       en: {
-        title: "Marketing Consultant for UAE Businesses | Elite Maison",
+        title: "Marketing Consultant for UAE Businesses | Elite Maison Marketing",
         description: "Growth and marketing consulting for UAE businesses, linking positioning, sales, channels and execution to the commercial question at hand."
       },
       ar: {
-        title: "استشارات التسويق والنمو للشركات في الإمارات | Elite Maison",
+        title: "استشارات التسويق والنمو للشركات في الإمارات | Elite Maison Marketing",
         description: "استشارات نمو وتسويق للشركات العاملة في الإمارات، تربط التموضع والمبيعات والقنوات والتنفيذ بسؤال العمل التجاري."
       }
     },
@@ -147,7 +147,7 @@ export const GEO_PAGES = [
         title: "Marketing Consultancy for Businesses in the UAE",
         kicker: "Growth consulting across the UAE",
         question: "How should a UAE business connect its growth priorities to marketing work?",
-        answer: "Marketing consultancy for UAE businesses starts by clarifying the commercial objective, the customer or market in focus, and the capacity available to act. Elite Maison connects growth diagnosis, sales, positioning, channels and execution without assuming that every business needs the same plan.",
+        answer: "Marketing consultancy for UAE businesses starts by clarifying the commercial objective, the customer or market in focus, and the capacity available to act. Elite Maison Marketing connects growth diagnosis, sales, positioning, channels and execution without assuming that every business needs the same plan.",
         contextTitle: "One country, different business questions",
         context: "A company may serve different customer groups, channels or operating contexts within the UAE. The useful starting point is to identify where its own offer, sales path and delivery model need to align, rather than treating geography as a substitute for diagnosis.",
         scope: "We examine the customer groups, channels, offers and responsibilities that a specific business needs to coordinate.",
@@ -168,7 +168,7 @@ export const GEO_PAGES = [
         faq: [
           {
             question: "Can consulting be connected to execution?",
-            answer: "Yes. Elite Maison offers consulting and execution as related paths; the appropriate scope depends on the business question and agreed work."
+            answer: "Yes. Elite Maison Marketing offers consulting and execution as related paths; the appropriate scope depends on the business question and agreed work."
           },
           {
             question: "Does this page describe a separate office in every emirate?",
@@ -180,7 +180,7 @@ export const GEO_PAGES = [
         title: "استشارات التسويق والنمو للشركات في الإمارات",
         kicker: "استشارات نمو للشركات العاملة في الإمارات",
         question: "كيف تربط الشركة في الإمارات أولويات نموها بالعمل التسويقي؟",
-        answer: "تبدأ استشارات التسويق للشركات في الإمارات بتوضيح الهدف التجاري، والعميل أو السوق محل التركيز، والقدرة المتاحة للتحرك. تربط Elite Maison تشخيص النمو بالمبيعات والتموضع والقنوات والتنفيذ، دون افتراض أن خطة واحدة تناسب جميع الشركات.",
+        answer: "تبدأ استشارات التسويق للشركات في الإمارات بتوضيح الهدف التجاري، والعميل أو السوق محل التركيز، والقدرة المتاحة للتحرك. تربط Elite Maison Marketing تشخيص النمو بالمبيعات والتموضع والقنوات والتنفيذ، دون افتراض أن خطة واحدة تناسب جميع الشركات.",
         contextTitle: "أسئلة مختلفة ضمن سوق واحد",
         context: "قد تخدم الشركة شرائح عملاء أو قنوات أو سياقات تشغيل متعددة داخل الإمارات. البداية المفيدة هي تحديد مواضع الحاجة إلى مواءمة العرض ومسار البيع وطريقة تقديم الخدمة، لا اعتبار الموقع بديلًا عن التشخيص.",
         scope: "نراجع شرائح العملاء والقنوات والعروض والمسؤوليات التي تحتاج الشركة إلى مواءمتها.",
@@ -201,7 +201,7 @@ export const GEO_PAGES = [
         faq: [
           {
             question: "هل يمكن ربط الاستشارة بالتنفيذ؟",
-            answer: "نعم. تقدم Elite Maison الاستشارات والتنفيذ كمسارين مترابطين، ويتحدد النطاق المناسب بحسب سؤال العمل والاتفاق على المهمة."
+            answer: "نعم. تقدم Elite Maison Marketing الاستشارات والتنفيذ كمسارين مترابطين، ويتحدد النطاق المناسب بحسب سؤال العمل والاتفاق على المهمة."
           },
           {
             question: "هل تصف هذه الصفحة وجود مكتب منفصل في كل إمارة؟",
@@ -216,11 +216,11 @@ export const GEO_PAGES = [
     path: "/growth-consulting-saudi-arabia",
     metadata: {
       en: {
-        title: "Growth Consulting for Saudi Market Entry | Elite Maison",
+        title: "Growth Consulting for Saudi Market Entry | Elite Maison Marketing",
         description: "Assess commercial readiness for Saudi market opportunities through offer, demand, channel and operating-capacity questions before committing to expansion."
       },
       ar: {
-        title: "استشارات النمو والتوسع في السوق السعودي | Elite Maison",
+        title: "استشارات النمو والتوسع في السوق السعودي | Elite Maison Marketing",
         description: "اختبروا الجاهزية التجارية لفرص السوق السعودي عبر أسئلة العرض والطلب والقنوات والقدرة التشغيلية قبل الالتزام بالتوسع."
       }
     },

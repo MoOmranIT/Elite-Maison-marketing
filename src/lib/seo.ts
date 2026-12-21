@@ -4,6 +4,7 @@ import { pageId, pageKey, withLang } from "@/lib/i18n-path";
 import { caseName, casesArePublic } from "@/lib/em";
 import { GEO_PAGES } from "@/data/geo-pages.js";
 import { getRouteByPath, isIndexableRoute } from "@/lib/route-registry.js";
+import { normalizePublicBrand, PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 interface InsightSeo {
   title?: { ar?: string; en?: string };
@@ -82,7 +83,7 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
     const detail = detailSource[route.entityId || ""];
     if (item && detail) {
       const name = detail.detailTitle || loc(item.title, lang);
-      title = lang === "en" && !consulting ? `${name} Services | Elite Maison` : `${name} | Elite Maison`;
+      title = lang === "en" && !consulting ? `${name} Services | ${PUBLIC_BRAND_NAME}` : `${name} | ${PUBLIC_BRAND_NAME}`;
       description = clip(detail.description || detail.lead || loc(item.scope, lang));
     } else {
       known = false;
@@ -94,8 +95,8 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
     const detail = detailSource[route.entityId || ""];
     if (detail) {
       title = lang === "ar"
-        ? `${detail.title} | Elite Maison`
-        : `${detail.title} Consulting | Elite Maison`;
+        ? `${detail.title} | ${PUBLIC_BRAND_NAME}`
+        : `${detail.title} Consulting | ${PUBLIC_BRAND_NAME}`;
       description = clip(detail.lead || detail.context);
     } else {
       known = false;
@@ -115,7 +116,9 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
   if (key === "case" && id) {
     const item = EM.CASES.find((c: { id: string }) => c.id === id) as CaseItem | undefined;
     if (!casesArePublic()) {
-      title = lang === "ar" ? "دراسة حالة غير متاحة | Elite Maison" : "Case study unavailable | Elite Maison";
+      title = lang === "ar"
+        ? `دراسة حالة غير متاحة | ${PUBLIC_BRAND_NAME}`
+        : `Case study unavailable | ${PUBLIC_BRAND_NAME}`;
       description = lang === "ar"
         ? "دراسة الحالة غير متاحة حاليًا."
         : "This case study is not currently available.";
@@ -127,7 +130,9 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
       } else {
         const name = caseName(item, (v) => loc(v as { ar: string; en: string }, lang));
         const proof = loc(item.proof, lang);
-        title = lang === "ar" ? `${name} — ${proof} | Elite Maison` : `${name}: ${proof} | Elite Maison`;
+        title = lang === "ar"
+          ? `${name} — ${proof} | ${PUBLIC_BRAND_NAME}`
+          : `${name}: ${proof} | ${PUBLIC_BRAND_NAME}`;
         description = clip(`${loc(item.challenge, lang)} ${loc(item.result, lang)}`);
       }
     } else {
@@ -145,7 +150,7 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
         title = overrideTitle;
         description = overrideDescription;
       } else {
-        title = `${loc(item.title, lang)} | Elite Maison`;
+        title = `${loc(item.title, lang)} | ${PUBLIC_BRAND_NAME}`;
         description = clip(loc(item.answer || item.summary, lang));
       }
     } else {
@@ -154,7 +159,9 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
   }
 
   if (!known) {
-    title = lang === "ar" ? "الصفحة غير متاحة | Elite Maison" : "Page not available | Elite Maison";
+    title = lang === "ar"
+      ? `الصفحة غير متاحة | ${PUBLIC_BRAND_NAME}`
+      : `Page not available | ${PUBLIC_BRAND_NAME}`;
     description = loc(pages.home?.description, lang);
   }
 
@@ -163,8 +170,8 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
   const canonicalPath = withLang(path, lang);
   const ogImage = "/assets/images/og-share.png";
   const ogImageAlt = lang === "ar"
-    ? "Elite Maison — تركيب بصري للهوية المعمارية"
-    : "Elite Maison — branded architectural identity mark";
+    ? `${PUBLIC_BRAND_NAME} — تركيب بصري للهوية المعمارية`
+    : `${PUBLIC_BRAND_NAME} — branded architectural identity mark`;
 
   const ogTitle = key === "insight" && id
     ? (() => {
@@ -179,5 +186,17 @@ export function buildSeo(path: string, lang: Lang, search = ""): SeoDoc {
       })()
     : undefined;
 
-  return { title, description, canonicalPath, ogType, noindex, ogImage, ogImageAlt, ogTitle, ogDescription };
+  title = normalizePublicBrand(title);
+  description = normalizePublicBrand(description);
+  return {
+    title,
+    description,
+    canonicalPath,
+    ogType,
+    noindex,
+    ogImage,
+    ogImageAlt: normalizePublicBrand(ogImageAlt),
+    ogTitle: ogTitle ? normalizePublicBrand(ogTitle) : undefined,
+    ogDescription: ogDescription ? normalizePublicBrand(ogDescription) : undefined
+  };
 }

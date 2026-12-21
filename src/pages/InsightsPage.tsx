@@ -11,6 +11,7 @@ import { QuietVisual } from "@/components/folio/HeroVisual";
 import { RelatedPath } from "@/components/folio/RelatedPath";
 import { caseName, casesArePublic } from "@/lib/em";
 import { toRoute } from "@/lib/routes";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 type InsightItem = {
   id: string;
@@ -114,7 +115,7 @@ export function InsightDetailPage() {
             <h1 className="hero__title"><span className="hero__ink">{loc(item.title)}</span></h1>
             <p className="lead">{loc(item.summary)}</p>
             <p className="insight-attribution">
-              {lang === "ar" ? "بقلم Elite Maison" : "By Elite Maison"}
+              {lang === "ar" ? `بقلم ${PUBLIC_BRAND_NAME}` : `By ${PUBLIC_BRAND_NAME}`}
             </p>
           </div>
           <div className="hero-media">

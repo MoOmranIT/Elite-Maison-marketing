@@ -77,13 +77,18 @@ function publicationContentAliases(): Plugin {
     importer?.replace(/\\/g, "/").endsWith("/src/lib/route-registry.js") === true;
   const generatedData = (file: string) => (dataDir ? join(dataDir, file) : "");
   const restrictedDataAliases: Record<string, string> = dataDir && !casesArePublic
-    ? {
-        "@/data/insights-en.js": generatedData("insights-en.js"),
-        "@/data/insights-ar.js": generatedData("insights-ar.js"),
-        "@/data/cases-en-study.js": generatedData("cases-en-study.js"),
-        "@/data/cases-ar-study.js": generatedData("cases-ar-study.js"),
-        "@/data/cases-en-image-data.js": generatedData("cases-en-image-data.js")
-      }
+    ? Object.fromEntries(
+        [
+          "insights-en.js",
+          "insights-ar.js",
+          "cases-en-study.js",
+          "cases-ar-study.js",
+          "cases-en-image-data.js"
+        ].flatMap((file) => [
+          [`@/data/${file}`, generatedData(file)],
+          [`../data/${file}`, generatedData(file)]
+        ])
+      )
     : {};
   return {
     name: "em-publication-content-aliases",

@@ -81,6 +81,23 @@ try {
   for (const path of ["/ar", "/en", "/ar/about", "/en/consulting", "/en/insights/ai-insight", "/ar/contact"]) {
     await expect200(path);
   }
+  for (const path of [
+    "/ar/insights/expansion-brief",
+    "/en/insights/expansion-brief",
+    "/ar/insights/gcc-market-entry-readiness",
+    "/en/insights/gcc-market-entry-readiness"
+  ]) {
+    await expect200(path);
+  }
+
+  const rootRedirect = await request("/?source=qa&lang=ar");
+  check(rootRedirect.status === 301, "root returns permanent 301");
+  check(
+    rootRedirect.headers.get("location") === "https://www.elitemaisonmarketing.com/en?source=qa&lang=ar",
+    "root redirects directly to English canonical and preserves query parameters"
+  );
+  const englishHome = await expect200("/en");
+  check(!englishHome.headers.has("location"), "root target does not redirect again");
 
   if (!external) {
     for (const route of getRenderableRoutes()) {
@@ -96,6 +113,11 @@ try {
   const sitemapBody = await sitemapResponse.text();
   const sitemapCount = [...sitemapBody.matchAll(/<loc>/g)].length;
   check(sitemapCount === getIndexableRoutes().length * 2, `sitemap contains ${getIndexableRoutes().length * 2} indexable URLs`);
+  check(!sitemapBody.includes("https://www.elitemaisonmarketing.com</loc>"), "root redirect is excluded from canonical sitemap");
+  const keyResponse = await expect200("/f965b03c7e034760825d8b15ee12ab11.txt");
+  check(keyResponse.headers.get("content-type")?.startsWith("text/plain"), "IndexNow key served as plain text");
+  check((await keyResponse.text()).trim() === "f965b03c7e034760825d8b15ee12ab11", "IndexNow verification file contains exact key");
+  check(!sitemapBody.includes("/f965b03c7e034760825d8b15ee12ab11.txt"), "IndexNow verification file is not in sitemap");
   check((await expect200("/llms.txt")).headers.get("content-type")?.startsWith("text/plain"), "llms.txt served as plain text");
   const robotsResponse = await expect200("/robots.txt");
   const robots = await robotsResponse.text();
@@ -145,6 +167,12 @@ try {
     check(preview.status === 200 && !preview.headers.has("location"), "preview host is not forced to production");
     const www = await request("/ar", { headers: { Host: "www.elitemaisonmarketing.com", "X-Forwarded-Proto": "https" } });
     check(www.status === 200 && !www.headers.has("location"), "canonical HTTPS www has no host redirect");
+    const wwwHttp = await request("/ar?from=qa", { headers: { Host: "www.elitemaisonmarketing.com", "X-Forwarded-Proto": "http" } });
+    check(wwwHttp.status === 301, "canonical www over HTTP redirects to HTTPS");
+    check(wwwHttp.headers.get("location") === "https://www.elitemaisonmarketing.com/ar?from=qa", "www HTTP redirect preserves the request target");
+    const apexRoot = await request("/?from=qa", { headers: { Host: "elitemaisonmarketing.com" } });
+    check(apexRoot.status === 301, "apex root has a one-hop 301");
+    check(apexRoot.headers.get("location") === "https://www.elitemaisonmarketing.com/en?from=qa", "apex root has no intermediate redirect");
   } else {
     console.log(`INFO external host mode: ${BASE}; host-header simulation is local-only`);
   }

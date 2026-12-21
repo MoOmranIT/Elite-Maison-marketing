@@ -1,4 +1,4 @@
-import { EM } from "@/data/em.js";
+import { EM } from "../data/em.js";
 import type { LocaleValue } from "@/context/language";
 
 export function casesArePublic() {

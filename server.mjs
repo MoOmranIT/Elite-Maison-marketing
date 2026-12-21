@@ -178,6 +178,10 @@ function handle(req, res) {
     return;
   }
   const target = `${decodedPath}${url.search}`;
+  if (decodedPath === "/") {
+    redirect(res, `https://${PRODUCTION_WWW}/en${url.search}`);
+    return;
+  }
   if (productionHostRedirect(req, res, target)) return;
 
   const routePath = (decodedPath.replace(/^\/(?:ar|en)(?=\/|$)/, "") || "/")

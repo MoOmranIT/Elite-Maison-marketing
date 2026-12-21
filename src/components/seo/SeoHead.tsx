@@ -4,6 +4,7 @@ import { useI18n } from "@/context/language";
 import { parsePath, withLang } from "@/lib/i18n-path";
 import { absUrl, buildSeo, siteUrl } from "@/lib/seo";
 import { buildJsonLd } from "@/lib/schema";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 function upsertMeta(selector: string, attrs: Record<string, string>) {
   let el = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -59,7 +60,7 @@ export function SeoHead() {
     upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: seo.ogImageAlt });
     upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: lang === "ar" ? "ar_AE" : "en_GB" });
     upsertMeta('meta[property="og:locale:alternate"]', { property: "og:locale:alternate", content: lang === "ar" ? "en_GB" : "ar_AE" });
-    upsertMeta('meta[property="og:site_name"]', { property: "og:site_name", content: "Elite Maison" });
+    upsertMeta('meta[property="og:site_name"]', { property: "og:site_name", content: PUBLIC_BRAND_NAME });
     upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: seo.title });
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: seo.description });

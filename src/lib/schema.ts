@@ -7,6 +7,8 @@ import { pageId, pageKey } from "@/lib/i18n-path";
 import { GEO_PAGES } from "@/data/geo-pages.js";
 import { getRouteByPath } from "@/lib/route-registry.js";
 import { buildSeo } from "@/lib/seo";
+import { getFaqEntries } from "@/lib/faq";
+import { getOfficialProfiles, normalizePublicBrand, PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 function loc(value: { ar?: string; en?: string } | string | undefined, lang: Lang) {
   if (value == null) return "";
@@ -19,21 +21,36 @@ function org(lang: Lang) {
   const graph: Record<string, unknown> = {
     "@type": "Organization",
     "@id": origin ? `${origin}/#org` : "#org",
-    name: "Elite Maison Marketing",
-    legalName: "Elite Maison Marketing Consultancies",
-    alternateName: ["Elite Maison", "Elite Maison Marketing Consultancies"],
-    description: loc(EM.COPY?.home?.lead, lang) || loc(EM.PAGES?.home?.description, lang),
+    name: PUBLIC_BRAND_NAME,
+    description: normalizePublicBrand(loc(EM.COPY?.home?.lead, lang) || loc(EM.PAGES?.home?.description, lang)),
     email: EM.CONFIG.contact.email,
-    telephone: EM.CONFIG.contact.phone,
+    telephone: EM.CONFIG.contact.phone.replace(/[^\d+]/g, ""),
     url: origin || undefined,
     logo: origin ? `${origin}/assets/images/logo-lockup.png` : "/assets/images/logo-lockup.png",
     image: origin ? `${origin}/assets/images/elite-architecture.webp` : "/assets/images/elite-architecture.webp",
-    areaServed: [
-      { "@type": "AdministrativeArea", name: lang === "ar" ? "دبي، الإمارات العربية المتحدة" : "Dubai, UAE" },
-      { "@type": "AdministrativeArea", name: lang === "ar" ? "أسواق الخليج" : "GCC markets" }
-    ]
+    ...(getOfficialProfiles().length
+      ? { sameAs: getOfficialProfiles().map((profile) => profile.url) }
+      : {})
   };
   return graph;
+}
+
+function areaServed(routeId: string | undefined, lang: Lang) {
+  const country = (en: string, ar: string) => ({ "@type": "Country", name: lang === "ar" ? ar : en });
+  if (routeId === "dubai") {
+    return [
+      { "@type": "City", name: lang === "ar" ? "دبي" : "Dubai" },
+      country("United Arab Emirates", "الإمارات العربية المتحدة")
+    ];
+  }
+  if (routeId === "uae") return [country("United Arab Emirates", "الإمارات العربية المتحدة")];
+  if (routeId === "saudi-arabia") return [country("Saudi Arabia", "المملكة العربية السعودية")];
+  return [
+    { "@type": "City", name: lang === "ar" ? "دبي" : "Dubai" },
+    { "@type": "AdministrativeArea", name: lang === "ar" ? "أسواق الخليج" : "GCC markets" },
+    country("United Arab Emirates", "الإمارات العربية المتحدة"),
+    country("Saudi Arabia", "المملكة العربية السعودية")
+  ];
 }
 
 function crumbs(items: { name: string; path: string }[], lang: Lang) {
@@ -56,17 +73,48 @@ export function buildJsonLd(path: string, lang: Lang) {
   const pageUrl = absUrl(withLang(path, lang));
   const organizationId = origin ? `${origin}/#org` : "#org";
   const websiteId = origin ? `${origin}/#website` : "#website";
+  const webpageId = `${pageUrl}#webpage`;
+  const faqs = getFaqEntries(path, lang);
   const nodes: Record<string, unknown>[] = [
     org(lang),
     {
       "@type": "WebSite",
       "@id": websiteId,
-      name: "Elite Maison Marketing",
+      name: PUBLIC_BRAND_NAME,
       url: origin || undefined,
       inLanguage: ["ar", "en"],
       publisher: { "@id": organizationId }
     }
   ];
+
+  const seo = buildSeo(path, lang);
+  nodes.push({
+    "@type": "WebPage",
+    "@id": webpageId,
+    url: pageUrl,
+    name: seo.title,
+    description: seo.description,
+    inLanguage: lang,
+    isPartOf: { "@id": websiteId },
+    ...(faqs.length ? { mainEntity: { "@id": `${pageUrl}#faq` } } : {})
+  });
+
+  if (key === "home" || route?.type === "geo") {
+    const geoPage = route?.type === "geo"
+      ? GEO_PAGES.find((entry: { id: string }) => entry.id === route.entityId)
+      : undefined;
+    nodes.push({
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: geoPage?.copy[lang].title || (lang === "ar" ? "استشارات النمو والتسويق" : "Growth and marketing consultancy"),
+      description: geoPage?.copy[lang].answer || seo.description,
+      serviceType: lang === "ar" ? "استشارات النمو والتسويق" : "Growth and marketing consultancy",
+      url: pageUrl,
+      inLanguage: lang,
+      provider: { "@id": organizationId },
+      areaServed: areaServed(geoPage?.id, lang)
+    });
+  }
 
   if (route?.type === "consulting-detail" || route?.type === "execution-detail") {
     const consulting = route.type === "consulting-detail";
@@ -80,22 +128,19 @@ export function buildJsonLd(path: string, lang: Lang) {
       const name = detail.detailTitle || loc(item.title, lang);
       nodes.push({
         "@type": "Service",
+        "@id": `${pageUrl}#service`,
         name,
         description: detail.description || detail.lead || loc(item.scope, lang),
         serviceType: loc(item.title, lang),
         url: pageUrl,
         inLanguage: lang,
         provider: { "@id": organizationId },
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: lang === "ar" ? "أسواق الخليج" : "GCC markets"
-        }
+        areaServed: areaServed(undefined, lang)
       });
     }
   }
 
   if (route && ["consulting-detail", "execution-detail", "sector-detail", "geo"].includes(route.type)) {
-    const seo = buildSeo(path, lang);
     const detailName = route.type === "geo"
       ? GEO_PAGES.find((entry: { id: string }) => entry.id === route.entityId)?.copy[lang].title
       : route.type === "sector-detail"
@@ -115,15 +160,6 @@ export function buildJsonLd(path: string, lang: Lang) {
       crumbItems.push({ name: parentName, path: route.parentPath });
     }
     crumbItems.push({ name: detailName || seo.title, path: route.path });
-    nodes.push({
-      "@type": "WebPage",
-      "@id": `${pageUrl}#webpage`,
-      url: pageUrl,
-      name: detailName || seo.title,
-      description: seo.description,
-      inLanguage: lang,
-      isPartOf: { "@id": websiteId }
-    });
     nodes.push(crumbs(crumbItems, lang));
   }
 
@@ -185,6 +221,21 @@ export function buildJsonLd(path: string, lang: Lang) {
         { name, path }
       ], lang));
     }
+  }
+
+  if (faqs.length) {
+    nodes.push({
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      url: pageUrl,
+      inLanguage: lang,
+      isPartOf: { "@id": webpageId },
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer }
+      }))
+    });
   }
 
   return {

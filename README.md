@@ -1,8 +1,8 @@
-# Elite Maison — Marketing Consultancies
+# Elite Maison Marketing
 
-Bilingual (Arabic / English) marketing site for Elite Maison Marketing Consultancies.
+Bilingual (Arabic / English) marketing site for Elite Maison Marketing.
 Client-rendered React 19 app with build-time prerendered canonical pages.
-38 canonical full-content HTML pages, no browser required for production build.
+84 canonical full-content HTML pages (42 per language), no browser required for production build.
 
 Built from the Visual Identity Guidelines, Website Content Direction and Company Profile.
 Every name, figure and service shown here is source-backed — see
@@ -38,11 +38,15 @@ if you need to reach it from another machine or a container.
 | `npm run verify:ssg` | Browserless static output verification |
 | `npm run qa:install-browser` | Install Playwright Chromium for local browser QA |
 | `npm run qa` / `npm run qa:round4` | Playwright walkthroughs (Chromium must be installed separately via `qa:install-browser`) |
+| `npm run qa:indexnow` | Mocked IndexNow workflow and safety checks |
+| `npm run indexnow:dry-run` | Preview the initial 84 canonical URL notification inventory without network submissions |
+| `npm run indexnow:submit -- --changed --dry-run` | Preview the release-manifest delta |
 
 ## Routes
 
-Every route is language-prefixed. `/` resolves to the saved language when present,
-otherwise `?lang=`, otherwise `localStorage["em-lang"]`, otherwise English (`en`).
+Localized routes remain independently accessible at `/ar` and `/en`. The bare
+`/` URL returns a permanent server-side 301 to `https://www.elitemaisonmarketing.com/en`;
+the English default is deterministic and query parameters are preserved.
 
 | Page | Arabic | English |
 | --- | --- | --- |
@@ -56,20 +60,26 @@ otherwise `?lang=`, otherwise `localStorage["em-lang"]`, otherwise English (`en`
 | Insights | `/ar/insights` | `/en/insights` |
 | Insight detail | `/ar/insights/:id` | `/en/insights/:id` |
 | Contact | `/ar/contact` | `/en/contact` |
+| Dubai consultancy | `/ar/growth-marketing-consultancy-dubai` | `/en/growth-marketing-consultancy-dubai` |
+| UAE marketing consultancy | `/ar/marketing-consultant-uae` | `/en/marketing-consultant-uae` |
+| Saudi growth consulting | `/ar/growth-consulting-saudi-arabia` | `/en/growth-consulting-saudi-arabia` |
 
-Legacy prototype URLs (`case.html?id=patchouli`, `about.html`, …) are mapped to the
-routes above by `src/lib/routes.ts`, so old links keep working.
+The canonical registry has 42 route paths in each language (84 localized URLs).
+Publication-restricted builds intentionally contain 74 localized pages when case
+publication is revoked or anonymized. Legacy prototype URLs (`case.html?id=patchouli`,
+`about.html`, …) remain handled by the Node server.
 
 Current ids — cases: `attractive-smile`, `bloom`, `bin-ablan`, `patchouli`, `ai-brains`;
 insights: `growth-guide`, `sales-article`, `expansion-brief`, `gcc-market-entry-readiness`, `ai-insight`, `cx-check`.
 
 ## Where content lives
 
-**`src/data/em.js` is the single source of content.** Pages are presentation only.
+Content is maintained in `src/data/em.js`, localized detail modules, `geo-pages.js`,
+and the English/Arabic insight data. Pages are presentation only.
 
 | Key | Holds |
 | --- | --- |
-| `EM.CONFIG` | publication switches, site URL, contact channels |
+| `EM.CONFIG` | publication switches, public brand name, optional social profile URLs, site URL, contact channels |
 | `EM.I18N` | UI strings, `ar` and `en` (111 keys each, kept in parity) |
 | `EM.COPY` | page copy by group: `home`, `about`, `consulting`, `execution`, `sectors`, `cases`, `insights`, `contact` |
 | `EM.PAGES` | per-page SEO title and description |
@@ -79,9 +89,17 @@ insights: `growth-guide`, `sales-article`, `expansion-brief`, `gcc-market-entry-
 | `EM.CASE_LINKS` / `EM.RELATED_PATHS` | cross-linking between capabilities, sectors, cases and insights |
 | `EM.METHOD` / `EM.PILLARS` / `EM.ABOUT` / `EM.ENGAGE` / `EM.CHALLENGES` | home and about building blocks |
 
-To add a case: append to `EM.CASES`, then add its id to `public/sitemap.xml`
-(or just build — the prerender step regenerates `dist/sitemap.xml` and warns if the
-committed copy drifted).
+The approved sitemap is committed at `public/sitemap.xml` and regenerated only in
+`dist/`; this release preserves its URL inventory and existing `lastmod` coverage
+by explicit owner instruction. That freeze is specific to this release, not a
+recommendation to leave dates stale indefinitely; future approved content releases
+should maintain `lastmod` accurately.
+
+Public copy and structured data use the configured `Elite Maison Marketing` name.
+The existing logo lockup artwork is intentionally preserved. Organization JSON-LD
+uses the stable `https://www.elitemaisonmarketing.com/#org` identifier and
+Organization/Service entities; `docs/SEARCH_CONSOLE_HANDOVER.md` records the
+verified scope and optional profile configuration.
 
 ## Language and direction
 
@@ -100,7 +118,7 @@ npm run build
   → vite build --ssr src/entry-server.tsx (server render bundle)
   → scripts/prerender.mjs (head: title, meta, JSON-LD, canonical, hreflang)
   → scripts/prerender-static.mjs (React static body via renderToString)
-  → scripts/verify-static.mjs (38/38 verification without browser)
+  → scripts/verify-static.mjs (84/84 verification without browser)
 ```
 
 No Chromium. No Playwright. No browser binaries.
@@ -110,7 +128,7 @@ No Chromium. No Playwright. No browser binaries.
 ```
 npm start
   → server.mjs (Node.js static server)
-  → serves 38 canonical HTML pages + assets
+  → serves 84 canonical HTML pages + assets
   → client hydrates with hydrateRoot on canonical pages
 ```
 
@@ -147,6 +165,8 @@ or SPA fallback. FormSubmit remains a browser-to-provider flow.
 
 See [HOSTING_REDIRECTS.md](HOSTING_REDIRECTS.md) for the Node route contract and
 [PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md) for the live release workflow.
+See [docs/INDEXNOW_HANDOVER.md](docs/INDEXNOW_HANDOVER.md) for the explicit,
+post-deployment IndexNow activation and release-manifest workflow.
 Production builds load `.env.production` with `EM_RELEASE_APPROVED=1`, so
 `dist/robots.txt` is generated in open-crawler mode (`Allow: /`, sitemap directive).
 `npm run prerender` without that env file still emits closed robots for ad-hoc runs.
@@ -172,6 +192,8 @@ npm run check:release   # uses .env.production (EM_RELEASE_APPROVED=1) — expec
 ```
 
 The exit codes remain: `0` = PASS, `1` = script/config failure, `2` = approval absent / governance OPEN.
+Approved publication currently renders 84 localized routes; restricted modes render
+74 and filter unpublished case content before bundling.
 
 ## Design system
 

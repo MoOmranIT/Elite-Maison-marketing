@@ -10,6 +10,7 @@ import { InsightArticleBody } from "@/components/insights/InsightArticleBody";
 import { InsightReadingRail, InsightReadingRailMobile } from "@/components/insights/InsightReadingRail";
 import { buildInsightNavItems } from "@/lib/insight-section-id";
 import { LatinRuns } from "@/lib/latin-runs";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 export type InsightArticleSectionEn = {
   heading: string;
@@ -80,7 +81,7 @@ export function InsightArticleEnView({
             <div className="insight-article-en__title-block">
               <h1>{text(article.h1)}</h1>
               {article.deck ? <p className="insight-article-en__deck">{text(article.deck)}</p> : null}
-              <p className="insight-attribution">{lang === "ar" ? text("بقلم Elite Maison") : "By Elite Maison"}</p>
+              <p className="insight-attribution">{lang === "ar" ? text(`بقلم ${PUBLIC_BRAND_NAME}`) : `By ${PUBLIC_BRAND_NAME}`}</p>
             </div>
             {article.quickAnswer ? (
               <aside className="insight-article-en__quick-answer" aria-labelledby={quickAnswerId}>

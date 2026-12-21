@@ -1,8 +1,9 @@
 import { useState, type FocusEvent } from "react";
 import { useI18n } from "@/context/language";
 import { LatinRuns } from "@/lib/latin-runs";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
-const BRAND_IN_TITLE = "Elite Maison";
+const BRAND_IN_TITLE = PUBLIC_BRAND_NAME;
 
 export function ExecutionDeliveryFlip() {
   const { copy, lang } = useI18n();

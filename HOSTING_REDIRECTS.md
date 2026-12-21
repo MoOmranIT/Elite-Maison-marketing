@@ -29,10 +29,11 @@ The language variant for legacy aliases uses English as the documented default b
 
 ## Root behavior
 
-`/` returns HTTP 200 and serves `dist/index.html`, whose prerendered canonical is
-`https://www.elitemaisonmarketing.com/en`. The existing React root behavior may
-then select the saved/query language and navigate to `/ar` or `/en`; the root is
-not an additional sitemap route and is not redirected by the Node server.
+`/` returns one permanent server-side HTTP 301 to
+`https://www.elitemaisonmarketing.com/en`. Query parameters are preserved, and
+the default is always English rather than dependent on cookies or language
+preferences. `/ar` and `/en` remain independently accessible canonical pages;
+the root is not part of the sitemap.
 
 ## Production host normalization
 
@@ -65,11 +66,13 @@ simulation remains covered by the local mode.
 3. Authorize access and choose repository `MoOmranIT/Elite-Maison-marketing`.
 4. Choose branch `main` and use **Import & Deploy**.
 5. GoDaddy installs dependencies, runs `npm run build`, then runs `npm start`.
-6. Inspect build logs for `38/38 canonical pages rendered successfully`.
+6. Inspect build logs for `84/84 canonical pages rendered successfully`.
 7. Open the private Preview for manual browser QA.
-8. Inspect runtime logs, activate/test FormSubmit, and attach the production domain
-   only after successful Preview/live checks.
-9. Keep indexing closed (`Disallow: /`) until the separate release decision.
+8. Inspect runtime logs and attach the production domain only after successful
+   Preview/live checks. Do not send live contact-form or analytics traffic without
+   separate authorization.
+9. Preserve the approved production crawl policy and verify `/robots.txt`; do not
+   blanket-disallow production. Keep Preview private and non-indexable.
 
 Private authenticated Preview requires manual browser QA, build-log review, and
 runtime-log review. Publicly reachable preview/production origin can run

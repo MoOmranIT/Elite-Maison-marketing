@@ -1,4 +1,5 @@
 import { EM } from "@/data/em.js";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 export type InquiryPayload = {
   name: string;
@@ -88,7 +89,7 @@ export async function submitInquiry(
       message: checked.value.message,
       company: checked.value.company || undefined,
       phone: checked.value.phone || undefined,
-      _subject: "Elite Maison website — Initial inquiry",
+      _subject: `${PUBLIC_BRAND_NAME} website — Initial inquiry`,
       _template: "table",
       _captcha: "true",
       _honey: payload.website || ""

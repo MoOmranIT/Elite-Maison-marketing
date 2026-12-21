@@ -505,9 +505,9 @@ export function ClosingSection() {
 type HomeFaqItem = { id: string; question: Loc; answer: Loc };
 
 export function HomeFaq() {
-  const { loc } = useI18n();
+  const { loc, lang } = useI18n();
   const items = ((EM as { HOME_FAQ?: HomeFaqItem[] }).HOME_FAQ ?? []).filter(
-    (item) => loc(item.question) && loc(item.answer)
+    (item) => item.question[lang] && item.answer[lang]
   );
   if (!items.length) return null;
 

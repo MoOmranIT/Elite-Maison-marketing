@@ -1,19 +1,19 @@
 /** Approved English editorial copy for /en/contact only. */
 export const CONTACT_EN = {
   seo: {
-    title: "Contact Elite Maison | Growth and Marketing Consultancy in the GCC",
+    title: "Contact Elite Maison Marketing | Growth and Marketing Consultancy in the GCC",
     description:
-      "Contact Elite Maison, a growth and marketing consultancy serving the GCC. Send an inquiry by phone or email and tell us your biggest growth question."
+      "Contact Elite Maison Marketing, a growth and marketing consultancy serving the GCC. Send an inquiry by phone or email and tell us your biggest growth question."
   },
   hero: {
     eyebrow: "Start with a conversation",
-    title: "Contact Elite Maison about your growth question",
+    title: "Contact Elite Maison Marketing about your growth question",
     intro:
-      "Elite Maison is a growth and marketing consultancy serving businesses across the GCC, and the quickest way to start is a conversation about your biggest growth question. Call us, email us or send the form below, and a member of our team will follow up directly."
+      "Elite Maison Marketing is a growth and marketing consultancy serving businesses across the GCC, and the quickest way to start is a conversation about your biggest growth question. Call us, email us or send the form below, and a member of our team will follow up directly."
   },
   direct: {
-    title: "How can I contact Elite Maison?",
-    text: "You can contact Elite Maison by phone, by email or through the form on this page."
+    title: "How can I contact Elite Maison Marketing?",
+    text: "You can contact Elite Maison Marketing by phone, by email or through the form on this page."
   },
   process: {
     title: "What happens when I get in touch?",
@@ -43,12 +43,12 @@ export const CONTACT_EN = {
   diagnostic: {
     title: "What is a growth diagnostic?",
     text1:
-      "A growth diagnostic is where Elite Maison starts: we find the real bottleneck behind slow growth before adding any marketing activity. It follows our four-step process: Diagnose, Prioritize, Execute, and Measure & Improve.",
+      "A growth diagnostic is where Elite Maison Marketing starts: we find the real bottleneck behind slow growth before adding any marketing activity. It follows our four-step process: Diagnose, Prioritize, Execute, and Measure & Improve.",
     text2:
       "The outcome is a prioritized view of what deserves action now and what can wait, tied to revenue."
   },
   audience: {
-    title: "Who should contact Elite Maison?",
+    title: "Who should contact Elite Maison Marketing?",
     text:
       "Businesses across the GCC that want to understand what is holding growth back should contact us, particularly in the six industries we work in:",
     industries: [
@@ -89,9 +89,9 @@ export const CONTACT_EN = {
     items: [
       {
         id: "based",
-        question: "Where is Elite Maison based?",
+        question: "Where is Elite Maison Marketing based?",
         answer:
-          "Elite Maison is a growth and marketing consultancy serving businesses across the GCC, based in Dubai, UAE"
+          "Elite Maison Marketing is a growth and marketing consultancy serving businesses across the GCC, based in Dubai, UAE"
       },
       {
         id: "gcc-only",
