@@ -27,6 +27,7 @@ import { Icon } from "@/components/Icon";
 import { RelatedPath } from "@/components/folio/RelatedPath";
 import { LatinRuns } from "@/lib/latin-runs";
 import { casesArePublic } from "@/lib/em";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 
 
@@ -162,7 +163,7 @@ export function ConsultingCasesLightbox({ items, activeId, onSelect, serviceIds,
   const [deliveryFlipped, setDeliveryFlipped] = useState(false);
 
   const deliveryTitleFull = copy("consulting", "deliveryTitle");
-  const deliveryBrandInTitle = "Elite Maison";
+  const deliveryBrandInTitle = PUBLIC_BRAND_NAME;
   const deliveryBrandIndex = deliveryTitleFull.indexOf(deliveryBrandInTitle);
   const deliveryTitleLead =
     deliveryBrandIndex >= 0 ? deliveryTitleFull.slice(0, deliveryBrandIndex).trim() : deliveryTitleFull;

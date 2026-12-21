@@ -9,6 +9,7 @@ import { SwitchMode } from "@/components/ui/switch-mode";
 import { parsePath } from "@/lib/i18n-path";
 import { LatinRuns } from "@/lib/latin-runs";
 import { AnalyticsConsent } from "@/components/layout/AnalyticsConsent";
+import { getOfficialProfiles, PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 type NavItem = { id: string; href: string; ar: string; en: string };
 
@@ -85,11 +86,11 @@ export function Header() {
     <>
       <header className="topbar">
         <div className="shell nav">
-          <Link className="brand" to={hrefTo("/", lang)} aria-label="Elite Maison">
+          <Link className="brand" to={hrefTo("/", lang)} aria-label={PUBLIC_BRAND_NAME}>
             <span className="brand__well">
               <img src="/assets/images/logo-mark.png" alt="" />
             </span>
-            <span className="brand__name">Elite Maison</span>
+            <span className="brand__name">{PUBLIC_BRAND_NAME}</span>
           </Link>
           <nav className="nav__primary" aria-label={t("navLabel")}>
             {primary.map((item) => (
@@ -162,11 +163,11 @@ export function Header() {
         }}
       >
         <div className="drawer__bar">
-          <Link className="brand" to={hrefTo("/", lang)} aria-label="Elite Maison" onClick={closeDrawer}>
+          <Link className="brand" to={hrefTo("/", lang)} aria-label={PUBLIC_BRAND_NAME} onClick={closeDrawer}>
             <span className="brand__well">
               <img src="/assets/images/logo-mark.png" alt="" />
             </span>
-            <span className="brand__name">Elite Maison</span>
+            <span className="brand__name">{PUBLIC_BRAND_NAME}</span>
           </Link>
           <button
             ref={closeRef}
@@ -215,13 +216,14 @@ export function Footer() {
   const { t, loc, lang } = useI18n();
   const c = EM.CONFIG.contact;
   const items = EM.NAV as NavItem[];
+  const profiles = getOfficialProfiles();
   return (
     <footer className="footer">
       <div className="shell">
         <div className="footer__grid">
           <div>
             <div className="footer__lockup">
-              <img className="footer__mark" src="/assets/images/logo-lockup.png" alt="Elite Maison Marketing Consultancies" />
+              <img className="footer__mark" src="/assets/images/logo-lockup.png" alt={PUBLIC_BRAND_NAME} />
             </div>
             <Dots />
             <p>{lang === "ar" ? <LatinRuns text={t("footerText")} /> : t("footerText")}</p>
@@ -234,6 +236,18 @@ export function Footer() {
             ))}
             <DoorLink to="/contact" iconName="contact" variant="footer">{t("bookShort")}</DoorLink>
           </nav>
+          {profiles.length ? (
+            <nav className="footer-social" aria-label={lang === "ar" ? "الملفات الرسمية" : "Official profiles"}>
+              {profiles.map(({ platform, url }) => (
+                <a key={platform} href={url} target="_blank" rel="noopener noreferrer">
+                  <Icon name={platform === "linkedin" ? "linkedin" : "location"} />
+                  <span>{platform === "linkedin"
+                    ? (lang === "ar" ? "صفحة الشركة على LinkedIn" : "LinkedIn company profile")
+                    : (lang === "ar" ? "ملف النشاط التجاري على Google" : "Google Business Profile")}</span>
+                </a>
+              ))}
+            </nav>
+          ) : null}
         </div>
         <div className="footer-meta">
           <span>{lang === "ar" ? <LatinRuns text={t("footerLegal")} /> : t("footerLegal")}</span>

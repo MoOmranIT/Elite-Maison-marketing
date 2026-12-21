@@ -14,6 +14,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },
+  { name: "tablet", width: 768, height: 1024 },
   { name: "mobile", width: 390, height: 844 }
 ];
 
@@ -69,6 +70,8 @@ if (!(await reachable())) {
 const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
 const context = await browser.newContext();
 let captured = 0;
+const browserErrors = [];
+const visualFailures = [];
 
 try {
   for (const lang of ["en", "ar"]) {
@@ -77,9 +80,61 @@ try {
         const page = await context.newPage();
         await page.setViewportSize({ width: vp.width, height: vp.height });
         const url = `${BASE}/${lang}${route.path}`;
+        page.on("pageerror", (error) => browserErrors.push(`${url} pageerror: ${error.message}`));
+        page.on("console", (message) => {
+          if (message.type() === "error" && !message.text().includes("ERR_FAILED")) {
+            browserErrors.push(`${url} console: ${message.text()}`);
+          }
+        });
+        page.on("requestfailed", (request) => {
+          browserErrors.push(`${url} request failed: ${request.url()} (${request.failure()?.errorText || "unknown"})`);
+        });
         await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+        await page.evaluate(() => document.fonts.ready);
+        const scrollStep = Math.max(240, Math.floor(vp.height * 0.75));
+        const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let top = 0; top < pageHeight; top += scrollStep) {
+          await page.evaluate((position) => {
+            document.documentElement.scrollTop = position;
+            document.body.scrollTop = position;
+          }, top);
+          await page.waitForTimeout(120);
+        }
+        await page.evaluate(() => {
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        });
+        await page.waitForTimeout(300);
         const file = join(OUT, `${lang}-${route.slug}-${vp.name}.png`);
         await page.screenshot({ path: file, fullPage: true });
+        if (route.slug === "home") {
+          await page.screenshot({
+            path: join(OUT, `${lang}-home-${vp.name}-viewport.png`),
+            fullPage: false
+          });
+        }
+        if (route.slug === "consulting-hub") {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForTimeout(300);
+          const footerLayout = await page.evaluate(() => {
+            const dock = document.querySelector(".contact-dock")?.getBoundingClientRect();
+            const phone = document.querySelector(".footer-meta__link:last-child")?.getBoundingClientRect();
+            if (!dock || !phone) return { error: "dock or footer phone link missing" };
+            const overlap = dock.left < phone.right && dock.right > phone.left &&
+              dock.top < phone.bottom && dock.bottom > phone.top;
+            return {
+              overlap,
+              horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+            };
+          });
+          if (footerLayout.error || footerLayout.overlap || footerLayout.horizontalOverflow) {
+            visualFailures.push(`${lang}-${vp.name} footer: ${JSON.stringify(footerLayout)}`);
+          }
+          await page.screenshot({
+            path: join(OUT, `${lang}-footer-dock-${vp.name}.png`),
+            fullPage: false
+          });
+        }
         captured += 1;
         await page.close();
       }
@@ -90,4 +145,11 @@ try {
   server.kill();
 }
 
-console.log(`[qa:visual] PASS — ${captured} screenshots in ${OUT}`);
+if (browserErrors.length || visualFailures.length) {
+  console.error(`[qa:visual] FAIL — ${browserErrors.length} browser errors / failed requests; ${visualFailures.length} layout failures`);
+  for (const error of browserErrors) console.error(error);
+  for (const failure of visualFailures) console.error(failure);
+  process.exitCode = 1;
+} else {
+  console.log(`[qa:visual] PASS — ${captured} screenshots in ${OUT}; no browser errors, failed requests, or footer dock overlaps`);
+}

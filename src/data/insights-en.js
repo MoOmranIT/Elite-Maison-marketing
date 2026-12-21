@@ -54,7 +54,7 @@ export const INSIGHTS_EN = {
       }
     ],
     seo: {
-      title: "Growth Roadmap: When It Becomes a Real Decision Tool | Elite Maison",
+      title: "Growth Roadmap: When It Becomes a Real Decision Tool | Elite Maison Marketing",
       description: "A useful growth roadmap decides what to do now, what can wait and how to track progress. Three questions to test yours."
     }
   },
@@ -102,7 +102,7 @@ export const INSIGHTS_EN = {
       }
     ],
     seo: {
-      title: "Why Interested Customers Don't Become Revenue | Elite Maison",
+      title: "Why Interested Customers Don't Become Revenue | Elite Maison Marketing",
       description: "Weak revenue does not always mean you need more leads. Learn where demand disappears between first interest and purchase."
     }
   },
@@ -144,7 +144,7 @@ export const INSIGHTS_EN = {
     ],
     faq: [],
     seo: {
-      title: "Market Entry Readiness Checklist: Four Things to Test | Elite Maison",
+      title: "Market Entry Readiness Checklist: Four Things to Test | Elite Maison Marketing",
       description: "Before entering a new market, test your offer, channel, operating capacity and economics. Delay can be the right decision."
     }
   },
@@ -189,7 +189,7 @@ export const INSIGHTS_EN = {
       }
     ],
     seo: {
-      title: "Where to Use AI in Your Business: Start with the Workflow | Elite Maison",
+      title: "Where to Use AI in Your Business: Start with the Workflow | Elite Maison Marketing",
       description: "The useful question is not where to use AI, but which repetitive task or follow-up point deserves to be faster or clearer."
     }
   },
@@ -246,7 +246,7 @@ export const INSIGHTS_EN = {
       }
     ],
     seo: {
-      title: "5 Signs of Friction in Your Customer Journey | Elite Maison",
+      title: "5 Signs of Friction in Your Customer Journey | Elite Maison Marketing",
       description: "Friction often appears as hesitation, repeated questions, waiting between steps or customers disappearing. Five signs to check."
     }
   },
@@ -330,7 +330,7 @@ export const INSIGHTS_EN = {
       }
     ],
     seo: {
-      title: "GCC Market Entry Readiness: Four Questions Before You Commit | Elite Maison",
+      title: "GCC Market Entry Readiness: Four Questions Before You Commit | Elite Maison Marketing",
       description: "Before entering GCC markets, test the offer, demand, channel, and trust logic to see whether the expansion decision is commercially ready."
     }
   }

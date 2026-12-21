@@ -47,11 +47,16 @@ export function HomePage() {
               {copy("home", "heroPositioning")}
             </p>
             <Dots />
-            <h1 className="hero__title" data-hero="title">
-              <span className="hero__ink hero__ink--primary">{copy("home", "title")}</span>
-              <span className="hero__ink hero__ink--secondary">{copy("home", "accent")}</span>
-              <span className="hero__ink hero__ink--outcome">{copy("home", "outcome")}</span>
+            <h1 className="hero__title hero__title--commercial" data-hero="title">
+              {copy("home", "commercialTitle")}
             </h1>
+            <p className="hero__title hero__tagline">
+              <span className="hero__ink hero__ink--primary">{copy("home", "title")}</span>
+              {" "}
+              <span className="hero__ink hero__ink--secondary">{copy("home", "accent")}</span>
+              {" "}
+              <span className="hero__ink hero__ink--outcome">{copy("home", "outcome")}</span>
+            </p>
             <span className="hero__rule" aria-hidden="true" />
             <p className="lead" data-hero="lead">{lang === "ar" ? <LatinRuns text={copy("home", "lead")} /> : copy("home", "lead")}</p>
             {copy("home", "heroStatement") ? (

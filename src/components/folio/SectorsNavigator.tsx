@@ -15,6 +15,7 @@ import { useCompact } from "@/hooks/useHashSelect";
 import { LatinRuns } from "@/lib/latin-runs";
 import { toRoute } from "@/lib/routes";
 import { casesArePublic } from "@/lib/em";
+import { PUBLIC_BRAND_NAME } from "@/lib/brand";
 
 const SECTOR_IDS = (EM.SECTORS as { id: string }[]).map((item) => item.id);
 
@@ -365,7 +366,7 @@ export function SectorsNavigator() {
             <img className="sectors-navigator__medallion-mark" src={LOGO_MARK} width={72} height={72} alt="" />
           </div>
 
-          <p className="sectors-navigator__brand-wordmark">Elite Maison</p>
+          <p className="sectors-navigator__brand-wordmark">{PUBLIC_BRAND_NAME}</p>
           <p className="sectors-navigator__brand-hint">{copy("sectors", "idleHint")}</p>
         </div>
 

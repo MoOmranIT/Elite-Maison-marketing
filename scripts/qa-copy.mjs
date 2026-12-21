@@ -22,6 +22,7 @@ const EXTRA_SOURCES = [join(ROOT, "index.html")];
 const AS_JSON = process.argv.includes("--json");
 const SELF_CHECK = process.argv.includes("--self-check");
 const { EM } = await import("../src/data/em.js");
+const { normalizePublicBrand } = await import("../src/lib/brand.ts");
 
 function collapse(text) {
   return String(text).replace(/\s+/g, " ").trim();
@@ -173,6 +174,8 @@ const retiredCopy = new Set([
   "احجزوا وقتًا للاستشارة إذا كان السؤال يحتاج إلى نقاش، أو أرسلوا استفسارًا إذا كنتم تريدون اختبار ملاءمة الحوار أولًا. لا تحتاجون إلى اختيار خدمة قبل أن نفهم السياق.",
   "Book time for a consultation if the question needs a conversation, or send an inquiry if you want to test whether the dialogue makes sense first. You do not need to choose a service before we understand the context.",
   // Superseded by the current homepage and About editorial revisions.
+  "Elite Maison مكتب استشاري للنمو والتسويق في أسواق الخليج. نعمل على الأسئلة التي تضمن اجوبتها مزيدًا من الكفاءة والجودة: ماذا يعيق النمو؟ أين يتوقف قرار الطلب؟ وما الذي يستحق الأولوية؟",
+  "Elite Maison is a growth and marketing consultancy serving GCC markets. We work on the questions whose answers lead to greater efficiency and quality: What is holding growth back? Where does the buying decision stall? And what deserves priority?",
   "استشارات استراتيجية للنمو والتسويق",
   "Strategic Growth & Marketing Consultancy",
   "Achieved growth",
@@ -236,12 +239,13 @@ const expected = [];
 const retired = [];
 const seen = new Set();
 for (const item of extractFromDeck(markdown)) {
-  const needle = collapse(item.text);
+  const rawNeedle = collapse(item.text);
+  const needle = collapse(normalizePublicBrand(rawNeedle));
   const key = `${item.lang}\u0000${needle}`;
   if (seen.has(key)) continue;
   seen.add(key);
-  if (retiredCopy.has(needle)) {
-    retired.push({ ...item, text: needle });
+  if (retiredCopy.has(rawNeedle) || retiredCopy.has(needle)) {
+    retired.push({ ...item, text: rawNeedle });
     continue;
   }
   expected.push({ ...item, text: needle });

@@ -1,4 +1,4 @@
-/* Elite Maison — bilingual content. Source-backed only. Do not invent clients, metrics, or contact details. */
+/* Elite Maison Marketing — bilingual content. Source-backed only. Do not invent clients, metrics, or contact details. */
 import { CONSULTING_EN_DETAIL } from "./consulting-en-detail.js";
 import { CONSULTING_AR_DETAIL } from "./consulting-ar-detail.js";
 import { EXECUTION_EN_GALLERY } from "./execution-en-gallery.js";
@@ -40,6 +40,11 @@ EM.CONFIG = {
   publicationApproved: true,
   anonymizeCases: false,
   storageKey: "em-lang",
+  brandName: "Elite Maison Marketing",
+  socialProfiles: {
+    linkedin: "",
+    googleBusinessProfile: ""
+  },
   siteUrl: "https://www.elitemaisonmarketing.com",
   contact: {
     email: "ceo@elitemaisonmarketing.com",
@@ -298,45 +303,45 @@ EM.I18N = {
 
 EM.PAGES = {
   home: {
-    title: { ar: "النمو لا يحتاج دائمًا إلى مزيد من التسويق | استشارات نمو وتسويق | Elite Maison", en: "Elite Maison | Growth & Marketing Consultancy in GCC Markets" },
-    description: { ar: "استشارات نمو وتسويق في أسواق الخليج تربط التشخيص والاستراتيجية بالمبيعات والتنفيذ والقياس لتحويل القرارات إلى تقدم قابل للمتابعة.", en: "Growth and marketing consultancy in GCC markets connecting diagnosis, strategy, sales, execution and measurement to turn decisions into trackable progress." }
+    title: { ar: "استشارات النمو والتسويق في دبي والإمارات | Elite Maison Marketing", en: "Growth & Marketing Consultancy in Dubai, UAE | Elite Maison Marketing" },
+    description: { ar: "استشارات نمو وتسويق في دبي والإمارات تربط التشخيص والاستراتيجية بالمبيعات والتنفيذ والقياس لتحويل القرارات إلى تقدم قابل للمتابعة.", en: "Growth and marketing consultancy in Dubai, UAE, connecting diagnosis, strategy, sales, execution and measurement to turn decisions into trackable progress." }
   },
   about: {
-    title: { ar: "التسويق لا يعمل في فراغ. والمشكلة لا تفعل كذلك | عن Elite Maison", en: "About Elite Maison | Growth & Marketing Consultancy in the GCC" },
-    description: { ar: "تعرفوا إلى Elite Maison ومنهجها في ربط التسويق بالنمو والمبيعات والتشغيل وتجربة العميل بخبرة عملية في أسواق الخليج.", en: "Meet Elite Maison and its approach to connecting marketing with growth, sales, operations and customer experience across GCC markets." }
+    title: { ar: "التسويق لا يعمل في فراغ. والمشكلة لا تفعل كذلك | عن Elite Maison Marketing", en: "About Elite Maison Marketing | Growth & Marketing Consultancy in the GCC" },
+    description: { ar: "تعرفوا إلى Elite Maison Marketing ومنهجها في ربط التسويق بالنمو والمبيعات والتشغيل وتجربة العميل بخبرة عملية في أسواق الخليج.", en: "Meet Elite Maison Marketing and its approach to connecting marketing with growth, sales, operations and customer experience across GCC markets." }
   },
   consulting: {
-    title: { ar: "قبل أن تتحركوا أسرع، احسموا أين يستحق العمل أن يتحرك | استشارات نمو وتسويق | Elite Maison", en: "Growth & Marketing Consulting | Clearer Decisions Before More Activity | Elite Maison" },
+    title: { ar: "قبل أن تتحركوا أسرع، احسموا أين يستحق العمل أن يتحرك | استشارات نمو وتسويق | Elite Maison Marketing", en: "Growth & Marketing Consulting | Clearer Decisions Before More Activity | Elite Maison Marketing" },
     description: { ar: "استشارات في النمو والمبيعات والتوسع والمنتج وتجربة العميل تساعد الشركات على تشخيص العوائق وترتيب الأولويات وبناء مسار عمل واضح.", en: "Consulting across growth, sales, market expansion, product and customer experience to diagnose constraints, set priorities and build a usable path forward." }
   },
   execution: {
-    title: { ar: "الاستراتيجية لا تصبح حقيقية في العرض. تصبح حقيقية في يوم العمل | تنفيذ تسويقي | Elite Maison", en: "Marketing Execution | From Strategy to Measurable Operations | Elite Maison" },
+    title: { ar: "الاستراتيجية لا تصبح حقيقية في العرض. تصبح حقيقية في يوم العمل | تنفيذ تسويقي | Elite Maison Marketing", en: "Marketing Execution | From Strategy to Measurable Operations | Elite Maison Marketing" },
     description: { ar: "تنفيذ يربط التسويق بالأداء والحملات والأنظمة والأتمتة والهوية، مع متابعة وقياس وتحسين مستمر يخدم نتيجة تجارية واضحة.", en: "Execution across performance marketing, campaigns, systems, automation and brand, with measurement and improvement tied to a clear commercial outcome." }
   },
   sectors: {
-    title: { ar: "استشارات التسويق والنمو حسب القطاع في دول الخليج | Elite Maison", en: "Sector Experience | Different Context, Different Decision | Elite Maison" },
-    description: { ar: "تقدم Elite Maison استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.", en: "Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and education, with each sector read through its commercial context." }
+    title: { ar: "استشارات التسويق والنمو حسب القطاع في دول الخليج | Elite Maison Marketing", en: "Sector Experience | Different Context, Different Decision | Elite Maison Marketing" },
+    description: { ar: "تقدم Elite Maison Marketing استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.", en: "Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and education, with each sector read through its commercial context." }
   },
   cases: {
-    title: { ar: "دراسات حالة في التسويق والنمو من الخليج | Elite Maison", en: "Proof & Case Studies | Selected Growth and Marketing Work | Elite Maison" },
-    description: { ar: "دراسات حالة من Elite Maison: نمو بنظام الامتياز التجاري، دخول أسواق في خمس دول، نمو مبيعات علامة استهلاكية، حجوزات رعاية صحية، وجائزة في الذكاء الاصطناعي.", en: "Selected cases showing the challenge, decision, execution and evidence supported by approved information — not a gallery of logos." }
+    title: { ar: "دراسات حالة في التسويق والنمو من الخليج | Elite Maison Marketing", en: "Proof & Case Studies | Selected Growth and Marketing Work | Elite Maison Marketing" },
+    description: { ar: "دراسات حالة من Elite Maison Marketing: نمو بنظام الامتياز التجاري، دخول أسواق في خمس دول، نمو مبيعات علامة استهلاكية، حجوزات رعاية صحية، وجائزة في الذكاء الاصطناعي.", en: "Selected cases showing the challenge, decision, execution and evidence supported by approved information — not a gallery of logos." }
   },
   case: {
-    title: { ar: "قصة من العمل | Elite Maison", en: "A working case | Elite Maison" },
+    title: { ar: "قصة من العمل | Elite Maison Marketing", en: "A working case | Elite Maison Marketing" },
     description: { ar: "تحدٍ، اتجاه استراتيجي، تنفيذ، نتيجة، ودليل من المصادر المعتمدة.", en: "Challenge, strategic direction, execution, result and proof from approved sources." }
   },
   insights: {
-    title: { ar: "رؤى في النمو والتسويق لشركات الخليج | Elite Maison", en: "Growth & Marketing Insights | Thinking for Better Decisions | Elite Maison" },
-    description: { ar: "مقالات من Elite Maison عن خرائط النمو، تسرّب الطلب قبل أن يصبح إيراداً، جاهزية دخول الأسواق، الأتمتة، وتجربة العميل.", en: "Practical thinking on growth, revenue, expansion, AI and customer experience, written for decision-makers rather than content volume." }
+    title: { ar: "رؤى في النمو والتسويق لشركات الخليج | Elite Maison Marketing", en: "Growth & Marketing Insights | Thinking for Better Decisions | Elite Maison Marketing" },
+    description: { ar: "مقالات من Elite Maison Marketing عن خرائط النمو، تسرّب الطلب قبل أن يصبح إيراداً، جاهزية دخول الأسواق، الأتمتة، وتجربة العميل.", en: "Practical thinking on growth, revenue, expansion, AI and customer experience, written for decision-makers rather than content volume." }
   },
   insight: {
-    title: { ar: "خلاصة قرار | Elite Maison", en: "A decision brief | Elite Maison" },
-    description: { ar: "إجابة مباشرة من مكتبة Elite Maison لصانع القرار.", en: "A direct answer from the Elite Maison library for a decision-maker." }
+    title: { ar: "خلاصة قرار | Elite Maison Marketing", en: "A decision brief | Elite Maison Marketing" },
+    description: { ar: "إجابة مباشرة من مكتبة Elite Maison Marketing لصانع القرار.", en: "A direct answer from the Elite Maison Marketing library for a decision-maker." }
   },
   contact: {
-    title: { ar: "تواصلوا مع Elite Maison | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
+    title: { ar: "تواصلوا مع Elite Maison Marketing | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
     description: {
-      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
+      ar: "تواصلوا مع Elite Maison Marketing، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
       en: CONTACT_EN.seo.description
     }
   }
@@ -437,8 +442,8 @@ EM.CASES = [
     proof: { ar: "حجوزات متواصلة لمدة 12 يومًا.", en: "12 consecutive days of bookings." },
     seo: {
       en: {
-        title: "Attractive Smile Medical Center Case Study: Steadier Bookings | Elite Maison",
-        description: "How Elite Maison supported a medical centre's expansion with more stable demand and 12 consecutive days of bookings."
+        title: "Attractive Smile Medical Center Case Study: Steadier Bookings | Elite Maison Marketing",
+        description: "How Elite Maison Marketing supported a medical centre's expansion with more stable demand and 12 consecutive days of bookings."
       }
     }
   },
@@ -455,8 +460,8 @@ EM.CASES = [
     proof: { ar: "متوسط 65 ألف درهم شهريًا.", en: "AED 65K average monthly." },
     seo: {
       en: {
-        title: "Bloom Case Study: From AED 18K to AED 65K Monthly | Elite Maison",
-        description: "How Elite Maison redesigned the growth model and sales channels for Bloom (Perfect Foodstuff), growing from AED 18K to an AED 65K monthly average."
+        title: "Bloom Case Study: From AED 18K to AED 65K Monthly | Elite Maison Marketing",
+        description: "How Elite Maison Marketing redesigned the growth model and sales channels for Bloom (Perfect Foodstuff), growing from AED 18K to an AED 65K monthly average."
       }
     }
   },
@@ -474,8 +479,8 @@ EM.CASES = [
     proof: { ar: "دخول أسواق في خمس دول.", en: "Market entry across five countries." },
     seo: {
       en: {
-        title: "Bin Ablan Case Study: Market Entry Across Five Countries | Elite Maison",
-        description: "How Elite Maison built a regional expansion strategy for Bin Ablan, opening markets in Canada, Oman, Kuwait, Saudi Arabia and Libya."
+        title: "Bin Ablan Case Study: Market Entry Across Five Countries | Elite Maison Marketing",
+        description: "How Elite Maison Marketing built a regional expansion strategy for Bin Ablan, opening markets in Canada, Oman, Kuwait, Saudi Arabia and Libya."
       }
     }
   },
@@ -493,8 +498,8 @@ result: { ar: "الوصول إلى 11 فرع امتياز تجاري، وبنا�
     /* Case-detail SEO override (EN only). AR keeps the derived title/description. */
     seo: {
       en: {
-        title: "Le Patchouli Café Case Study: 11 Franchise Branches | Elite Maison",
-        description: "How Elite Maison helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches."
+        title: "Le Patchouli Café Case Study: 11 Franchise Branches | Elite Maison Marketing",
+        description: "How Elite Maison Marketing helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches."
       }
     }
   },
@@ -511,8 +516,8 @@ result: { ar: "الوصول إلى 11 فرع امتياز تجاري، وبنا�
     proof: { ar: "جائزة أفضل مشروع داعم للذكاء الاصطناعي.", en: "Award for Best AI-Supporting Project." },
     seo: {
       en: {
-        title: "AI Brains Case Study: Award for Best AI-Supporting Project | Elite Maison",
-        description: "How Elite Maison turned a broad AI concept into a defined, measurable project that won the award for Best AI-Supporting Project."
+        title: "AI Brains Case Study: Award for Best AI-Supporting Project | Elite Maison Marketing",
+        description: "How Elite Maison Marketing turned a broad AI concept into a defined, measurable project that won the award for Best AI-Supporting Project."
       }
     }
   }
@@ -589,9 +594,9 @@ EM.INSIGHTS = [
     relatedCase: "bin-ablan",
     cta: "consulting.html#expansion",
     seo: {
-      title: { ar: "الجاهزية التجارية لدخول أسواق الخليج | Elite Maison", en: "GCC Market Entry Readiness | Elite Maison" },
+      title: { ar: "الجاهزية التجارية لدخول أسواق الخليج | Elite Maison Marketing", en: "GCC Market Entry Readiness | Elite Maison Marketing" },
       description: { ar: "قبل دخول أسواق الخليج، اختبروا منطق العرض والطلب والقناة والثقة لتعرفوا إن كان قرار التوسع جاهزًا تجاريًا، لا تشغيليًا فقط.", en: "Before entering GCC markets, test the offer, demand, channel, and trust logic to see whether the expansion decision is commercially ready." },
-      ogTitle: { ar: "السوق يفتح أبوابه. النجاح لا يفعل. | Elite Maison", en: "The Market Opens. Success Still Has to Be Earned. | Elite Maison" },
+      ogTitle: { ar: "السوق يفتح أبوابه. النجاح لا يفعل. | Elite Maison Marketing", en: "The Market Opens. Success Still Has to Be Earned. | Elite Maison Marketing" },
       ogDescription: { ar: "دخول السوق قرار تجاري قبل أن يكون خطوة تشغيلية. أربعة أسئلة تساعد على اختبار الجاهزية قبل الالتزام.", en: "Market entry is a commercial decision before it becomes an operational move. Four questions help test readiness before commitment." }
     },
     body: [
@@ -651,12 +656,12 @@ EM.INSIGHTS = [
 EM.COPY = {
   home: {},
   about: {
-     eyebrow: { ar: "من نحن", en: "About Elite Maison" },
+     eyebrow: { ar: "من نحن", en: "About Elite Maison Marketing" },
      title: { ar: "التسويق لا يعمل في فراغ. والمشكلة لا تفعل كذلك.", en: "Marketing does not operate in a vacuum. Neither does the problem." },
      lead: { ar: "لأن المشكلة التسويقية نادرًا ما تعيش وحدها. قد تبدأ من العرض، أو المبيعات، أو التشغيل، أو تجربة العميل. لذلك ننظر إلى الصورة كاملة قبل أن نقرر أين نتدخل.", en: "Marketing problems rarely live on their own. The cause may sit in the offer, sales, operations or customer experience. We look at the full picture before deciding where to intervene." },
      whoEyebrow: { ar: "كيف نتموضع", en: "How we work with clients" },
      whoTitle: { ar: "نفكر معكم، ثم نبقى قريبين من العمل.", en: "We think with you, then stay close to the work." },
-     whoText: { ar: "Elite Maison بيت استشاري للنمو والتسويق. نعمل من التشخيص والاستراتيجية إلى الإدارة والإشراف على التنفيذ والقياس، مع ربط كل ذلك بالهدف التجاري الذي بدأ منه المشروع.", en: "Elite Maison is a growth and marketing consultancy. We work from diagnosis and strategy through management, execution oversight and measurement, keeping the original commercial objective in view throughout." },
+     whoText: { ar: "Elite Maison Marketing بيت استشاري للنمو والتسويق. نعمل من التشخيص والاستراتيجية إلى الإدارة والإشراف على التنفيذ والقياس، مع ربط كل ذلك بالهدف التجاري الذي بدأ منه المشروع.", en: "Elite Maison Marketing is a growth and marketing consultancy. We work from diagnosis and strategy through management, execution oversight and measurement, keeping the original commercial objective in view throughout." },
      pillarsTitle: { ar: "Four I's: كيف ننظر إلى العمل", en: "The Four I's: how we look at the work" },
      methodEyebrow: { ar: "منهجية العمل", en: "Our working method" },
      methodTitle: { ar: "عملية بسيطة في شكلها، صارمة في تطبيقها.", en: "Simple in structure. Rigorous in practice." },
@@ -683,7 +688,7 @@ EM.COPY = {
     ctaTitle: { ar: "إذا ذكّركم أحد الأسئلة أعلاه بسؤال لديكم، فابدأوا من السؤال.", en: "If one of the questions above reminded you of your own question, start there." },
     ctaText: { ar: "أرسلوا سؤالكم الأولي عبر نموذج الاستفسار ليتابع الفريق معكم، أو تواصلوا مباشرة عبر واتساب والبريد والهاتف. المهم أن نبدأ من السؤال لا من الحل.", en: "Send your initial question through the inquiry form and the team will follow up, or reach us directly through WhatsApp, email and phone. What matters is starting with the question — not the solution." },
     answerLabel: { ar: "ما هي استشارات النمو؟", en: "What is growth consulting?" },
-    answer: { ar: "الاستشارة في Elite Maison تساعدكم على اختيار المشكلة الصحيحة قبل توسيع النشاط. نفهم التحدي، نرتب الأولويات، ونحوّل القرار إلى خطة تنفيذ يستطيع الفريق استخدامها، مع النظر إلى التسويق والمبيعات والتشغيل وتجربة العميل كأجزاء مترابطة من الصورة نفسها.", en: "Consulting at Elite Maison helps you choose the right problem before activity expands. We understand the challenge, set priorities and turn the decision into an execution plan the team can use, while treating marketing, sales, operations and customer experience as connected parts of the same picture." }
+    answer: { ar: "الاستشارة في Elite Maison Marketing تساعدكم على اختيار المشكلة الصحيحة قبل توسيع النشاط. نفهم التحدي، نرتب الأولويات، ونحوّل القرار إلى خطة تنفيذ يستطيع الفريق استخدامها، مع النظر إلى التسويق والمبيعات والتشغيل وتجربة العميل كأجزاء مترابطة من الصورة نفسها.", en: "Consulting at Elite Maison Marketing helps you choose the right problem before activity expands. We understand the challenge, set priorities and turn the decision into an execution plan the team can use, while treating marketing, sales, operations and customer experience as connected parts of the same picture." }
   },
   execution: {
     eyebrow: { ar: "التنفيذ", en: "Execution" },
@@ -724,8 +729,8 @@ EM.COPY = {
   eyebrow: { ar: "حالة مميزة · الطعام والضيافة", en: "Featured case · Food & Beverage / Hospitality" },
   context: { ar: "الأغذية والمشروبات والضيافة", en: "Food & Beverage / Hospitality" },
   title: { ar: "Le Patchouli Café: من فرع واحد ناجح إلى 11 فرعًا امتيازيًا", en: "Le Patchouli Café: from one successful location to 11 franchise branches" },
-  preview: { ar: "", en: "How Elite Maison helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches." },
-  intro: { ar: "Le Patchouli Café علامة تجارية للطعام والضيافة في قطاع الضيافة. ساعدت Elite Maison على تحويل نجاح الموقع وحده إلى نموذج امتياز قابل للتكرار، لتصل إلى 11 فرعًا بنظام الامتياز.", en: "Le Patchouli Café is a food and beverage brand in the hospitality sector. Elite Maison helped it turn location-level success into a repeatable franchise model, reaching 11 franchise branches." },
+  preview: { ar: "", en: "How Elite Maison Marketing helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches." },
+  intro: { ar: "Le Patchouli Café علامة تجارية للطعام والضيافة في قطاع الضيافة. ساعدت Elite Maison Marketing على تحويل نجاح الموقع وحده إلى نموذج امتياز قابل للتكرار، لتصل إلى 11 فرعًا بنظام الامتياز.", en: "Le Patchouli Café is a food and beverage brand in the hospitality sector. Elite Maison Marketing helped it turn location-level success into a repeatable franchise model, reaching 11 franchise branches." },
   servicesLabel: { ar: "الخدمات", en: "Services" },
   serviceItems: {
     en: [
@@ -871,24 +876,24 @@ for (const [id, overlay] of Object.entries(CASES_AR_STUDY)) {
 
 const caseSeoAr = {
   patchouli: {
-    title: "دراسة حالة Le Patchouli Café: 11 فرعاً بنظام الامتياز | Elite Maison",
-    description: "كيف ساعدت Elite Maison مقهى Le Patchouli Café على تحويل نجاح موقع واحد إلى نموذج امتياز تجاري قابل للتكرار في 11 فرعاً."
+    title: "دراسة حالة Le Patchouli Café: 11 فرعاً بنظام الامتياز | Elite Maison Marketing",
+    description: "كيف ساعدت Elite Maison Marketing مقهى Le Patchouli Café على تحويل نجاح موقع واحد إلى نموذج امتياز تجاري قابل للتكرار في 11 فرعاً."
   },
   "attractive-smile": {
-    title: "دراسة حالة Attractive Smile: حجوزات أكثر استقراراً | Elite Maison",
-    description: "كيف دعمت Elite Maison توسع مركز طبي بطلب أكثر استقراراً و12 يوماً متتالية من الحجوزات المكتملة."
+    title: "دراسة حالة Attractive Smile: حجوزات أكثر استقراراً | Elite Maison Marketing",
+    description: "كيف دعمت Elite Maison Marketing توسع مركز طبي بطلب أكثر استقراراً و12 يوماً متتالية من الحجوزات المكتملة."
   },
   bloom: {
-    title: "دراسة حالة Bloom: من 18 ألف إلى 65 ألف درهم شهرياً | Elite Maison",
-    description: "كيف أعادت Elite Maison تصميم نموذج النمو وقنوات البيع لعلامة Bloom من Perfect Foodstuff، لتنمو من 18 ألف درهم إلى متوسط 65 ألف درهم شهرياً."
+    title: "دراسة حالة Bloom: من 18 ألف إلى 65 ألف درهم شهرياً | Elite Maison Marketing",
+    description: "كيف أعادت Elite Maison Marketing تصميم نموذج النمو وقنوات البيع لعلامة Bloom من Perfect Foodstuff، لتنمو من 18 ألف درهم إلى متوسط 65 ألف درهم شهرياً."
   },
   "bin-ablan": {
-    title: "دراسة حالة Bin Ablan: دخول أسواق في خمس دول | Elite Maison",
-    description: "كيف وضعت Elite Maison استراتيجية توسع إقليمي لـ Bin Ablan، ففتحت أسواقاً في كندا وعُمان والكويت والسعودية وليبيا."
+    title: "دراسة حالة Bin Ablan: دخول أسواق في خمس دول | Elite Maison Marketing",
+    description: "كيف وضعت Elite Maison Marketing استراتيجية توسع إقليمي لـ Bin Ablan، ففتحت أسواقاً في كندا وعُمان والكويت والسعودية وليبيا."
   },
   "ai-brains": {
-    title: "دراسة حالة AI Brains: جائزة أفضل مشروع داعم للذكاء الاصطناعي | Elite Maison",
-    description: "كيف حوّلت Elite Maison فكرة ذكاء اصطناعي واسعة إلى مشروع محدد وقابل للقياس نال جائزة أفضل مشروع داعم للذكاء الاصطناعي."
+    title: "دراسة حالة AI Brains: جائزة أفضل مشروع داعم للذكاء الاصطناعي | Elite Maison Marketing",
+    description: "كيف حوّلت Elite Maison Marketing فكرة ذكاء اصطناعي واسعة إلى مشروع محدد وقابل للقياس نال جائزة أفضل مشروع داعم للذكاء الاصطناعي."
   }
 };
 EM.CASES.forEach((item) => {
@@ -1012,18 +1017,18 @@ EM.HOME_NEEDLES = {
 EM.HOME_FAQ = [
   {
     id: "what",
-    question: { ar: "ما هي Elite Maison؟", en: "" },
-    answer: { ar: "Elite Maison شركة استشارات نمو وتسويق تساعد الشركات في دول الخليج على تطوير أعمالها، من خلال الجمع بين استشارات النمو والتنفيذ التسويقي، ومن ثم تقيس كل منهما بالنتائج.", en: "" }
+    question: { ar: "ما هي Elite Maison Marketing؟", en: "" },
+    answer: { ar: "Elite Maison Marketing شركة استشارات نمو وتسويق تساعد الشركات في دول الخليج على تطوير أعمالها، من خلال الجمع بين استشارات النمو والتنفيذ التسويقي، ومن ثم تقيس كل منهما بالنتائج.", en: "" }
   },
   {
     id: "role",
     question: { ar: "ماذا تفعل شركة استشارات النمو والتسويق؟", en: "" },
-    answer: { ar: "تحدد شركة استشارات النمو والتسويق معوقات نمو العمل، ما الذي يستحق الأولوية، ثم ترشد أو تنفّذ التسويق اللازم للتحرك. وفي Elite Maison يبدأ ذلك بالتشخيص قبل الحملات الإعلانية.", en: "" }
+    answer: { ar: "تحدد شركة استشارات النمو والتسويق معوقات نمو العمل، ما الذي يستحق الأولوية، ثم ترشد أو تنفّذ التسويق اللازم للتحرك. وفي Elite Maison Marketing يبدأ ذلك بالتشخيص قبل الحملات الإعلانية.", en: "" }
   },
   {
     id: "agency",
-    question: { ar: "ما الفرق بين Elite Maison و وكالة التسويق؟", en: "" },
-    answer: { ar: "Elite Maison تشخّص قبل أن تنفّذ. فهي لا تكتفي بإضافة نشاط تسويقي، بل تفصل العَرَض عن السبب، ترتّب الأولويات، ثم تقيس ما تغيّر.", en: "" }
+    question: { ar: "ما الفرق بين Elite Maison Marketing و وكالة التسويق؟", en: "" },
+    answer: { ar: "Elite Maison Marketing تشخّص قبل أن تنفّذ. فهي لا تكتفي بإضافة نشاط تسويقي، بل تفصل العَرَض عن السبب، ترتّب الأولويات، ثم تقيس ما تغيّر.", en: "" }
   },
   {
     id: "sectors",
@@ -1055,8 +1060,8 @@ Object.assign(EM.I18N.ar, {
   footerContact: "ابدأوا حوارًا",
   notFound: "الصفحة التي تبحثون عنها غير موجودة.",
   backHome: "العودة إلى الرئيسية",
-  footerText: "Elite Maison شركة استشارات نمو وتسويق في دول الخليج، تربط الاستراتيجية بالتنفيذ وتقيس كليهما بالإيرادات.",
-  footerLegal: "© 2026 Elite Maison. استشارات النمو والتسويق، الإمارات ودول الخليج."
+  footerText: "Elite Maison Marketing شركة استشارات نمو وتسويق في دول الخليج، تربط الاستراتيجية بالتنفيذ وتقيس كليهما بالإيرادات.",
+  footerLegal: "© 2026 Elite Maison Marketing. استشارات النمو والتسويق، الإمارات ودول الخليج."
 });
 Object.assign(EM.I18N.en, {
   bookCta: "Send a consultation inquiry",
@@ -1074,7 +1079,7 @@ Object.assign(EM.I18N.en, {
   notFound: "The page you are looking for does not exist.",
   backHome: "Back to home",
   footerText: "Growth and marketing consultancy connecting decisions to execution, with sales, operations and customer experience treated as parts of the same picture.",
-  footerLegal: "© 2026 Elite Maison"
+  footerLegal: "© 2026 Elite Maison Marketing"
 });
 
 Object.assign(EM.PAGES, {
@@ -1083,45 +1088,49 @@ Object.assign(EM.PAGES, {
     description: { ar: "استشارات نمو وتسويق مقرها دبي تخدم الشركات في الإمارات وأسواق الخليج، وتربط التشخيص بالاستراتيجية والمبيعات والتنفيذ والقياس.", en: "Dubai-based growth and marketing consultancy for businesses in Dubai, the UAE and GCC, connecting diagnosis, strategy, sales, execution and measurement." }
   },
   about: {
-    title: { ar: "من نحن | Elite Maison، استشارات النمو والتسويق في دول الخليج", en: "About Elite Maison | Growth & Marketing Consultancy in the GCC" },
+    title: { ar: "من نحن | Elite Maison Marketing، استشارات النمو والتسويق في دول الخليج", en: "About Elite Maison Marketing | Growth & Marketing Consultancy in the GCC" },
     description: {
-      ar: "Elite Maison شركة استشارات نمو وتسويق بخبرة تتجاوز 18 سنة في أسواق الخليج. تعرّفوا على طريقة عملنا وأشكال التعاون مع عملائنا.",
-      en: "Elite Maison is a growth and marketing consultancy with 18+ years of experience in GCC markets, connecting strategy with sales, operations and customer experience."
+      ar: "Elite Maison Marketing شركة استشارات نمو وتسويق بخبرة تتجاوز 18 سنة في أسواق الخليج. تعرّفوا على طريقة عملنا وأشكال التعاون مع عملائنا.",
+      en: "Elite Maison Marketing is a growth and marketing consultancy with 18+ years in the GCC, connecting strategy, sales, operations and customer experience."
     }
   },
   consulting: {
-    title: { ar: "استشارات النمو وتطوير الأعمال والتسويق في الخليج | Elite Maison", en: "Business Growth & Marketing Consulting in the GCC | Elite Maison" },
+    title: { ar: "استشارات النمو وتطوير الأعمال والتسويق في الخليج | Elite Maison Marketing", en: "Business Growth & Marketing Consulting in the GCC | Elite Maison Marketing" },
     description: { ar: "ثماني خدمات استشارية تساعد شركات الخليج على تشخيص عوائق النمو، وترتيب الأولويات، وربط القرار بخارطة طريق قابلة للاستخدام.", en: "Eight consulting services help GCC businesses diagnose growth constraints, set priorities and connect decisions to a practical roadmap." }
   },
   execution: {
-    title: { ar: "خدمات التنفيذ التسويقي للشركات في الخليج | Elite Maison", en: "Marketing Execution Services in the GCC | Elite Maison" },
+    title: { ar: "خدمات التنفيذ التسويقي للشركات في الخليج | Elite Maison Marketing", en: "Marketing Execution Services in the GCC | Elite Maison Marketing" },
     description: { ar: "ست خدمات تنفيذية تشمل التسويق القائم على الأداء والحملات والأنظمة والأتمتة والهوية، مع قياس يتصل بالهدف التجاري.", en: "Six execution services span performance marketing, campaigns, systems, automation and branding, measured against the agreed commercial objective." }
   },
   sectors: {
-    title: { ar: "استشارات التسويق والنمو حسب القطاع | Elite Maison", en: "Marketing & Growth Consulting by Industry | Elite Maison" },
-    description: { ar: "تقدم Elite Maison استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.", en: "Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and education, with each sector read through its commercial context." }
+    title: { ar: "استشارات التسويق والنمو حسب القطاع | Elite Maison Marketing", en: "Marketing & Growth Consulting by Industry | Elite Maison Marketing" },
+    description: { ar: "تقدم Elite Maison Marketing استشارات النمو والتسويق في الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات، التجزئة، التجارة الإلكترونية والتعليم في الخليج.", en: "Selected experience across healthcare, FMCG, hospitality, retail, e-commerce and education, with each sector read through its commercial context." }
   },
   cases: {
-    title: { ar: "دراسات حالة في التسويق والنمو من الخليج | Elite Maison", en: "Proof & Case Studies | Selected Growth and Marketing Work | Elite Maison" },
-    description: { ar: "دراسات حالة من Elite Maison: نمو بنظام الامتياز التجاري، دخول أسواق في خمس دول، نمو مبيعات علامة استهلاكية، حجوزات رعاية صحية، وجائزة في الذكاء الاصطناعي.", en: "Selected cases showing the challenge, decision, execution and evidence supported by approved information — not a gallery of logos." }
+    title: { ar: "دراسات حالة في التسويق والنمو من الخليج | Elite Maison Marketing", en: "Proof & Case Studies | Selected Growth and Marketing Work | Elite Maison Marketing" },
+    description: { ar: "دراسات حالة من Elite Maison Marketing: نمو بنظام الامتياز التجاري، دخول أسواق في خمس دول، نمو مبيعات علامة استهلاكية، حجوزات رعاية صحية، وجائزة في الذكاء الاصطناعي.", en: "Selected cases showing the challenge, decision, execution and evidence supported by approved information — not a gallery of logos." }
   },
   insights: {
-    title: { ar: "رؤى في النمو والتسويق لشركات الخليج | Elite Maison", en: "Growth & Marketing Insights | Thinking for Better Decisions | Elite Maison" },
-    description: { ar: "مقالات من Elite Maison عن خرائط النمو، تسرّب الطلب قبل أن يصبح إيراداً، جاهزية دخول الأسواق، الأتمتة، وتجربة العميل.", en: "Practical thinking on growth, revenue, expansion, AI and customer experience, written for decision-makers rather than content volume." }
+    title: { ar: "رؤى في النمو والتسويق لشركات الخليج | Elite Maison Marketing", en: "Growth & Marketing Insights | Thinking for Better Decisions | Elite Maison Marketing" },
+    description: { ar: "مقالات من Elite Maison Marketing عن خرائط النمو، تسرّب الطلب قبل أن يصبح إيراداً، جاهزية دخول الأسواق، الأتمتة، وتجربة العميل.", en: "Practical thinking on growth, revenue, expansion, AI and customer experience, written for decision-makers rather than content volume." }
   },
   contact: {
-    title: { ar: "تواصلوا مع Elite Maison | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
+    title: { ar: "تواصلوا مع Elite Maison Marketing | استشارات النمو والتسويق في الخليج", en: CONTACT_EN.seo.title },
     description: {
-      ar: "تواصلوا مع Elite Maison، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
+      ar: "تواصلوا مع Elite Maison Marketing، شركة استشارات نمو وتسويق للشركات في الخليج. أرسلوا استفساركم عبر الهاتف أو البريد، وشاركونا سؤال النمو الأهم لديكم.",
       en: CONTACT_EN.seo.description
     }
   }
 });
 
 Object.assign(EM.COPY.home, {
+  commercialTitle: {
+    ar: "شركة استشارات نمو وتسويق في دبي والإمارات",
+    en: "Growth & Marketing Consultancy in Dubai, UAE"
+  },
   heroPositioning: {
     ar: "استشارات النمو والتسويق في دول الخليج",
-    en: "Growth & Marketing Consultancy · GCC"
+    en: "Growth & Marketing Consultancy · Dubai, UAE"
   },
   eyebrow: { ar: "Four I's. One Vision.", en: "Four I's. One Vision." },
   title: { ar: "وضوح أكبر.", en: "Greater clarity." },
@@ -1139,9 +1148,9 @@ Object.assign(EM.COPY.home, {
     ar: "نبدأ بالتشخيص. ننفّذ بعده. ونقيس ما يُثبت النتيجة.",
     en: ""
   },
-  lead: { ar: "Elite Maison شركة استشارات نمو وتسويق مخصصة للشركات في دول الخليج، نحدد ما يعيق نموكم، أين يتوقف قرار الشراء، وما الذي يستحق الاستثمار أولاً، ثم نحوّل الإجابات إلى خطة مرتبة الأولويات يمكن قياسها بالإيرادات.", en: "Elite Maison is a growth and marketing consultancy serving businesses across the GCC. We find what's holding growth back, where customers drop off, and what deserves investment first, then turn the answers into a prioritized plan that every dirham can be measured against." },
-  fourSectionKicker: { ar: "Four I's. One Vision.", en: "The Elite Maison Method" },
-  trustLabel: { ar: "ما هو منهج Elite Maison في Four I's؟", en: "We read the market, then find the position competitors can't copy." },
+  lead: { ar: "Elite Maison Marketing شركة استشارات نمو وتسويق مخصصة للشركات في دول الخليج، نحدد ما يعيق نموكم، أين يتوقف قرار الشراء، وما الذي يستحق الاستثمار أولاً، ثم نحوّل الإجابات إلى خطة مرتبة الأولويات يمكن قياسها بالإيرادات.", en: "Elite Maison Marketing is a growth and marketing consultancy serving businesses across the GCC. We find what's holding growth back, where customers drop off, and what deserves investment first, then turn the answers into a prioritized plan that every dirham can be measured against." },
+  fourSectionKicker: { ar: "Four I's. One Vision.", en: "The Elite Maison Marketing Method" },
+  trustLabel: { ar: "ما هو منهج Elite Maison Marketing في Four I's؟", en: "We read the market, then find the position competitors can't copy." },
   /* نصوص Four I's الخاصة بالصفحة الرئيسية فقط — EM.PILLARS مشترك مع /about ولا يتغيّر */
   fourTexts: {
     insight: { ar: "نبحث عن جذور المشكلة وليس مجرد وصف لها", en: "We look for the root of the problem, not a description of it." },
@@ -1157,7 +1166,7 @@ Object.assign(EM.COPY.home, {
   },
   fourDeck: { ar: "خبرة تقرأ السوق وتجد موقعاً متقدماً بين المنافسين.", en: "" },
   fourLead: {
-    ar: "منهج Four I's هو أسلوب Elite Maison في الانتقال من فهم العمل إلى أثر قابل للقياس، عبر أربع مراحل: البصيرة، الأفكار، التأثير، الأثر.",
+    ar: "منهج Four I's هو أسلوب Elite Maison Marketing في الانتقال من فهم العمل إلى أثر قابل للقياس، عبر أربع مراحل: البصيرة، الأفكار، التأثير، الأثر.",
     en: ""
   },
   challengesEyebrow: { ar: "ابدأوا بما يعيق التقدم", en: "Start with what is slowing progress" },
@@ -1167,8 +1176,8 @@ Object.assign(EM.COPY.home, {
   methodTitle: { ar: "نبدأ بتفاصيل تحدث فرقاً.", en: "Growth is won in the details" },
   methodText: { ar: "نقرأ العمل، السوق ورحلة العميل، نفصل العرض عن السبب، ونرتّب الأولويات قبل إضافة أي نشاط. ثم نتابع ما تغيّر ونحسّن بناءً على الدليل.", en: "We read your business, market and customer journey, separate symptoms from causes, and set priorities before adding activity. Then we measure what changed and improve based on evidence." },
   pathsEyebrow: { ar: "ما نقدمه", en: "" },
-  capTitle: { ar: "ما الخدمات التي تقدمها Elite Maison؟", en: "Growth consulting and execution, built on measurable results." },
-  capText: { ar: "تقدم Elite Maison خدمتين مترابطتين: استشارات النمو لتحديد ما يجب فعله، والتنفيذ التسويقي لإنجازه. وتقوم الخدمتان على معيار واحد: كل قرار مرتبط برقم.", en: "Elite Maison offers two connected services: growth consulting to decide what to do, and marketing execution to deliver it. Both follow the same standard: every decision is tied to a number." },
+  capTitle: { ar: "ما الخدمات التي تقدمها Elite Maison Marketing؟", en: "Growth consulting and execution, built on measurable results." },
+  capText: { ar: "تقدم Elite Maison Marketing خدمتين مترابطتين: استشارات النمو لتحديد ما يجب فعله، والتنفيذ التسويقي لإنجازه. وتقوم الخدمتان على معيار واحد: كل قرار مرتبط برقم.", en: "Elite Maison Marketing offers two connected services: growth consulting to decide what to do, and marketing execution to deliver it. Both follow the same standard: every decision is tied to a number." },
   pathsNote: { ar: "تحددون الاتجاه الذي يناسبكم، لكن المعيار ثابت: نجاح يُبنى على أرقام.", en: "" },
   consultingTitle: { ar: "استشارات النمو", en: "Growth Consulting" },
   consultingPreview: { ar: "استشارات النمو تحدد ما يعيق نموكم، ما الذي يستحق الأولوية، وما يمكن أن ينتظر. تحصلون على خريطة نمو مرتبة الأولويات يستطيع فريقكم العمل بها.", en: "Growth consulting identifies what is constraining your growth, what deserves priority and what should wait. You receive a prioritized growth roadmap your team can act on, not another strategy deck." },
@@ -1348,36 +1357,36 @@ Object.assign(EM.COPY.home, {
   closeCta: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   years: { ar: "سنة خبرة", en: "years of experience" },
   markets: { ar: "خبرة في أسواق الخليج", en: "market experience" },
-  photoAlt: { ar: "فضاء معماري هادئ يحتضن علامة Elite Maison.", en: "A quiet architectural space holding the Elite Maison mark." },
+  photoAlt: { ar: "فضاء معماري هادئ يحتضن علامة Elite Maison Marketing.", en: "A quiet architectural space holding the Elite Maison Marketing mark." },
   consultingCta: { ar: "استكشفوا استشارات النمو", en: "Explore growth consulting" },
   executionCta: { ar: "استكشفوا التنفيذ التسويقي", en: "Explore marketing execution" },
   statementTitle: { ar: "خبرة تعرف الفرق بين الانشغال والتقدم.", en: "Experience that knows the difference between busyness and progress." }
 });
 
 Object.assign(EM.COPY.about, {
-  eyebrow: { ar: "الأفضل عن Elite Maison", en: "About Elite Maison" },
+  eyebrow: { ar: "الأفضل عن Elite Maison Marketing", en: "About Elite Maison Marketing" },
   title: {
     /* AR hero H1 line 2 — line 1 is titlePre + titleBrand via PageHero titleRtl */
     ar: "شركة استشارات نمو وتسويق للشركات في الخليج",
-    en: "Elite Maison: A Growth and Marketing Consultancy for GCC Businesses"
+    en: "Elite Maison Marketing: A Growth and Marketing Consultancy for GCC Businesses"
   },
   titlePre: { ar: "عن", en: "" },
-  titleBrand: { ar: "Elite Maison", en: "Elite Maison" },
+  titleBrand: { ar: "Elite Maison Marketing", en: "Elite Maison Marketing" },
   heroDeck: {
     ar: "قد لا يكون التسويق هو المشكلة، لكنه حتمًا جزء من الحل",
     en: "Marketing is not always the problem, but it is always part of the solution."
   },
   heroDesc1: {
-    ar: "Elite Maison شركة استشارات نمو وتسويق بخبرة تتجاوز 18 سنة في أسواق الخليج. لا نبدأ بما هو موجود، بل بما ينبغي أن يكون.",
-    en: "Elite Maison is a growth and marketing consultancy with 18+ years of experience in GCC markets."
+    ar: "Elite Maison Marketing شركة استشارات نمو وتسويق بخبرة تتجاوز 18 سنة في أسواق الخليج. لا نبدأ بما هو موجود، بل بما ينبغي أن يكون.",
+    en: "Elite Maison Marketing is a growth and marketing consultancy with 18+ years of experience in GCC markets."
   },
   heroDesc2: {
     ar: "",
     en: "We don't start with what exists. We start with what should be, then build the path to it."
   },
   heroImageAlt: {
-    ar: "شعار Elite Maison مجسّمًا بين ستارتين كحليتين، تحيط به علامات استفهام عائمة.",
-    en: "Elite Maison emblem revealed between navy curtains, surrounded by floating question marks."
+    ar: "شعار Elite Maison Marketing مجسّمًا بين ستارتين كحليتين، تحيط به علامات استفهام عائمة.",
+    en: "Elite Maison Marketing emblem revealed between navy curtains, surrounded by floating question marks."
   },
   lead: { ar: "لا نبدأ بما هو موجود، نبدأ بما يجب ان يكون.", en: "We do not start with what exists. We start with what should be." },
   whoEyebrow: { ar: "كيف نعمل مع عملائنا", en: "How we work with clients" },
@@ -1397,16 +1406,16 @@ Object.assign(EM.COPY.about, {
   },
   pillarsTitle: { ar: "منهج Four I's: من الفهم إلى الأثر", en: "The Four I's: from understanding to impact" },
   pillarsIntro: {
-    ar: "منهج Four I's هو أسلوب Elite Maison في الانتقال من فهم العمل إلى أثر قابل للقياس، عبر أربع مراحل: Insight (البصيرة)، Ideas (الأفكار)، Influence (التأثير)، Impact (الأثر).",
-    en: "The Four I's is Elite Maison's method for moving from understanding a business to measurable impact: Insight, Ideas, Influence and Impact."
+    ar: "منهج Four I's هو أسلوب Elite Maison Marketing في الانتقال من فهم العمل إلى أثر قابل للقياس، عبر أربع مراحل: Insight (البصيرة)، Ideas (الأفكار)، Influence (التأثير)، Impact (الأثر).",
+    en: "The Four I's is Elite Maison Marketing's method for moving from understanding a business to measurable impact: Insight, Ideas, Influence and Impact."
   },
   methodTitle: { ar: "المنهج واضح. الصرامة في القرارات.", en: "The method is simple. The discipline is in the decisions." },
   methodText: { ar: "نشخّص → نرتّب → ننفّذ → نقيس ونحسّن. أربع مراحل تبقي التفكير والتنفيذ في المسار نفسه: نفهم أين تبدأ المشكلة، نختار ما يستحق الآن، نشغّل القرار، ثم نراجع ما حدث.", en: "Diagnose → Prioritize → Execute → Measure & Improve. Four stages that keep thinking connected to the work: find where the problem begins, choose what matters now, run the decision, then review what happened." },
   engageTitle: { ar: "التحدي أولاً، ثم نحدد طريقة العمل", en: "The challenge comes first. Then we define how we work." },
   engageNote: { ar: "قد يكون المطلوب قرارًا واحدًا، أو قيادة من الاستراتيجية إلى التنفيذ، أو نظامًا يحتاج إلى بناء ومتابعة. نحدد الشكل بعد فهم السؤال، لا قبله.", en: "The need may be one decision, leadership from strategy through execution, or a system that needs to be built and followed. We define the shape after understanding the question, not before." },
   engageIntro: {
-    ar: "تعمل Elite Maison بأربع طرق، بحسب موقع عملكم وما يحتاجه بعد ذلك.",
-    en: "Elite Maison works in four ways, depending on where your business is and what it needs next"
+    ar: "تعمل Elite Maison Marketing بأربع طرق، بحسب موقع عملكم وما يحتاجه بعد ذلك.",
+    en: "Elite Maison Marketing works in four ways, depending on where your business is and what it needs next"
   },
   ctaTitle: { ar: "لديكم سؤال معقد؟ هذا مكان جيد للبدء.", en: "Have a complex question? This is a good place to start." },
   ctaCloseTitle: { ar: "لديكم سؤال معقد؟ ابدأوا من هنا", en: "Have a complex growth question? Start here." },
@@ -1417,7 +1426,7 @@ Object.assign(EM.COPY.about, {
   ctaCloseLabel: { ar: "استكشفوا استشارات النمو", en: "Explore growth consulting" },
   ctaCloseBook: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   faqEyebrow: { ar: "", en: "FAQs" },
-  faqTitle: { ar: "الأسئلة الشائعة عن Elite Maison", en: "Questions people usually ask before the conversation starts." }
+  faqTitle: { ar: "الأسئلة الشائعة عن Elite Maison Marketing", en: "Questions people usually ask before the conversation starts." }
 });
 
 EM.PILLARS = [
@@ -1485,7 +1494,7 @@ EM.EXECUTION_FAQ = [
   },
   {
     id: "services",
-    question: { ar: "ما هي خدمات التنفيذ التسويقي التي تقدمها Elite Maison؟", en: "What marketing execution services does Elite Maison offer?" },
+    question: { ar: "ما هي خدمات التنفيذ التسويقي التي تقدمها Elite Maison Marketing؟", en: "What marketing execution services does Elite Maison Marketing offer?" },
     answer: {
       ar: "يقدم التنفيذ التسويقي ست خدمات: التسويق القائم على الأداء، إدارة الحملات والقنوات الرقمية، أنظمة إدارة الأعمال والتشغيل التسويقي، الأتمتة وحلول الذكاء الاصطناعي، الهوية التجارية والرسائل الإبداعية، التفعيل التسويقي وتحسين الأداء.",
       en: "Elite offers Performance Marketing, Campaign & Digital Channel Management, Business Systems & Marketing Operations, Automation & AI Solutions, Branding & Creative Identity, and Marketing Activation & Performance Optimization."
@@ -1512,7 +1521,7 @@ EM.EXECUTION_FAQ = [
 EM.CASES_FAQ = [
   {
     id: "results",
-    question: { ar: "ما هي النتائج التي حققتها Elite Maison؟", en: "What results has Elite Maison achieved?" },
+    question: { ar: "ما هي النتائج التي حققتها Elite Maison Marketing؟", en: "What results has Elite Maison Marketing achieved?" },
     answer: {
       ar: "من الأمثلة على ذلك: 11 فرعاً لـ Le Patchouli Café، ودخول Bin Ablan إلى أسواق خمس دول، ومتوسط إيرادات شهرية قدره 65 ألف درهم لـ Bloom / Perfect Foodstuff، و12 يوماً متتالياً من الحجوزات لـ Attractive Smile Medical Center، وجائزة أفضل مشروع داعم للذكاء الاصطناعي لـ AI Brains.",
       en: "Examples include 11 franchise branches for Le Patchouli Café, market entry across five countries for Bin Ablan, AED 65K average monthly for Bloom / Perfect Foodstuff, 12 consecutive days of bookings for Attractive Smile Medical Center, and an award for Best AI-Supporting Project for AI Brains."
@@ -1539,7 +1548,7 @@ EM.CASES_FAQ = [
 EM.SECTORS_FAQ = [
   {
     id: "which-sectors",
-    question: { ar: "", en: "Which sectors does Elite Maison work in?" },
+    question: { ar: "", en: "Which sectors does Elite Maison Marketing work in?" },
     answer: {
       ar: "",
       en: "Six: healthcare, FMCG, food & beverage and hospitality, retail and distribution, e-commerce, and education and training. This is a selected set, not a complete catalogue."
@@ -1590,9 +1599,9 @@ EM.CONSULTING_FAQ = [
   },
   {
     id: "services",
-    question: { ar: "ما هي خدمات استشارات النمو التي تقدمها Elite Maison؟", en: "What growth consulting services does Elite Maison offer?" },
+    question: { ar: "ما هي خدمات استشارات النمو التي تقدمها Elite Maison Marketing؟", en: "What growth consulting services does Elite Maison Marketing offer?" },
     answer: {
-      ar: "تقدم Elite Maison ثماني خدمات: تطوير الأعمال والنمو، تطوير المبيعات وتوليد الإيرادات، التوسع ودخول الأسواق، تطوير المنتجات ونماذج الأعمال، تطوير أنظمة الامتياز التجاري، تطوير مشاريع العلامات الخاصة، تصميم رحلة العميل وتحسين التجربة، والإدارة التنفيذية للنمو.",
+      ar: "تقدم Elite Maison Marketing ثماني خدمات: تطوير الأعمال والنمو، تطوير المبيعات وتوليد الإيرادات، التوسع ودخول الأسواق، تطوير المنتجات ونماذج الأعمال، تطوير أنظمة الامتياز التجاري، تطوير مشاريع العلامات الخاصة، تصميم رحلة العميل وتحسين التجربة، والإدارة التنفيذية للنمو.",
       en: "Eight: Growth & Business Development, Sales & Revenue Development, Market Expansion & Entry, Product & Business Model Development, Franchise Systems Development, Private Label Development, Customer Journey & Experience, and Executive Growth Management."
     }
   },
@@ -1600,8 +1609,8 @@ EM.CONSULTING_FAQ = [
     id: "agency",
     question: { ar: "ما الفرق بين استشارات النمو ووكالة التسويق؟", en: "What is the difference between growth consulting and a marketing agency?" },
     answer: {
-      ar: "وكالة التسويق تسلّم حملات عادةً، أما استشارات النمو فتقرر ما الذي يُفعل أولاً ولماذا، وتقدم Elite Maison التنفيذ التسويقي أيضاً عندما تحتاجونه.",
-      en: "A marketing agency typically delivers campaigns. Growth consulting decides what to do first and why. Elite Maison also offers marketing execution when you need it."
+      ar: "وكالة التسويق تسلّم حملات عادةً، أما استشارات النمو فتقرر ما الذي يُفعل أولاً ولماذا، وتقدم Elite Maison Marketing التنفيذ التسويقي أيضاً عندما تحتاجونه.",
+      en: "A marketing agency typically delivers campaigns. Growth consulting decides what to do first and why. Elite Maison Marketing also offers marketing execution when you need it."
     }
   },
   {
@@ -1617,17 +1626,17 @@ EM.CONSULTING_FAQ = [
 EM.ABOUT_FAQ = [
   {
     id: "who",
-    question: { ar: "من هي Elite Maison؟", en: "Who is Elite Maison?" },
+    question: { ar: "من هي Elite Maison Marketing؟", en: "Who is Elite Maison Marketing?" },
     answer: {
-      ar: "Elite Maison شركة استشارات نمو وتسويق تساعد الشركات في دول الخليج على تحقيق نمو أكبر في أعمالها، بخبرة إقليمية تتجاوز 18 سنة.",
-      en: "Elite Maison is a growth and marketing consultancy serving businesses across the GCC, with 18+ years of regional experience."
+      ar: "Elite Maison Marketing شركة استشارات نمو وتسويق تساعد الشركات في دول الخليج على تحقيق نمو أكبر في أعمالها، بخبرة إقليمية تتجاوز 18 سنة.",
+      en: "Elite Maison Marketing is a growth and marketing consultancy serving businesses across the GCC, with 18+ years of regional experience."
     }
   },
   {
     id: "different",
-    question: { ar: "ما الذي يميز Elite Maison؟", en: "What makes Elite Maison different?" },
+    question: { ar: "ما الذي يميز Elite Maison Marketing؟", en: "What makes Elite Maison Marketing different?" },
     answer: {
-      ar: "تبدأ Elite Maison بالتشخيص، ثم تحلل المبيعات، التشغيل وتجربة العميل إلى جانب التسويق، وتقيس النتائج مقابل السؤال التجاري الأصلي.",
+      ar: "تبدأ Elite Maison Marketing بالتشخيص، ثم تحلل المبيعات، التشغيل وتجربة العميل إلى جانب التسويق، وتقيس النتائج مقابل السؤال التجاري الأصلي.",
       en: "We start with diagnosis, look at sales, operations and customer experience alongside marketing, and measure results against the original commercial question."
     }
   },
@@ -1641,9 +1650,9 @@ EM.ABOUT_FAQ = [
   },
   {
     id: "ways",
-    question: { ar: "ما هي طرق العمل مع Elite Maison؟", en: "What are the ways to work with Elite Maison?" },
+    question: { ar: "ما هي طرق العمل مع Elite Maison Marketing؟", en: "What are the ways to work with Elite Maison Marketing?" },
     answer: {
-      ar: "هناك أربع طرق للعمل مع Elite Maison: استشارة النمو المركّزة، شراكة النمو المتكاملة، أنظمة النمو المخصّصة، وإدارة النمو المستمرة، بحسب التحدي الذي يواجه شركتك.",
+      ar: "هناك أربع طرق للعمل مع Elite Maison Marketing: استشارة النمو المركّزة، شراكة النمو المتكاملة، أنظمة النمو المخصّصة، وإدارة النمو المستمرة، بحسب التحدي الذي يواجه شركتك.",
       en: "Four ways: Advisory, End-to-end, Custom systems and Growth management, depending on the challenge."
     }
   }
@@ -1663,23 +1672,23 @@ EM.CONSULTING.forEach((item) => { if (consultingDeck[item.id]) Object.assign(ite
 
 Object.assign(EM.COPY.consulting, {
   title: { ar: "استشارات النمو لشركات الخليج", en: "Growth Consulting for GCC Businesses" },
-  lead: { ar: "نكشف ما يعرقل النمو، نرتب الأولويات، ونحوّل التحديات التجارية إلى اتجاه واضح يمكن البناء عليه.", en: "Elite Maison provides growth consulting for businesses in the GCC. We identify what is holding growth back, set priorities, and turn your commercial challenge into a clear decision and roadmap your team can act on." },
+  lead: { ar: "نكشف ما يعرقل النمو، نرتب الأولويات، ونحوّل التحديات التجارية إلى اتجاه واضح يمكن البناء عليه.", en: "Elite Maison Marketing provides growth consulting for businesses in the GCC. We identify what is holding growth back, set priorities, and turn your commercial challenge into a clear decision and roadmap your team can act on." },
   heroDeck: { ar: "نبدأ من القرار الذي يصنع الفرق.", en: "" },
-  heroDesc1: { ar: "تقدم Elite Maison استشارات نمو للشركات في دول الخليج.", en: "" },
+  heroDesc1: { ar: "تقدم Elite Maison Marketing استشارات نمو للشركات في دول الخليج.", en: "" },
   heroDesc2: { ar: "نحدد ما يعيق النمو، نرتّب الأولويات، ونحوّل تحديكم التجاري إلى قرار واضح وخريطة طريق يستطيع فريقكم العمل بها.", en: "" },
   heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "" },
   heroSecondaryCta: { ar: "اطلعوا على خدمات الاستشارات", en: "" },
-  answer: { ar: "استشارات النمو خدمة تساعد الشركة على اكتشاف ما يقيّد نموها، تحديد الفرص التي تستحق الأولوية، والعمل بخريطة طريق واضحة، تقدمها Elite Maison للشركات في أسواق الخليج، وترتبط بالنتائج التجارية، مع وثائق الاستراتيجية.", en: "Growth consulting is a service that helps a business find what is constraining its growth, decide which opportunities deserve priority, and act on a clear roadmap. Elite Maison delivers it for companies across GCC markets, tied to commercial results rather than strategy documents alone." },
+  answer: { ar: "استشارات النمو خدمة تساعد الشركة على اكتشاف ما يقيّد نموها، تحديد الفرص التي تستحق الأولوية، والعمل بخريطة طريق واضحة، تقدمها Elite Maison Marketing للشركات في أسواق الخليج، وترتبط بالنتائج التجارية، مع وثائق الاستراتيجية.", en: "Growth consulting is a service that helps a business find what is constraining its growth, decide which opportunities deserve priority, and act on a clear roadmap. Elite Maison Marketing delivers it for companies across GCC markets, tied to commercial results rather than strategy documents alone." },
   audienceTitle: { ar: "لمن تناسب استشارات النمو؟", en: "Who is growth consulting for?" },
   audienceText: { ar: "تناسب استشارات النمو الشركات التي ترى فرصاً لكن مواردها محدودة، لديها اهتمام من العملاء لكنه لا يتحول إلى إيراد، تخطط لدخول أسواق جديدة أو نظام الامتياز التجاري، أو حتى فرقها تتحرك دون أولويات مشتركة.", en: "Growth consulting suits businesses that see opportunities but have limited resources, interest that does not convert into revenue, plans to enter new markets or franchises, or teams moving without shared priorities." },
   decisionEyebrow: { ar: "أي خدمة تحتاجون؟", en: "Start with the commercial question" },
   decisionTitle: { ar: "أي خدمة من خدمات استشارات النمو تحتاجون؟", en: "Which growth consulting service do you need?" },
-  decisionText: { ar: "تقدم Elite Maison ثماني خدمات في استشارات النمو. تبدأ كل خدمة من سؤال تجاري محدد، لأن لكل تحدٍّ مدخلاً مختلفاً، ومعرفة ماهية السؤال تضمن دقة الجواب.", en: "Elite Maison offers eight growth consulting services. Each starts with a specific commercial question, because every challenge has a different entry point." },
+  decisionText: { ar: "تقدم Elite Maison Marketing ثماني خدمات في استشارات النمو. تبدأ كل خدمة من سؤال تجاري محدد، لأن لكل تحدٍّ مدخلاً مختلفاً، ومعرفة ماهية السؤال تضمن دقة الجواب.", en: "Elite Maison Marketing offers eight growth consulting services. Each starts with a specific commercial question, because every challenge has a different entry point." },
   gridLead: { ar: "إذا كان سؤالكم:", en: "If Your Question Is:" },
   detailWhatYouGet: { ar: "ما تحصلون عليه:", en: "What you get:" },
   detailBestFor: { ar: "مناسبة لـ:", en: "Best for:" },
   deliveryEyebrow: { ar: "كيف نقدّم الخدمة", en: "How we deliver" },
-  deliveryTitle: { ar: "كيف تعمل استشارات Elite Maison مع عملائها؟", en: "How does Elite Maison consulting engagement work?" },
+  deliveryTitle: { ar: "كيف تعمل استشارات Elite Maison Marketing مع عملائها؟", en: "How does Elite Maison Marketing consulting engagement work?" },
   deliveryText: {
     ar: "تبدأ كل استشارة من السؤال التجاري، وتمر بأربع خطوات: نشخّص، نرتّب، ننفّذ، ثم نقيس ونحسّن، والمخرج خريطة طريق تغيّر ما يفعله فريقكم.",
     en: "Every engagement starts with the commercial question and follows four steps: Diagnose, Prioritize, Execute, and Measure & Improve. The outcome is a roadmap that changes what your team does, not a document filed after the presentation."
@@ -1721,23 +1730,23 @@ Object.assign(EM.COPY.execution, {
   },
   heroDeck: { ar: "نحوّل الاتجاه إلى عمل يتحرك.", en: "We turn direction into work that moves." },
   heroDesc1: {
-    ar: "تقدم Elite Maison خدمات التنفيذ التسويقي للشركات في دول الخليج، بدءًا من الحملات والقنوات وصولًا إلى الأنظمة، نبني كل قطعة، نقيسها ونحسّنها حتى تصبح جزءاً من نمو يمكن تتبعه.",
-    en: "Elite Maison delivers marketing execution for businesses in the GCC, from campaigns and channels to systems."
+    ar: "تقدم Elite Maison Marketing خدمات التنفيذ التسويقي للشركات في دول الخليج، بدءًا من الحملات والقنوات وصولًا إلى الأنظمة، نبني كل قطعة، نقيسها ونحسّنها حتى تصبح جزءاً من نمو يمكن تتبعه.",
+    en: "Elite Maison Marketing delivers marketing execution for businesses in the GCC, from campaigns and channels to systems."
   },
   heroDesc2: {
     ar: "",
     en: "We build, measure and improve each piece until it becomes part of growth that can be tracked."
   },
   heroImageAlt: {
-    ar: "مسار يتجه من الغموض نحو تنفيذ أوضح في اتجاه Elite Maison",
-    en: "A path moving from uncertainty to confident execution toward Elite Maison"
+    ar: "مسار يتجه من الغموض نحو تنفيذ أوضح في اتجاه Elite Maison Marketing",
+    en: "A path moving from uncertainty to confident execution toward Elite Maison Marketing"
   },
   heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroSecondaryCta: { ar: "اطلعوا على خدمات التنفيذ", en: "View execution services" },
   definitionTitle: { ar: "ما هو التنفيذ التسويقي؟", en: "What is marketing execution?" },
   definitionText: {
-    ar: "التنفيذ التسويقي هو تحويل الاتجاه الاستراتيجي إلى حملات، قنوات وأنظمة يمكن تشغيلها ومتابعتها. وفي Elite Maison يبقى القياس مرتبطاً بالاستراتيجية التي بدأ منها القرار.",
-    en: "Marketing execution is the work of turning a strategic direction into campaigns, channels and systems that can be operated and monitored. At Elite Maison, measurement stays tied to the strategy the decision started from."
+    ar: "التنفيذ التسويقي هو تحويل الاتجاه الاستراتيجي إلى حملات، قنوات وأنظمة يمكن تشغيلها ومتابعتها. وفي Elite Maison Marketing يبقى القياس مرتبطاً بالاستراتيجية التي بدأ منها القرار.",
+    en: "Marketing execution is the work of turning a strategic direction into campaigns, channels and systems that can be operated and monitored. At Elite Maison Marketing, measurement stays tied to the strategy the decision started from."
   },
   differenceTitle: { ar: "ما الفرق بين التنفيذ والاستشارات؟", en: "How is execution different from consulting?" },
   differenceText: {
@@ -1747,7 +1756,7 @@ Object.assign(EM.COPY.execution, {
   servicesIntroTitle: { ar: "", en: "Which marketing execution service do you need?" },
   servicesIntroText: {
     ar: "",
-    en: "Elite Maison offers six execution services, each with a defined objective and success metrics."
+    en: "Elite Maison Marketing offers six execution services, each with a defined objective and success metrics."
   },
   galleryGridLead: { ar: "إذا كان هدفكم", en: "If your goal is" },
   detailWhatYouGet: { ar: "ما تحصلون عليه:", en: "What you get" },
@@ -1755,7 +1764,7 @@ Object.assign(EM.COPY.execution, {
   detailBestFor: { ar: "مناسبة لـ:", en: "Best for" },
   detailRelatedConsulting: { ar: "استشارات ذات صلة", en: "Related consulting" },
   deliveryEyebrow: { ar: "كيف ننفّذ", en: "How we deliver?" },
-  deliveryTitle: { ar: "كيف تدير Elite Maison التنفيذ التسويقي؟", en: "How does Elite Maison run marketing execution?" },
+  deliveryTitle: { ar: "كيف تدير Elite Maison Marketing التنفيذ التسويقي؟", en: "How does Elite Maison Marketing run marketing execution?" },
   deliveryDescription: {
     ar: "يبدأ التنفيذ من الاستراتيجية التي انطلق منها القرار، نُطلق، نقيس مقابل مؤشرات متفق عليها، ونحسّن بناءً على الدليل، فتبقى النتائج مرتبطة بالسؤال التجاري الأصلي.",
     en: "Execution starts from the strategy the decision began with. We launch, measure against agreed indicators, and improve based on evidence, so results stay tied to the original commercial question."
@@ -1792,36 +1801,36 @@ Object.assign(EM.COPY.sectors, {
   },
   heroDeck: { ar: "القطاع يغيّر السؤال قبل أن يغيّر الحل.", en: "The sector changes the question before it changes the answer." },
   heroDesc1: {
-    ar: "تقدم Elite Maison استشارات النمو والتسويق في ستة قطاعات بدول الخليج: الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات والضيافة، التجزئة والتوزيع، التجارة الإلكترونية، والتعليم والتدريب.",
-    en: "Elite Maison provides growth and marketing consulting across six sectors in the GCC: healthcare, FMCG, food & beverage and hospitality, retail and distribution, e-commerce, and education and training."
+    ar: "تقدم Elite Maison Marketing استشارات النمو والتسويق في ستة قطاعات بدول الخليج: الرعاية الصحية، المنتجات الاستهلاكية، الأغذية، المشروبات والضيافة، التجزئة والتوزيع، التجارة الإلكترونية، والتعليم والتدريب.",
+    en: "Elite Maison Marketing provides growth and marketing consulting across six sectors in the GCC: healthcare, FMCG, food & beverage and hospitality, retail and distribution, e-commerce, and education and training."
   },
   heroDesc2: {
     ar: "تختلف طريقة الشراء، دورة القرار، القنوات وإشارات الثقة من قطاع إلى آخر، لذلك نحافظ على انضباط واحد في التفكير دون نقل إجابة جاهزة من سوق إلى آخر.",
     en: "Buying behaviour, decision cycles, channels and trust signals change by sector, so we keep the discipline in how we think without carrying a ready-made answer from one market into another."
   },
   heroImageAlt: {
-    ar: "Elite Maison توجّه قراراً تجارياً نحو مسار القطاع المناسب.",
-    en: "Elite Maison guiding a business decision toward the right sector path."
+    ar: "Elite Maison Marketing توجّه قراراً تجارياً نحو مسار القطاع المناسب.",
+    en: "Elite Maison Marketing guiding a business decision toward the right sector path."
   },
   heroPrimaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroSecondaryCta: { ar: "اطلعوا على كل القطاعات", en: "View all sectors" },
   meaningEyebrow: { ar: "معنى الخبرة القطاعية", en: "Sector experience meaning" },
-  meaningTitle: { ar: "ماذا تعني الخبرة القطاعية في Elite Maison؟", en: "What does sector experience mean at Elite Maison?" },
+  meaningTitle: { ar: "ماذا تعني الخبرة القطاعية في Elite Maison Marketing؟", en: "What does sector experience mean at Elite Maison Marketing?" },
   meaningText: {
-    ar: "تتعامل Elite Maison مع الخبرة القطاعية على أنها إدراك لكل ما يغيّر القرار داخل السياق: كيف يشتري العميل، أين تتكوّن الثقة، ما الذي يبطئ التحويل، وما الذي يجعل النمو قابلاً للتكرار.",
-    en: "Elite Maison treats sector experience as understanding what changes the decision in each context: how customers buy, where trust forms, what slows conversion and what makes growth repeatable."
+    ar: "تتعامل Elite Maison Marketing مع الخبرة القطاعية على أنها إدراك لكل ما يغيّر القرار داخل السياق: كيف يشتري العميل، أين تتكوّن الثقة، ما الذي يبطئ التحويل، وما الذي يجعل النمو قابلاً للتكرار.",
+    en: "Elite Maison Marketing treats sector experience as understanding what changes the decision in each context: how customers buy, where trust forms, what slows conversion and what makes growth repeatable."
   },
   selectedEyebrow: { ar: "خبرة مختارة", en: "Selected experience" },
-  selectedTitle: { ar: "في أي قطاعات تعمل Elite Maison؟", en: "Which sectors does Elite Maison work in?" },
+  selectedTitle: { ar: "في أي قطاعات تعمل Elite Maison Marketing؟", en: "Which sectors does Elite Maison Marketing work in?" },
   selectedText: {
-    ar: "تعمل Elite Maison في ستة قطاعات أساسية، وهي مجموعة مختارة من أجل إظهار كيف يتغير السؤال التجاري حين يتغير السياق.",
-    en: "Elite Maison treats sector experience as understanding what changes the decision in each context: how customers buy, where trust forms, what slows conversion and what makes growth repeatable."
+    ar: "تعمل Elite Maison Marketing في ستة قطاعات أساسية، وهي مجموعة مختارة من أجل إظهار كيف يتغير السؤال التجاري حين يتغير السياق.",
+    en: "Elite Maison Marketing treats sector experience as understanding what changes the decision in each context: how customers buy, where trust forms, what slows conversion and what makes growth repeatable."
   },
   lead: {
     ar: "طريقة الشراء، دورة القرار، القنوات، ومعايير الثقة تختلف من قطاع إلى آخر. لذلك نحافظ على انضباط واحد في التفكير، من دون نقل إجابة جاهزة من سوق إلى آخر.",
     en: ""
   },
-  answer: { ar: "خبرة Elite Maison القطاعية تعني فهم ما يغيّر القرار داخل كل سياق — كيف يشتري العميل، أين تتكوّن الثقة، ما الذي يبطئ التحويل، وما الذي يجعل النمو قابلًا للتكرار.", en: "Elite Maison treats sector experience as understanding what changes the decision in each context — how customers buy, where trust forms, what slows conversion and what makes growth repeatable." },
+  answer: { ar: "خبرة Elite Maison Marketing القطاعية تعني فهم ما يغيّر القرار داخل كل سياق — كيف يشتري العميل، أين تتكوّن الثقة، ما الذي يبطئ التحويل، وما الذي يجعل النمو قابلًا للتكرار.", en: "Elite Maison Marketing treats sector experience as understanding what changes the decision in each context — how customers buy, where trust forms, what slows conversion and what makes growth repeatable." },
   selectTitle: { ar: "ابدؤوا بالسياق المألوف لعملكم. فالسياق يحدد نقطة البداية.", en: "Start with the context most familiar to your business. Context determines the starting point." },
   selectNote: { ar: "هذه مجموعة مختارة من القطاعات، وليست قائمة كاملة. الهدف هو إظهار كيف يتغير السؤال التجاري عندما يتغير السياق.", en: "This is a selected set of sectors, not a complete catalogue. The point is to show how the commercial question changes when the context changes." },
   ctaEyebrow: { ar: "ابدأ من السؤال داخل قطاعك", en: "Start with your sector" },
@@ -1846,15 +1855,15 @@ Object.assign(EM.COPY.cases, {
   lead: { ar: "كل حالة تبدأ بسؤال، وتنتهي بنتيجة يمكن إثباتها.", en: "Every case begins with a question and ends with a result that can be proven." },
   heroDeck: { ar: "تغييرات حدثت على أرض الواقع، وقصص نجاح تُروى.", en: "Changes made in the real world. Success stories worth telling." },
   heroDesc1: {
-    ar: "تعرض دراسات حالة Elite Maison كيف انتقلت شركات من سؤال تجاري إلى نتيجة قابلة للقياس.",
-    en: "Elite Maison's case studies show how businesses in the GCC moved from a commercial question to a measurable result."
+    ar: "تعرض دراسات حالة Elite Maison Marketing كيف انتقلت شركات من سؤال تجاري إلى نتيجة قابلة للقياس.",
+    en: "Elite Maison Marketing's case studies show how businesses in the GCC moved from a commercial question to a measurable result."
   },
   heroDesc2: { ar: "كل حالة تبدأ بسؤال، وتنتهي بنتيجة يمكن إثباتها.", en: "Every case begins with a question and ends with a result that can be proven." },
   heroPrimaryCta: { ar: "اطلعوا على دراسات الحالة", en: "View case studies" },
   heroSecondaryCta: { ar: "أرسلوا استفساراً للاستشارة", en: "Send a consultation inquiry" },
   heroImageAlt: {
-    ar: "Elite Maison تعرض نتائج نمو وتسويق من دراسات حالة في الخليج.",
-    en: "Elite Maison Proof — illustrated growth and marketing outcomes from GCC case studies."
+    ar: "Elite Maison Marketing تعرض نتائج نمو وتسويق من دراسات حالة في الخليج.",
+    en: "Elite Maison Marketing Proof — illustrated growth and marketing outcomes from GCC case studies."
   },
   ctaEyebrow: { ar: "لديكم تحدٍّ مشابه؟", en: "If the context feels familiar" },
   ctaTitle: {
@@ -1876,8 +1885,8 @@ Object.assign(EM.COPY.casesFeatured, {
   context: { ar: "الأغذية، المشروبات والضيافة", en: "Food & Beverage / Hospitality" },
   title: { ar: "Le Patchouli Café: من موقع واحد ناجح إلى 11 فرعاً بنظام الامتياز التجاري", en: "Le Patchouli Café: from one successful location to 11 franchise branches" },
   detailTitle: { ar: "Le Patchouli Café: من موقع ناجح واحد إلى 11 فرعاً بنظام الامتياز التجاري", en: "" },
-  preview: { ar: "كيف ساعدت Elite Maison مقهى Le Patchouli Café على تحويل نجاح موقع واحد إلى نموذج امتياز تجاري قابل للتكرار في 11 فرعاً.", en: "How Elite Maison helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches." },
-  intro: { ar: "Le Patchouli Café علامة أغذية ومشروبات في قطاع الضيافة، ساعدتها Elite Maison على تحويل نجاح الموقع الواحد إلى نموذج امتياز تجاري قابل للتكرار، فوصلت إلى 11 فرعاً بنظام الامتياز.", en: "Le Patchouli Café is a food and beverage brand in the hospitality sector. Elite Maison helped it turn location-level success into a repeatable franchise model, reaching 11 franchise branches." },
+  preview: { ar: "كيف ساعدت Elite Maison Marketing مقهى Le Patchouli Café على تحويل نجاح موقع واحد إلى نموذج امتياز تجاري قابل للتكرار في 11 فرعاً.", en: "How Elite Maison Marketing helped Le Patchouli Café turn single-location success into a repeatable franchise model with 11 branches." },
+  intro: { ar: "Le Patchouli Café علامة أغذية ومشروبات في قطاع الضيافة، ساعدتها Elite Maison Marketing على تحويل نجاح الموقع الواحد إلى نموذج امتياز تجاري قابل للتكرار، فوصلت إلى 11 فرعاً بنظام الامتياز.", en: "Le Patchouli Café is a food and beverage brand in the hospitality sector. Elite Maison Marketing helped it turn location-level success into a repeatable franchise model, reaching 11 franchise branches." },
   challenge: { ar: "كيف يمكن تحويل هذا النجاح إلى نموذج يمكن تكراره مع توسع العلامة.", en: "Success at the location level was not the hardest question. The harder question was how that success could become a model that could be repeated as the brand expanded." },
   strategy: { ar: "تطوير النموذج ليصبح أكثر قابلية للتوسع والامتياز التجاري، مع تحديد ما يجب أن يبقى ثابتاً في العلامة والتجربة.", en: "Develop the model for greater scalability and franchising, defining what needed to remain consistent in the brand and experience." },
   execution: { ar: "بناء نموذج أكثر قابلية للتكرار يدعم الانتقال من نجاح الموقع إلى شبكة يمكن توسيعها.", en: "Build a more repeatable model that supports the move from location-level success to a network that can expand." },
@@ -1919,12 +1928,12 @@ Object.assign(EM.COPY.insights, {
   title: { ar: "رؤى في النمو والتسويق لشركات الخليج", en: "Growth and Marketing Insights for GCC Businesses" },
   heroDeck: { ar: "أفكار صُممت لتغيّر قراراً، فأصبحت شاهداً نفتخر به.", en: "Ideas designed to change a decision, becoming proof we are proud of." },
   heroImageAlt: {
-    ar: "كتاب عاجي مفتوح وشعار Elite Maison الذهبي، وحوله صفحات طافية في مشهد معماري داكن.",
-    en: "An open ivory book with a gold Elite Maison monogram, surrounded by floating pages in a dark architectural setting."
+    ar: "كتاب عاجي مفتوح وشعار Elite Maison Marketing الذهبي، وحوله صفحات طافية في مشهد معماري داكن.",
+    en: "An open ivory book with a gold Elite Maison Marketing monogram, surrounded by floating pages in a dark architectural setting."
   },
   heroDesc1: {
-    ar: "تجيب رؤى Elite Maison عن الأسئلة التي تظهر في العمل الفعلي: متى تصبح خريطة النمو أداة قرار؟ أين يضيع الطلب قبل أن يصبح إيراداً؟ متى يبدو السوق جذاباً لكن الدخول مبكر؟ وأين تخدم التقنية العمل بدل أن تصبح مشروعاً منفصلاً عنه؟",
-    en: "Elite Maison's insights answer the questions that show up in real growth work: when a growth roadmap becomes a decision tool, where demand disappears before it becomes revenue, when a market looks attractive but entry is premature, and when technology serves the work instead of becoming its own project."
+    ar: "تجيب رؤى Elite Maison Marketing عن الأسئلة التي تظهر في العمل الفعلي: متى تصبح خريطة النمو أداة قرار؟ أين يضيع الطلب قبل أن يصبح إيراداً؟ متى يبدو السوق جذاباً لكن الدخول مبكر؟ وأين تخدم التقنية العمل بدل أن تصبح مشروعاً منفصلاً عنه؟",
+    en: "Elite Maison Marketing's insights answer the questions that show up in real growth work: when a growth roadmap becomes a decision tool, where demand disappears before it becomes revenue, when a market looks attractive but entry is premature, and when technology serves the work instead of becoming its own project."
   },
   lead: { ar: "نكتب عن الأسئلة التي تظهر في العمل فعلًا: متى تصبح خارطة النمو أداة قرار؟ أين يضيع الطلب قبل أن يصبح إيرادًا؟ متى يبدو السوق جذابًا لكن الدخول مبكرًا؟ وأين تخدم التقنية العمل بدل أن تصبح مشروعًا منفصلًا عنه؟", en: "We write about the questions that show up in real work: when a growth roadmap becomes a decision tool, where demand disappears before it becomes revenue, when a market looks attractive but entry is premature, and when technology serves the work instead of becoming its own project." },
   ctaEyebrow: { ar: "عندما يصبح السؤال عمليًا", en: "When the question becomes practical" },

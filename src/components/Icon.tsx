@@ -36,6 +36,8 @@ const PATHS: Record<string, string> = {
   retail: '<path d="M5 10 H19 L17.5 18 H6.5 Z"/><path d="M8 10 V6 H16 V10"/>',
   ecommerce: '<rect x="6" y="8" width="12" height="11"/><path d="M9 8 V6 C9 4 15 4 15 6 V8"/><path d="M6 12 H18"/>',
   education: '<path d="M4 10 L12 6 L20 10 L12 14 Z"/><path d="M7 12 V17 L12 19 L17 17 V12"/>',
+  linkedin: '<path d="M5 9 V19"/><circle cx="5" cy="5.5" r="1"/><path d="M10 19 V9"/><path d="M10 13.2 C10 10.4 14 8.5 16.8 10.5 C18 11.4 18.5 12.5 18.5 14 V19"/>',
+  location: '<path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/>',
   check: '<path d="M6.5 12.5 L10 16 L17.5 7.5"/>'
 };
 

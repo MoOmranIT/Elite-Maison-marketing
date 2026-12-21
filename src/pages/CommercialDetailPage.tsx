@@ -14,6 +14,7 @@ import {
   type RouteType
 } from "@/lib/route-registry.js";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { getCommercialFaqs } from "@/lib/faq";
 
 type LocalizedString = { ar?: string; en?: string };
 type RelatedLink = { text: string; href: string };
@@ -163,21 +164,7 @@ function getServiceDetails(route: CanonicalRoute, lang: "ar" | "en"): DetailMode
     method: METHOD[lang],
     evidenceTitle: labels.cases,
     evidenceIntro: labels.outcome,
-    faqs: consulting
-      ? [
-          { question: detail.detailQuestion || localized(item.challenge, lang), answer: description },
-          {
-            question: lang === "ar" ? "ما الذي قد يتضمنه نطاق الاستشارة؟" : "What can the consulting scope include?",
-            answer: `${localized(item.scope, lang)} ${localized(item.measure, lang)}`.trim()
-          }
-        ]
-      : [
-          { question: detail.detailQuestion || localized(item.objective, lang), answer: description },
-          {
-            question: lang === "ar" ? "ما المؤشرات التي يمكن الاتفاق عليها؟" : "Which measures can be agreed?",
-            answer: measurement
-          }
-        ],
+    faqs: getCommercialFaqs(route, lang),
     relatedServices: (route.relatedServices || [])
       .map((id) => getRouteById(id))
       .filter((entry): entry is CanonicalRoute => Boolean(entry)),
@@ -224,13 +211,7 @@ function getSectorDetails(route: CanonicalRoute, lang: "ar" | "en"): DetailModel
       : lang === "ar"
         ? "لا نربط هذا القطاع بدراسة حالة مسماة غير موثقة."
         : "No named case is attributed to this sector without supporting evidence.",
-    faqs: [
-      { question: detail.detailQuestion, answer: intro },
-      {
-        question: lang === "ar" ? "أي جزء من رحلة العميل ينبغي متابعته؟" : "Which part of the customer journey should be measured?",
-        answer: detail.journey
-      }
-    ],
+    faqs: getCommercialFaqs(route, lang),
     relatedServices: (route.relatedServices || [])
       .map((id) => getRouteById(id))
       .filter((entry): entry is CanonicalRoute => Boolean(entry)),

@@ -1290,11 +1290,20 @@ textarea { min-height: 120px; resize: vertical; }
   margin-top: 3rem; padding-top: 1.4rem; border-block-start: 1px solid var(--line);
   font-size: .75rem; color: var(--muted);
 }
+@media (min-width: 431px) {
+  body:has(.contact-dock) .footer-meta > .footer-meta__link:last-child {
+    margin-inline-end: 6.5rem;
+  }
+}
 .footer-meta__link {
   display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--muted);
 }
 .footer-meta__link:hover { color: var(--ink); }
 .footer-meta__link .icon { width: .85rem; height: .85rem; color: var(--gold); }
+.footer-social { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.25rem; }
+.footer-social a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--muted); }
+.footer-social a:hover { color: var(--ink); }
+.footer-social .icon { width: 1rem; height: 1rem; color: var(--gold); }
 
 .not-found { padding-block: var(--s-8); min-height: 50vh; }
 .related { display: grid; gap: .75rem; margin-block: 2rem; }

@@ -11,7 +11,7 @@ export function LogoChamber({ compact = false }: { compact?: boolean }) {
         src="/assets/images/logo-lockup.png"
         width={1085}
         height={685}
-        alt="Elite Maison Marketing Consultancies"
+        alt="Elite Maison Marketing"
       />
       <div className="logo-chamber__base">
         <Dots />

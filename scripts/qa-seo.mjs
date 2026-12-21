@@ -13,7 +13,8 @@
  *
  * Usage: node scripts/qa-seo.mjs [--serve]
  */
-import { readFileSync, existsSync, createReadStream, statSync } from "node:fs";
+import { readFileSync, existsSync, createReadStream, statSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname, extname, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "node:http";
@@ -26,6 +27,9 @@ const ORIGIN = "https://www.elitemaisonmarketing.com";
 const { getCanonicalRoutes, getIndexableRoutes, getRouteById, getRouteByPath, LEGACY_ROUTE_PATHS } =
   await import("../src/lib/route-registry.js");
 const { EM } = await import("../src/data/em.js");
+const { getFaqEntries } = await import("../src/lib/faq.ts");
+const { getOfficialProfiles, PUBLIC_BRAND_NAME } = await import("../src/lib/brand.ts");
+const { casesArePublic } = await import("../src/lib/em.ts");
 
 const routes = getCanonicalRoutes();
 const indexableRoutes = getIndexableRoutes();
@@ -49,6 +53,25 @@ const fileFor = (loc) => {
   const rel = loc.replace(ORIGIN, "").replace(/^\//, "");
   return join(DIST, rel === "" ? "index.html" : rel, "index.html");
 };
+const normalizedText = (value) => value
+  .replace(/<br\s*\/?>/gi, " ")
+  .replace(/<[^>]+>/g, "")
+  .replace(/&nbsp;/gi, " ")
+  .replace(/&amp;/gi, "&")
+  .replace(/&lt;/gi, "<")
+  .replace(/&gt;/gi, ">")
+  .replace(/&quot;/gi, "\"")
+  .replace(/&#39;|&apos;/gi, "'")
+  .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+  .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+  .replace(/\s+/g, " ")
+  .trim();
+const visibleFaqEntries = (html) => [...html.matchAll(
+  /<details\b(?=[^>]*class="[^"]*\babout-faq__item\b[^"]*")[^>]*>([\s\S]*?)<\/details>/gi
+)].map(([, item]) => ({
+  question: normalizedText(item.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i)?.[1] || ""),
+  answer: normalizedText(item.match(/<p\b[^>]*class="[^"]*\babout-faq__answer\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || "")
+}));
 
 /* --------------------------------------------------------- route registry */
 
@@ -130,6 +153,8 @@ for (const path of ["/unknown", "/consulting/not-a-service", "/sectors/not-a-sec
 /* ------------------------------------------------------------ sitemap map */
 
 const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
+const publicSitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8");
+const baselineSitemapHash = "4606A3FC82F6A8C9706E005391F223346089ABDE6AF3C473F5A2413397797E1E";
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
 const xmlParser = process.platform === "win32" ? "python" : "python3";
@@ -144,10 +169,11 @@ ok(!locs.some((u) => /\.html|404|\?|#|preview|localhost|127\.0\.0\.1/i.test(u)),
 const arCount = locs.filter((u) => /\/ar(\/|$)/.test(u)).length;
 const enCount = locs.filter((u) => /\/en(\/|$)/.test(u)).length;
 ok(arCount === canonicalPaths.length && enCount === canonicalPaths.length, "sitemap-lang-split", `ar=${arCount} en=${enCount} expected=${canonicalPaths.length}`);
+ok(locs.length === 84 && arCount === 42 && enCount === 42, "sitemap-approved-84-url-inventory");
+ok(createHash("sha256").update(publicSitemap).digest("hex").toUpperCase() === baselineSitemapHash, "approved-source-sitemap-baseline-sha256");
 for (const expected of expectedLocs) ok(locs.includes(expected), "sitemap-route-registry", expected);
 for (const u of locs) ok(existsSync(fileFor(u)), "sitemap-file-exists", u);
-const publicSitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8").replace(/\r\n/g, "\n");
-ok(publicSitemap === sitemap.replace(/\r\n/g, "\n"), "public-generated-sitemap-match");
+ok(publicSitemap === sitemap, "sitemap-byte-identical-to-approved-source");
 
 const routeByPath = new Map(routes.map((route) => [route.path, route]));
 const today = new Date();
@@ -169,6 +195,8 @@ for (const entry of sitemapEntries) {
   if (!validDate || lastmod !== route.lastmod || timestamp > todayUtc + 86400000) lastmodInvalid += 1;
 }
 ok(lastmodInvalid === 0, "sitemap-lastmod-valid", `invalid=${lastmodInvalid}`);
+ok(sitemapEntries.filter((entry) => /<lastmod>/.test(entry)).length === 54, "sitemap-lastmod-covered-54");
+ok(lastmodMissing === 30, "sitemap-lastmod-omitted-30");
 console.log(`INFO sitemap-lastmod omitted=${lastmodMissing} (routes without a trustworthy modification date)`);
 
 /* ---------------------------------------------------------- per-page head */
@@ -176,20 +204,24 @@ console.log(`INFO sitemap-lastmod omitted=${lastmodMissing} (routes without a tr
 const tag = (html, re) => html.match(re)?.[1] || "";
 const titles = new Map();
 const descs = new Map();
-const FORBIDDEN_TYPES = ["Review", "AggregateRating", "FAQPage", "HowTo", "SpeakableSpecification", "Product", "Event", "Course", "JobPosting", "NewsArticle", "LocalBusiness"];
+const faqRouteAudit = [];
+const FORBIDDEN_TYPES = ["Review", "AggregateRating", "HowTo", "SpeakableSpecification", "Product", "Event", "Course", "JobPosting", "NewsArticle", "LocalBusiness"];
 
 for (const u of locs) {
   const html = readFileSync(fileFor(u), "utf8");
   const lang = /\/ar(\/|$)/.test(u) ? "ar" : "en";
   const scope = u.replace(ORIGIN, "");
+  const routePath = scope.replace(/^\/(?:ar|en)/, "") || "/";
 
   const title = tag(html, /<title>([\s\S]*?)<\/title>/i);
   ok(title.length > 10, `title-present ${scope}`);
+  ok(!/Elite Maison Marketing Consultancies|Elite Maison(?!\s+Marketing)/.test(title), `public-brand-in-title ${scope}`);
   titles.set(title, [...(titles.get(title) || []), scope]);
 
   const desc = tag(html, /<meta name="description" content="([^"]*)"/i);
   ok(desc.length > 30, `desc-present ${scope}`);
   ok(desc.length <= 165, `desc-length ${scope}`, `len=${desc.length}`);
+  ok(!/Elite Maison Marketing Consultancies|Elite Maison(?!\s+Marketing)/.test(desc), `public-brand-in-description ${scope}`);
   descs.set(desc, [...(descs.get(desc) || []), scope]);
 
   const canonical = tag(html, /<link rel="canonical" href="([^"]*)"/i);
@@ -202,6 +234,20 @@ for (const u of locs) {
 
   const robots = tag(html, /<meta name="robots" content="([^"]*)"/i);
   ok(robots === "index, follow", `robots-meta ${scope}`, `got=${robots}`);
+  const visibleFaqContent = visibleFaqEntries(html);
+  const sourceFaqContent = getFaqEntries(routePath, lang);
+  const normalizedSourceFaqs = sourceFaqContent.map(({ question, answer }) => ({
+    question: normalizedText(question),
+    answer: normalizedText(answer)
+  }));
+  const faqContentMatches = JSON.stringify(visibleFaqContent) === JSON.stringify(normalizedSourceFaqs);
+  const faqPublicationFilter = routePath !== "/cases" ||
+    (casesArePublic() ? sourceFaqContent.length > 0 : sourceFaqContent.length === 0);
+  ok(faqContentMatches, `faq-visible-source-match ${scope}`);
+  ok(faqPublicationFilter, `faq-publication-filter ${scope}`);
+  let faqSchemaCount = 0;
+  let faqQuestionCount = 0;
+  let faqCanonicalAssociation = true;
 
   const href = (h) => tag(html, new RegExp(`<link rel="alternate" hreflang="${h}" href="([^"]*)"`, "i"));
   const other = lang === "ar" ? "en" : "ar";
@@ -223,6 +269,26 @@ for (const u of locs) {
   // Headings in static HTML.
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || "";
   ok((main.match(/<h1[\s>]/g) || []).length === 1, `h1-once ${scope}`);
+  if (routePath === "/") {
+    const h1 = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
+    const visibleH1 = h1
+      .replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/\s+/g, " ")
+      .trim();
+    const slogan = main.match(/<p\b[^>]*class="[^"]*\bhero__tagline\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || "";
+    const visibleSlogan = slogan.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const expectedH1 = lang === "ar"
+      ? "شركة استشارات نمو وتسويق في دبي والإمارات"
+      : "Growth & Marketing Consultancy in Dubai, UAE";
+    const expectedSlogan = lang === "ar"
+      ? "وضوح أكبر. قرارات أفضل. نمو محقق."
+      : "Greater clarity. Better decisions. Measurable growth.";
+    ok(visibleH1 === expectedH1, `homepage-h1-${lang}`, `got=${visibleH1}`);
+    ok(visibleSlogan === expectedSlogan, `homepage-slogan-${lang}`, `got=${visibleSlogan}`);
+  }
   const headOrder = [...main.matchAll(/<(h[1-3])[\s>]/g)].map((m) => m[1]);
   let orderBad = headOrder[0] !== "h1";
   for (let i = 1; i < headOrder.length && !orderBad; i += 1) {
@@ -244,6 +310,9 @@ for (const u of locs) {
     ok(graph.length > 0, `jsonld-graph ${scope}`);
     const types = graph.map((n) => n["@type"]);
     ok(!types.some((t) => FORBIDDEN_TYPES.includes(t)), `jsonld-no-forbidden ${scope}`, types.join(","));
+    const orgNodes = graph.filter((node) => node["@type"] === "Organization");
+    ok(orgNodes.length === 1, `organization-entity-count ${scope}`, `found=${orgNodes.length}`);
+    const organizationId = `${ORIGIN}/#org`;
     for (const node of graph) {
       if (node["@type"] === "Article") {
         ok(!!(node.headline && node.description && node.mainEntityOfPage && node.publisher), `article-fields ${scope}`);
@@ -256,14 +325,69 @@ for (const u of locs) {
         ok(items.every((it) => String(it.item || "").startsWith(ORIGIN)), `crumb-absolute ${scope}`);
       }
       if (node["@type"] === "Organization") {
-        ok(node.name === "Elite Maison Marketing", `org-name ${scope}`);
-        ok(node.legalName === "Elite Maison Marketing Consultancies", `org-legal-name-preserved ${scope}`);
+        ok(node.name === PUBLIC_BRAND_NAME, `org-name ${scope}`);
+        ok(node["@id"] === `${ORIGIN}/#org`, `org-stable-id ${scope}`);
+        ok(node.email === EM.CONFIG.contact.email, `org-email ${scope}`);
+        ok(node.telephone === "+971555400705", `org-normalized-phone ${scope}`);
+        ok(!("legalName" in node) && !("address" in node), `org-no-unverified-legal-or-address ${scope}`);
+        const verifiedProfiles = getOfficialProfiles().map((profile) => profile.url);
+        ok(JSON.stringify(node.sameAs || []) === JSON.stringify(verifiedProfiles), `org-verified-sameas-only ${scope}`);
       }
       if (node["@type"] === "WebSite") {
-        ok(node.name === "Elite Maison Marketing" && !!node["@id"], `website-entity ${scope}`);
+        ok(node.name === PUBLIC_BRAND_NAME && !!node["@id"], `website-entity ${scope}`);
+      }
+      if (node["@type"] === "Service") {
+        ok(!!node.name && node.provider?.["@id"] === organizationId, `service-brand-entity-link ${scope}`);
+      }
+      if (node["@type"] === "FAQPage") {
+        ok(node["@id"] === `${u}#faq`, `faq-id ${scope}`);
+        ok(node.inLanguage === lang, `faq-language ${scope}`);
+        ok(Array.isArray(node.mainEntity) && node.mainEntity.length > 0, `faq-questions ${scope}`);
       }
     }
+    const visibleFaqs = getFaqEntries(routePath, lang);
+    const faqNodes = graph.filter((node) => node["@type"] === "FAQPage");
+    const webpageNodes = graph.filter((node) => node["@type"] === "WebPage");
+    faqSchemaCount = faqNodes.length;
+    ok(faqNodes.length === (visibleFaqs.length ? 1 : 0), `faq-page-eligibility ${scope}`, `visible=${visibleFaqs.length} schema=${faqNodes.length}`);
+    if (faqNodes.length === 1) {
+      faqQuestionCount = faqNodes[0].mainEntity?.length || 0;
+      const actualFaqs = faqNodes[0].mainEntity.map((item) => ({
+        question: item.name,
+        answer: item.acceptedAnswer?.text
+      }));
+      ok(JSON.stringify(actualFaqs) === JSON.stringify(visibleFaqs), `faq-visible-content-match ${scope}`);
+      const expectedWebpageId = `${u}#webpage`;
+      faqCanonicalAssociation = faqNodes[0].url === u &&
+        faqNodes[0]["@id"] === `${u}#faq` &&
+        faqNodes[0].isPartOf?.["@id"] === expectedWebpageId &&
+        webpageNodes.length === 1 &&
+        webpageNodes[0]["@id"] === expectedWebpageId &&
+        webpageNodes[0].mainEntity?.["@id"] === `${u}#faq`;
+      ok(faqCanonicalAssociation, `faq-canonical-page-association ${scope}`);
+    }
+    if (faqNodes.length === 0) {
+      faqCanonicalAssociation = visibleFaqContent.length === 0 && visibleFaqs.length === 0;
+    }
+    const schemaFaqContent = (faqNodes[0]?.mainEntity || []).map((item) => ({
+      question: normalizedText(item.name || ""),
+      answer: normalizedText(item.acceptedAnswer?.text || "")
+    }));
+    ok(
+      JSON.stringify(visibleFaqContent) === JSON.stringify(schemaFaqContent),
+      `faq-rendered-html-schema-match ${scope}`
+    );
   }
+  faqRouteAudit.push({
+    url: u,
+    visibleSection: visibleFaqContent.length > 0,
+    visibleQuestions: visibleFaqContent.length,
+    faqPageEntities: faqSchemaCount,
+    structuredQuestions: faqQuestionCount,
+    visibleSourceSchemaMatch: faqContentMatches,
+    canonicalPageAssociation: faqCanonicalAssociation,
+    publicationPolicyMatch: faqPublicationFilter
+  });
 
   // OG / Twitter.
   const ogUrl = tag(html, /<meta property="og:url" content="([^"]*)"/i);
@@ -274,9 +398,8 @@ for (const u of locs) {
   const ogImage = tag(html, /<meta property="og:image" content="([^"]*)"/i);
   ok(ogImage === `${ORIGIN}/assets/images/og-share.png`, `og-image ${scope}`);
   ok(!!tag(html, /<meta name="twitter:card" content="([^"]*)"/i), `twitter-card ${scope}`);
-  ok(tag(html, /<meta property="og:site_name" content="([^"]*)"/i) === "Elite Maison", `site-name ${scope}`);
+  ok(tag(html, /<meta property="og:site_name" content="([^"]*)"/i) === PUBLIC_BRAND_NAME, `site-name ${scope}`);
 
-  const routePath = scope.replace(/^\/(?:ar|en)/, "") || "/";
   const route = routeByPath.get(routePath);
   if (route && ["consulting-detail", "execution-detail", "sector-detail", "geo"].includes(route.type)) {
     const graph = JSON.parse(tag(html, /<script type="application\/ld\+json" id="em-jsonld">([\s\S]*?)<\/script>/i));
@@ -285,7 +408,30 @@ for (const u of locs) {
     if (route.type === "consulting-detail" || route.type === "execution-detail") {
       ok(types.includes("Service"), `service-schema ${scope}`);
     }
+    if (route.type === "geo") {
+      ok(types.includes("Service"), `geo-service-schema ${scope}`);
+    }
   }
+}
+
+const faqPages = faqRouteAudit.filter((route) => route.visibleSection);
+const faqRouteAuditPath = join(ROOT, ".qa", "faq-route-audit.json");
+mkdirSync(dirname(faqRouteAuditPath), { recursive: true });
+writeFileSync(faqRouteAuditPath, `${JSON.stringify(faqRouteAudit, null, 2)}\n`, "utf8");
+ok(
+  faqRouteAudit.length === locs.length &&
+  faqRouteAudit.every((route) =>
+    route.visibleSourceSchemaMatch &&
+    route.canonicalPageAssociation &&
+    route.publicationPolicyMatch &&
+    route.visibleQuestions === route.structuredQuestions &&
+    route.faqPageEntities === (route.visibleSection ? 1 : 0)
+  ),
+  "faq-route-level-audit-complete"
+);
+console.log(`INFO FAQ route audit: ${faqPages.length} FAQ pages, ${faqPages.reduce((sum, route) => sum + route.visibleQuestions, 0)} visible/schema questions; details=${faqRouteAuditPath}`);
+for (const route of faqPages) {
+  console.log(`FAQ ${route.url}: visible=${route.visibleQuestions} schema=${route.structuredQuestions} exact=true canonical=true`);
 }
 
 /* --------------------------------------- crawlability / internal link graph */

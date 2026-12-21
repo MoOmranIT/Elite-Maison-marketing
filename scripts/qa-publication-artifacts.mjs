@@ -136,6 +136,25 @@ function verifyMode(mode) {
   const sitemapCount = [...sitemap.matchAll(/<loc>/g)].length;
   const scan = scanPublicBuild();
   const errors = [];
+  for (const lang of ["ar", "en"]) {
+    const casesPage = join(DIST, lang, "cases", "index.html");
+    const html = readFileSync(casesPage, "utf8");
+    const jsonLd = html.match(/<script type="application\/ld\+json" id="em-jsonld">([\s\S]*?)<\/script>/i)?.[1] || "";
+    let faqCount = 0;
+    try {
+      faqCount = (JSON.parse(jsonLd)["@graph"] || []).filter((node) => node["@type"] === "FAQPage").length;
+    } catch {
+      errors.push(`${lang} cases page has invalid JSON-LD`);
+    }
+    const visibleFaqCount = [...html.matchAll(/<details\b(?=[^>]*class="[^"]*\babout-faq__item\b[^"]*")/gi)].length;
+    const expectedFaqCount = mode.publicationApproved && !mode.anonymizeCases ? 1 : 0;
+    if (faqCount !== expectedFaqCount || (!expectedFaqCount && visibleFaqCount !== 0)) {
+      errors.push(`${lang} cases FAQ publication filter mismatch: visible=${visibleFaqCount}, schema=${faqCount}, expected schema=${expectedFaqCount}`);
+    }
+    if (expectedFaqCount && visibleFaqCount === 0) {
+      errors.push(`${lang} approved cases FAQ is missing visible content`);
+    }
+  }
 
   if (pageCount !== mode.expectedPages) errors.push(`pages=${pageCount}, expected=${mode.expectedPages}`);
   if (sitemapCount !== mode.expectedSitemapUrls) errors.push(`sitemap URLs=${sitemapCount}, expected=${mode.expectedSitemapUrls}`);
@@ -165,7 +184,7 @@ function verifyMode(mode) {
   }
 
   console.log(
-    `[artifact-qa] ${mode.name}: files=${scan.files.length}, pages=${pageCount}, sitemapURLs=${sitemapCount}, restrictedMatches=${scan.matchCount}`
+    `[artifact-qa] ${mode.name}: files=${scan.files.length}, pages=${pageCount}, sitemapURLs=${sitemapCount}, casesFAQ=${mode.publicationApproved && !mode.anonymizeCases ? "visible+schema" : "suppressed"}, restrictedMatches=${scan.matchCount}`
   );
   for (const error of errors) console.error(`[artifact-qa] FAIL ${mode.name}: ${error}`);
   return errors.length === 0;

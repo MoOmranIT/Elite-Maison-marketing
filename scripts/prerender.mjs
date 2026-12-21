@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 const { EM } = await import("@/data/em.js");
 const { buildSeo, absUrl } = await import("@/lib/seo.ts");
 const { buildJsonLd } = await import("@/lib/schema.ts");
+const { PUBLIC_BRAND_NAME } = await import("@/lib/brand.ts");
 const { withLang } = await import("@/lib/i18n-path.ts");
 const { getRenderableRoutes, getIndexableRoutes } = await import("@/lib/route-registry.js");
 
@@ -104,7 +105,7 @@ function headBlock(path, lang) {
     metaTag({ property: "og:image:alt", content: seo.ogImageAlt }),
     metaTag({ property: "og:locale", content: locale }),
     metaTag({ property: "og:locale:alternate", content: alternateLocale }),
-    metaTag({ property: "og:site_name", content: "Elite Maison" }),
+    metaTag({ property: "og:site_name", content: PUBLIC_BRAND_NAME }),
     metaTag({ name: "twitter:card", content: "summary_large_image" }),
     metaTag({ name: "twitter:title", content: seo.title }),
     metaTag({ name: "twitter:description", content: seo.description }),
